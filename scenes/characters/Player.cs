@@ -11,27 +11,41 @@ public partial class Player : CharacterBody2D
 
     // Node variables
     private AnimationPlayer animationPlayer;
+    private Sprite2D playerSprite;
+    
+    // Variables
+    private Vector2 heading = Vector2.Right;
     
     // Enums
     public enum ControlScheme
     {
-        CPU,
         P1,
-        P2
+        P2,
+        CPU
     }
     
     public override void _Ready()
     {
         animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
-
+        playerSprite = GetNode<Sprite2D>("%PlayerSprite");
     }
 
     public override void _Process(double delta)
     {
-        if (controlScheme == ControlScheme.CPU) return;
+        switch (controlScheme)
+        {
+            case ControlScheme.P1:
+            case ControlScheme.P2:
+                HandleHumanMovement();
+                break;
+            case ControlScheme.CPU:
+                Velocity = Vector2.Zero; // temp 
+                break;
+        }
         
-        HandleHumanMovement();
         SetMovementAnimation();
+        SetHeading();
+        FlipSprite();
         MoveAndSlide();
     }
     
@@ -43,13 +57,24 @@ public partial class Player : CharacterBody2D
 
     private void SetMovementAnimation()
     {
-        if (Velocity.Length() > 0)
+        var animation = Velocity != Vector2.Zero ? "run" : "idle";
+        animationPlayer.Play(animation);
+    }
+
+    private void SetHeading()
+    {
+        if (Velocity.X > 0)
         {
-            animationPlayer.Play("run");
+            heading = Vector2.Right;
         }
-        else
+        else if (Velocity.X < 0)
         {
-            animationPlayer.Play("idle");
+            heading = Vector2.Left;
         }
+    }
+    
+    private void FlipSprite()
+    {
+        playerSprite.FlipH = heading == Vector2.Left;
     }
 }
