@@ -67,6 +67,7 @@ height = 18.0
 
 [node name="Player" type="CharacterBody2D" unique_id=598758700]
 script = ExtResource("1_gin2a")
+speed = 80.0
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=396787638]
 texture = ExtResource("1_pq8s5")
@@ -76,6 +77,7 @@ hframes = 6
 vframes = 13
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=94805802]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_7wym0")
 autoplay = &"idle"
 
