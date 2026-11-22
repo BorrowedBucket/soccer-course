@@ -1,14 +1,24 @@
+using Game.Utils;
 using Godot;
 
-namespace Game.Characters.Player;
+namespace Game.Characters;
 
 public partial class Player : CharacterBody2D
 {
     // Export variables
     [Export] private float speed;
+    [Export] private ControlScheme controlScheme;
 
     // Node variables
     private AnimationPlayer animationPlayer;
+    
+    // Enums
+    public enum ControlScheme
+    {
+        CPU,
+        P1,
+        P2
+    }
     
     public override void _Ready()
     {
@@ -18,11 +28,21 @@ public partial class Player : CharacterBody2D
 
     public override void _Process(double delta)
     {
-        var direction = Input.GetVector("p1_left", "p1_right", "p1_up", "p1_down");
-
-        Velocity = direction * speed;
+        if (controlScheme == ControlScheme.CPU) return;
         
+        HandleHumanMovement();
+        SetMovementAnimation();
+        MoveAndSlide();
+    }
+    
+    private void HandleHumanMovement()
+    {
+        var direction = KeyUtils.GetInputVector(controlScheme);
+        Velocity = direction * speed;
+    }
 
+    private void SetMovementAnimation()
+    {
         if (Velocity.Length() > 0)
         {
             animationPlayer.Play("run");
@@ -31,7 +51,5 @@ public partial class Player : CharacterBody2D
         {
             animationPlayer.Play("idle");
         }
-
-        MoveAndSlide();
     }
 }
