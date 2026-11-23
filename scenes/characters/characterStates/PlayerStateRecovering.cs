@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using Game.Characters.States;
 
 namespace Game.Characters.States;
 
