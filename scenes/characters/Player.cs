@@ -14,7 +14,7 @@ public partial class Player : CharacterBody2D
     private Sprite2D playerSprite;
     
     // Variables
-    private Vector2 heading = Vector2.Right;
+    public Vector2 heading = Vector2.Right;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
     
