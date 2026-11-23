@@ -12,6 +12,7 @@ public class PlayerStateFactory
     {
         states.Add(Player.State.Moving, () => new PlayerStateMoving());
         states.Add(Player.State.Tackling, () => new PlayerStateTackling());
+        states.Add(Player.State.Recovering, () => new PlayerStateRecovering());
     }
 
     public PlayerState Create(Player.State state)

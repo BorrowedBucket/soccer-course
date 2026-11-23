@@ -29,7 +29,8 @@ public partial class Player : CharacterBody2D
     public enum State
     {
         Moving,
-        Tackling
+        Tackling,
+        Recovering
     }
 
     public ControlScheme Scheme => controlScheme;
@@ -58,14 +59,12 @@ public partial class Player : CharacterBody2D
 
     public void SetHeading()
     {
-        if (Velocity.X > 0)
+        heading = Velocity.X switch
         {
-            heading = Vector2.Right;
-        }
-        else if (Velocity.X < 0)
-        {
-            heading = Vector2.Left;
-        }
+            > 0 => Vector2.Right,
+            < 0 => Vector2.Left,
+            _ => heading
+        };
     }
 
     private void SwitchState(State state)

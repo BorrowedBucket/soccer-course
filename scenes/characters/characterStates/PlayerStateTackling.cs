@@ -17,7 +17,7 @@ public partial class PlayerStateTackling : PlayerState
     {
         if (Time.GetTicksMsec() - timeStartTackle > DurationTackle)
         {
-            EmitSignalStateTransitionRequested(Player.State.Moving);
+            EmitSignalStateTransitionRequested(Player.State.Recovering);
         }
     }
 }
