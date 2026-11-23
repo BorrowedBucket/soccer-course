@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cbqw20c2xa57i"]
+
+[ext_resource type="Script" uid="uid://dppa56xqfn4el" path="res://scenes/ball/Ball.cs" id="1_ectdj"]
+[ext_resource type="Texture2D" uid="uid://ck3jv324u467m" path="res://assets/art/props/soccer-ball.png" id="1_wfvwu"]
+[ext_resource type="Texture2D" uid="uid://d1yokxu6cm36q" path="res://assets/art/props/ball-shadow.png" id="2_80p8e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mvs0"]
+radius = 5.0
+
+[sub_resource type="Animation" id="Animation_wfvwu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BallSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_80p8e"]
+resource_name = "idle"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BallSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ectdj"]
+resource_name = "roll"
+length = 0.19999999999999998
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BallSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1o63i"]
+_data = {
+&"RESET": SubResource("Animation_wfvwu"),
+&"idle": SubResource("Animation_80p8e"),
+&"roll": SubResource("Animation_ectdj")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_112sd"]
+radius = 4.0
+
+[node name="Ball" type="AnimatableBody2D" unique_id=396275959]
+collision_layer = 4
+script = ExtResource("1_ectdj")
+
+[node name="BallSprite" type="Sprite2D" parent="." unique_id=1903887537]
+texture = ExtResource("1_wfvwu")
+centered = false
+offset = Vector2(-5, -10)
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=336281472]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_3mvs0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=222345558]
+libraries/ = SubResource("AnimationLibrary_1o63i")
+autoplay = &"idle"
+
+[node name="ShadowSprite" type="Sprite2D" parent="." unique_id=741549388]
+texture = ExtResource("2_80p8e")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=983351151]
+unique_name_in_owner = true
+position = Vector2(0, -5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea" unique_id=275924802]
+shape = SubResource("CircleShape2D_112sd")

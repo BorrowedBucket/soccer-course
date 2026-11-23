@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://fb8rx2m64put" path="res://assets/art/backgrounds/pitch-pattern.png" id="2_1lgw5"]
 [ext_resource type="Texture2D" uid="uid://cm71cjcbvlpo0" path="res://assets/art/backgrounds/pitch-lines.png" id="3_hlk0d"]
 [ext_resource type="PackedScene" uid="uid://c4j4en4ko34wd" path="res://scenes/characters/Player.tscn" id="4_0uv0p"]
+[ext_resource type="PackedScene" uid="uid://cbqw20c2xa57i" path="res://scenes/ball/Ball.tscn" id="5_1lgw5"]
 
 [node name="World" type="Node2D" unique_id=49832549]
 
@@ -24,13 +25,19 @@ modulate = Color(0.9411765, 0.9411765, 0.9411765, 1)
 texture = ExtResource("3_hlk0d")
 centered = false
 
-[node name="Player" parent="." unique_id=598758700 instance=ExtResource("4_0uv0p")]
+[node name="ActorsContainer" type="Node2D" parent="." unique_id=1489227968]
+y_sort_enabled = true
+
+[node name="Player" parent="ActorsContainer" unique_id=598758700 instance=ExtResource("4_0uv0p")]
 position = Vector2(131, 96)
 
-[node name="Player2" parent="." unique_id=1966851016 instance=ExtResource("4_0uv0p")]
+[node name="Player2" parent="ActorsContainer" unique_id=1966851016 instance=ExtResource("4_0uv0p")]
 position = Vector2(196, 100)
 controlScheme = 1
 
-[node name="Player3" parent="." unique_id=1530825725 instance=ExtResource("4_0uv0p")]
+[node name="Player3" parent="ActorsContainer" unique_id=1530825725 instance=ExtResource("4_0uv0p")]
 position = Vector2(156, 126)
 controlScheme = 2
+
+[node name="Ball" parent="ActorsContainer" unique_id=396275959 instance=ExtResource("5_1lgw5")]
+position = Vector2(215, 133)

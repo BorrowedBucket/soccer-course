@@ -4,7 +4,7 @@ namespace Game.Characters.States;
 
 public partial class PlayerStateTackling : PlayerState
 {
-    private const float slideFriction = 160f;
+    private const float groundFriction = 160;
     private bool isSliding = true;
     
     private Timer slideTimer;
@@ -24,11 +24,10 @@ public partial class PlayerStateTackling : PlayerState
     public override void _Process(double delta)
     {
         var slidingVelocity = player.Velocity;
-        slidingVelocity = slidingVelocity.MoveToward(Vector2.Zero, slideFriction * (float)delta);
+        slidingVelocity = slidingVelocity.MoveToward(Vector2.Zero, groundFriction * (float)delta);
 
-        if (slidingVelocity.IsZeroApprox() && isSliding)
+        if (slidingVelocity == Vector2.Zero && isSliding)
         {
-            slidingVelocity = Vector2.Zero;
             slideTimer.Start();
             isSliding = false;
         }
