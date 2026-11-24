@@ -39,7 +39,7 @@ public partial class BallStateCarried : BallState
                 break;
         }
         
-        if (isMoving && (bounceTween == null || !bounceTween.IsRunning()))
+        if (isMoving && (carrier.Velocity.X != 0) && (bounceTween == null || !bounceTween.IsRunning()))
         {
             BallBounce();
         }
@@ -50,7 +50,7 @@ public partial class BallStateCarried : BallState
     {
         bounceTween = CreateTween();
 
-        var peakOffset = new Vector2(4f, -2f);
+        var peakOffset = new Vector2(7f, -2f);
         var sprite = ball.ballSprite;
         var startOffset = new Vector2(
             sprite.Position.X * carrier.heading.X,
@@ -65,11 +65,11 @@ public partial class BallStateCarried : BallState
             sprite.Position = new Vector2(x, offset.Y);
         });
 
-        bounceTween.TweenMethod(applyOffset, startOffset, peakOffset, .2f)
+        bounceTween.TweenMethod(applyOffset, startOffset, peakOffset, .3f)
             .SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.Out);
 
-        bounceTween.TweenMethod(applyOffset, peakOffset, Vector2.Zero, .1f)
+        bounceTween.TweenMethod(applyOffset, peakOffset, Vector2.Zero, .5f)
             .SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.In);
     }
