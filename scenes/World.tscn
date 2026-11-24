@@ -28,15 +28,18 @@ centered = false
 [node name="ActorsContainer" type="Node2D" parent="." unique_id=1489227968]
 y_sort_enabled = true
 
-[node name="Player" parent="ActorsContainer" unique_id=598758700 instance=ExtResource("4_0uv0p")]
+[node name="Player" parent="ActorsContainer" unique_id=598758700 node_paths=PackedStringArray("ball") instance=ExtResource("4_0uv0p")]
 position = Vector2(131, 96)
+ball = NodePath("../Ball")
 
-[node name="Player2" parent="ActorsContainer" unique_id=1966851016 instance=ExtResource("4_0uv0p")]
+[node name="Player2" parent="ActorsContainer" unique_id=1966851016 node_paths=PackedStringArray("ball") instance=ExtResource("4_0uv0p")]
 position = Vector2(196, 100)
+ball = NodePath("../Ball")
 controlScheme = 1
 
-[node name="Player3" parent="ActorsContainer" unique_id=1530825725 instance=ExtResource("4_0uv0p")]
+[node name="Player3" parent="ActorsContainer" unique_id=1530825725 node_paths=PackedStringArray("ball") instance=ExtResource("4_0uv0p")]
 position = Vector2(156, 126)
+ball = NodePath("../Ball")
 controlScheme = 2
 
 [node name="Ball" parent="ActorsContainer" unique_id=396275959 instance=ExtResource("5_1lgw5")]

@@ -19,7 +19,7 @@ public partial class BallStateCarried : BallState
     {
         var ballXOffset = offsetFromPlayer.X;
         var ballYOffset = offsetFromPlayer.Y;
-        var ballDirection = carrier.heading.X;
+        var ballDirection = carrier.Heading.X;
         
         ball.Position = carrier.Position + new Vector2(ballDirection * ballXOffset, ballYOffset);
 
@@ -53,14 +53,14 @@ public partial class BallStateCarried : BallState
         var peakOffset = new Vector2(7f, -2f);
         var sprite = ball.ballSprite;
         var startOffset = new Vector2(
-            sprite.Position.X * carrier.heading.X,
+            sprite.Position.X * carrier.Heading.X,
             sprite.Position.Y);
 
         var applyOffset = Callable.From<Vector2>(offset =>
         {
             float x = carrier.Velocity == Vector2.Zero
                 ? sprite.Position.X
-                : carrier.heading.X * offset.X;
+                : carrier.Heading.X * offset.X;
 
             sprite.Position = new Vector2(x, offset.Y);
         });

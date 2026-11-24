@@ -6,7 +6,9 @@ namespace Game.Characters;
 public partial class Player : CharacterBody2D
 {
     // Export variables
-    [Export] public float speed;
+    [Export] public Ball.Ball ball;
+    [Export] public float Speed;
+    [Export] public float Power;
     [Export] private ControlScheme controlScheme;
 
     // Node variables
@@ -14,7 +16,7 @@ public partial class Player : CharacterBody2D
     private Sprite2D playerSprite;
     
     // Variables
-    public Vector2 heading = Vector2.Right;
+    public Vector2 Heading = Vector2.Right;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
     
@@ -30,7 +32,9 @@ public partial class Player : CharacterBody2D
     {
         Moving,
         Tackling,
-        Recovering
+        Recovering,
+        PreppingShot,
+        Shooting
     }
 
     public ControlScheme Scheme => controlScheme;
@@ -59,12 +63,17 @@ public partial class Player : CharacterBody2D
 
     public void SetHeading()
     {
-        heading = Velocity.X switch
+        Heading = Velocity.X switch
         {
             > 0 => Vector2.Right,
             < 0 => Vector2.Left,
-            _ => heading
+            _ => Heading
         };
+    }
+    
+    public bool HasBall()
+    {
+        return ball.carrier == this;
     }
 
     private void SwitchState(State state)
@@ -83,6 +92,8 @@ public partial class Player : CharacterBody2D
     
     private void FlipSprite()
     {
-        playerSprite.FlipH = heading == Vector2.Left;
+        playerSprite.FlipH = Heading == Vector2.Left;
     }
+
+
 }

@@ -25,13 +25,18 @@ public partial class PlayerStateMoving : PlayerState
     public void HandleHumanMovement()
     {
         var direction = KeyUtils.GetInputVector(player.Scheme);
-        player.Velocity = direction * player.speed;
+        player.Velocity = direction * player.Speed;
 
-        if (player.Velocity != Vector2.Zero &&
-            KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+        if (player.HasBall() && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
         {
-            EmitSignalStateTransitionRequested(Player.State.Tackling);
+            EmitSignalStateTransitionRequested(Player.State.PreppingShot);
         }
+
+        // if (player.Velocity != Vector2.Zero &&
+        //     KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+        // {
+        //     EmitSignalStateTransitionRequested(Player.State.Tackling);
+        // }
         
     }
 }
