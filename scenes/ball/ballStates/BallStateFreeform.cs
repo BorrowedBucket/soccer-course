@@ -1,7 +1,7 @@
 using Godot;
 using Game.Characters;
 
-namespace Game.Ball.States;
+namespace Game.Balls.States;
 
 public partial class BallStateFreeform : BallState
 {

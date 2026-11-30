@@ -1,7 +1,7 @@
 using Godot;
-using Game.Ball;
+using Game.Balls;
 
-namespace Game.Ball.States;
+namespace Game.Balls.States;
 
 public partial class BallStateCarried : BallState
 {

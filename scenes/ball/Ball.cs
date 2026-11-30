@@ -1,8 +1,8 @@
-using Game.Ball.States;
+using Game.Balls.States;
 using Game.Characters;
 using Godot;
 
-namespace Game.Ball;
+namespace Game.Balls;
 
 public partial class Ball : AnimatableBody2D
 {

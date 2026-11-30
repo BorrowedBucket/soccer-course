@@ -1,7 +1,7 @@
 using Game.Characters;
 using Godot;
 
-namespace Game.Ball.States;
+namespace Game.Balls.States;
 
 public partial class BallState : Node
 {

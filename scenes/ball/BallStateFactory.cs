@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Game.Ball.States;
+namespace Game.Balls.States;
 
 public class BallStateFactory
 {

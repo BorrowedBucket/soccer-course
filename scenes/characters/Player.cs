@@ -1,12 +1,14 @@
 using Game.Characters.States;
+using Game.Balls;
 using Godot;
 
 namespace Game.Characters;
 
+
 public partial class Player : CharacterBody2D
 {
     // Export variables
-    [Export] public Ball.Ball ball;
+    [Export] public Ball Ball;
     [Export] public float Speed;
     [Export] public float Power;
     [Export] private ControlScheme controlScheme;
@@ -73,7 +75,7 @@ public partial class Player : CharacterBody2D
     
     public bool HasBall()
     {
-        return ball.carrier == this;
+        return Ball.carrier == this;
     }
 
     private void SwitchState(State state)

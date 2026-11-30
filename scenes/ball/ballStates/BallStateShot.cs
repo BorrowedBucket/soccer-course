@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Game.Ball.States;
+namespace Game.Balls.States;
 
 public partial class BallStateShot : BallState
 {
