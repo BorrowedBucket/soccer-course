@@ -37,6 +37,6 @@ public partial class PlayerStateTackling : PlayerState
     
     private void OnSlideTimerTimeout()
     {
-        EmitSignalStateTransitionRequested(Player.State.Recovering);
+        TransitionState(Player.State.Recovering);
     }
 }

@@ -19,7 +19,7 @@ public partial class PlayerStateRecovering : PlayerState
     {
         if (Time.GetTicksMsec() - timeStartRecovery > DurationRecovery)
         {
-            EmitSignalStateTransitionRequested(Player.State.Moving);
+            TransitionState(Player.State.Moving);
         }
     }
 }

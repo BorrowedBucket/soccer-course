@@ -29,7 +29,7 @@ public partial class PlayerStateMoving : PlayerState
 
         if (player.HasBall() && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
         {
-            EmitSignalStateTransitionRequested(Player.State.PreppingShot);
+            TransitionState(Player.State.PreppingShot);
         }
 
         // if (player.Velocity != Vector2.Zero &&

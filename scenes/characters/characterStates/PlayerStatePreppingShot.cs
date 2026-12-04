@@ -31,8 +31,11 @@ public partial class PlayerStatePreppingShot : PlayerState
             var shotPower = player.Power * (1 + bonus);
 
             shotDirection = shotDirection.Normalized();
-            
-            GD.Print(shotPower, shotDirection);
+
+            var stateData = new PlayerStateData();
+            stateData.ShotPower = (float)shotPower;
+            stateData.ShotDirection = shotDirection;
+            TransitionState(Player.State.Shooting, stateData);
         }
     }
 }

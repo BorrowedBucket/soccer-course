@@ -78,7 +78,7 @@ public partial class Player : CharacterBody2D
         return Ball.carrier == this;
     }
 
-    private void SwitchState(State state)
+    private void SwitchState(State state, PlayerStateData stateData = null)
     {
         if (currentState != null)
         {
@@ -86,7 +86,7 @@ public partial class Player : CharacterBody2D
         }
 
         currentState = stateFactory.Create(state);
-        currentState.Setup(this, animationPlayer);
+        currentState.Setup(this, stateData, animationPlayer);
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "PlayerStateMachine: " + state;
         CallDeferred("add_child", currentState);
@@ -95,6 +95,11 @@ public partial class Player : CharacterBody2D
     private void FlipSprite()
     {
         playerSprite.FlipH = Heading == Vector2.Left;
+    }
+
+    private void OnAnimationComplete()
+    {
+        currentState?.OnAnimationComplete();
     }
 
 
