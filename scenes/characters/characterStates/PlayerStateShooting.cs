@@ -23,6 +23,7 @@ public partial class PlayerStateShooting : PlayerState
 
     private void ShootBall()
     {
-        GD.Print(stateData);
+        ball.Shoot(stateData.ShotDirection * stateData.ShotPower);
+        
     }
 }

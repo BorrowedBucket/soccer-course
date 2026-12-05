@@ -10,16 +10,17 @@ public partial class Ball : AnimatableBody2D
 
     
     // Node variables
+    public Sprite2D BallSprite { get; private set; }
     private Area2D playerDetectionArea;
-    public AnimationPlayer animationPlayer;
-    public Sprite2D ballSprite;
+    private AnimationPlayer animationPlayer;
     private Sprite2D shadowSprite;
     
     // Variables
-    private Vector2 velocity = Vector2.Zero;
+    public Player Carrier;
+    public float Height = 0.0f;
+    public Vector2 Velocity { get; private set; } = Vector2.Zero;
     private BallState currentState;
     private BallStateFactory stateFactory = new();
-    public Player carrier;
     
     
     // Enums
@@ -34,7 +35,7 @@ public partial class Ball : AnimatableBody2D
     {
         playerDetectionArea = GetNode<Area2D>("%PlayerDetectionArea");
         animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
-        ballSprite = GetNode<Sprite2D>("%BallSprite");
+        BallSprite = GetNode<Sprite2D>("%BallSprite");
         shadowSprite = GetNode<Sprite2D>("%ShadowSprite");
 
         SwitchState(State.Freeform);
@@ -43,9 +44,17 @@ public partial class Ball : AnimatableBody2D
     public override void _Process(double delta)
     {
         var shadowPosition = shadowSprite.Position;
-        var ballPosition = ballSprite.Position;
+        var ballPosition = BallSprite.Position;
         shadowPosition.X = ballPosition.X;
         shadowSprite.Position = shadowPosition;
+    }
+    
+    public void Shoot(Vector2 shootVelocity)
+    {
+        Velocity = shootVelocity;
+        Carrier = null;
+        
+        SwitchState(State.Shot);
     }
 
     private void SwitchState(State state)
@@ -56,7 +65,7 @@ public partial class Ball : AnimatableBody2D
         }
 
         currentState = stateFactory.Create(state);
-        currentState.Setup(this, playerDetectionArea, carrier, animationPlayer);
+        currentState.Setup(this, playerDetectionArea, Carrier, animationPlayer, BallSprite);
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "BallStateMachine";
         CallDeferred("add_child", currentState);

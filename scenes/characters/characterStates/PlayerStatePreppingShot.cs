@@ -32,9 +32,10 @@ public partial class PlayerStatePreppingShot : PlayerState
 
             shotDirection = shotDirection.Normalized();
 
-            var stateData = new PlayerStateData();
-            stateData.ShotPower = (float)shotPower;
-            stateData.ShotDirection = shotDirection;
+            var stateData = new PlayerStateData.Builder()
+                .WithShotDirection(shotDirection)
+                .WithShotPower((float)shotPower)
+                .Build();
             TransitionState(Player.State.Shooting, stateData);
         }
     }

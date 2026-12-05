@@ -1,3 +1,4 @@
+using Game.Balls;
 using Godot;
 
 namespace Game.Characters.States;
@@ -6,15 +7,17 @@ public partial class PlayerState : Node
 {
     [Signal] public delegate void StateTransitionRequestedEventHandler(Player.State nextState, PlayerStateData stateData);
 
-    protected Player player;
-    protected AnimationPlayer animationPlayer;
-    protected PlayerStateData stateData;
+    protected Player player { get; private set; }
+    protected Ball ball { get; private set; }
+    protected AnimationPlayer animationPlayer { get; private set; }
+    protected PlayerStateData stateData { get; private set; }
 
-    public void Setup(Player contextPlayer, PlayerStateData contextData, AnimationPlayer contextAnimationPlayer)
+    public void Setup(Player contextPlayer, PlayerStateData contextData, AnimationPlayer contextAnimationPlayer, Ball contextBall)
     {
         player = contextPlayer;
         animationPlayer = contextAnimationPlayer;
         stateData = contextData;
+        ball = contextBall;
     }
 
     public virtual void TransitionState(Player.State nextState, PlayerStateData stateData = null)

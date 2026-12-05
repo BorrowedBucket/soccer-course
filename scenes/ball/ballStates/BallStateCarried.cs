@@ -51,7 +51,7 @@ public partial class BallStateCarried : BallState
         bounceTween = CreateTween();
 
         var peakOffset = new Vector2(7f, -2f);
-        var sprite = ball.ballSprite;
+        var sprite = ball.BallSprite;
         var startOffset = new Vector2(
             sprite.Position.X * carrier.Heading.X,
             sprite.Position.Y);

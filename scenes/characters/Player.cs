@@ -8,9 +8,9 @@ namespace Game.Characters;
 public partial class Player : CharacterBody2D
 {
     // Export variables
-    [Export] public Ball Ball;
-    [Export] public float Speed;
-    [Export] public float Power;
+    [Export] public float Speed { get; private set; }
+    [Export] public float Power { get; private set; }
+    [Export] private Ball ball; 
     [Export] private ControlScheme controlScheme;
 
     // Node variables
@@ -18,7 +18,7 @@ public partial class Player : CharacterBody2D
     private Sprite2D playerSprite;
     
     // Variables
-    public Vector2 Heading = Vector2.Right;
+    public Vector2 Heading { get; private set; } = Vector2.Right;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
     
@@ -75,7 +75,7 @@ public partial class Player : CharacterBody2D
     
     public bool HasBall()
     {
-        return Ball.carrier == this;
+        return ball.Carrier == this;
     }
 
     private void SwitchState(State state, PlayerStateData stateData = null)
@@ -86,7 +86,7 @@ public partial class Player : CharacterBody2D
         }
 
         currentState = stateFactory.Create(state);
-        currentState.Setup(this, stateData, animationPlayer);
+        currentState.Setup(this, stateData, animationPlayer, ball);
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "PlayerStateMachine: " + state;
         CallDeferred("add_child", currentState);

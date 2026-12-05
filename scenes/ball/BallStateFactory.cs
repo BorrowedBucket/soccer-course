@@ -11,7 +11,7 @@ public class BallStateFactory
     {
         states.Add(Ball.State.Carried, () => new BallStateCarried());
         states.Add(Ball.State.Freeform, () => new BallStateFreeform());
-        states.Add(Ball.State.Shot, () => new BallStateFreeform());
+        states.Add(Ball.State.Shot, () => new BallStateShot());
     }
 
     public BallState Create(Ball.State state)
