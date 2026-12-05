@@ -41,7 +41,7 @@ public partial class Ball : AnimatableBody2D
         SwitchState(State.Freeform);
     }
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
         var shadowPosition = shadowSprite.Position;
         var ballPosition = BallSprite.Position;
