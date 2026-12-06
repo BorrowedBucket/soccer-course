@@ -7,6 +7,10 @@ public partial class BallState : Node
 {
     [Signal] public delegate void StateTransitionRequestedEventHandler(Ball.State nextState);
 
+    // Variables
+    public const float Gravity = 600.0f;
+    
+    // References
     protected Ball ball { get; private set; }
     protected Area2D playerDetectionArea { get; private set; }
     protected Player carrier { get; private set; }
@@ -24,5 +28,45 @@ public partial class BallState : Node
         carrier = contextCarrier;
         animationPlayer = contextAnimationPlayer;
         ballSprite = contextBallSprite;
+    }
+    
+    protected void SetBallAnimationFromVelocity()
+    {
+        if (ball.Velocity == Vector2.Zero)
+        {
+            animationPlayer.Play("idle");
+        }
+        else if (ball.Velocity.X > 0)
+        {
+            animationPlayer.Play("roll");
+            animationPlayer.Advance(0);
+        }
+        else
+        {
+            animationPlayer.PlayBackwards("roll");
+            animationPlayer.Advance(0);
+        }
+    }
+
+    protected void ProcessGravity(float delta)
+    {
+        if (ball.Height > 0)
+        {
+            ball.HeightVelocity -= Gravity * delta;
+            ball.Height += ball.HeightVelocity * delta;
+
+            if (ball.Height < 0)
+            {
+                ball.Height = 0;
+                ball.HeightVelocity = 0;
+            }
+        }
+    }
+
+    protected void SetSpriteHeight()
+    {
+        var spritePosition = ballSprite.Position;
+        spritePosition.Y = -ball.Height;
+        ballSprite.Position = spritePosition;
     }
 }

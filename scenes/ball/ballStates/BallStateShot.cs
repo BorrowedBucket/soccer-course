@@ -11,33 +11,23 @@ public partial class BallStateShot : BallState
     
     public override void _EnterTree()
     {
+        SetBallAnimationFromVelocity();
+        
         StartTheCount(1.0f);
         shotTimer.Start();
-        
-        if (ball.Velocity.X > 0)
-        {
-            animationPlayer.Play("roll");
-            animationPlayer.Advance(0);
-        }
-        else
-        {
-            animationPlayer.PlayBackwards("roll");
-            animationPlayer.Advance(0);
-        }
 
         var spriteScale = ballSprite.Scale;
         spriteScale.Y = ShotSpriteScale;
         ballSprite.Scale = spriteScale;
-        ball.Height = -ShotHeight;
-
-        var ballHeight = ballSprite.Position;
-        ballHeight.Y = ball.Height;
-        ballSprite.Position = ballHeight;
+        ball.Height = ShotHeight;
+        
+        SetSpriteHeight();
 
     }
 
     public override void _PhysicsProcess(double delta)
     {
+        SetSpriteHeight();
         ball.MoveAndCollide(ball.Velocity * (float)delta);
     }
 
@@ -61,9 +51,6 @@ public partial class BallStateShot : BallState
     private void OnShotTimerTimeout()
     {
         EmitSignalStateTransitionRequested(Ball.State.Freeform);
-        animationPlayer.Play("idle");
-        ball.Height = 0;
-        ballSprite.Position = Vector2.Zero;
     }
     
 }

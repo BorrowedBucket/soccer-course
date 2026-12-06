@@ -18,7 +18,8 @@ public partial class Ball : AnimatableBody2D
     // Variables
     public Player Carrier;
     public float Height = 0.0f;
-    public Vector2 Velocity { get; private set; } = Vector2.Zero;
+    public float HeightVelocity = 0.0f;
+    public Vector2 Velocity { get; set; } = Vector2.Zero;
     private BallState currentState;
     private BallStateFactory stateFactory = new();
     

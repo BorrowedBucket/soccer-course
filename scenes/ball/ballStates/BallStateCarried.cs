@@ -15,6 +15,12 @@ public partial class BallStateCarried : BallState
         "The ball entered Carried without a carrier.");
     }
 
+    public override void _ExitTree()
+    {
+        bounceTween?.Kill();
+        ballSprite.Position = Vector2.Zero;
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         var ballXOffset = offsetFromPlayer.X;
@@ -24,18 +30,18 @@ public partial class BallStateCarried : BallState
         ball.Position = carrier.Position + new Vector2(ballDirection * ballXOffset, ballYOffset);
 
         var isMoving = (carrier.Velocity != Vector2.Zero);
-        switch (isMoving)
+        switch (isMoving, ballDirection > 0)
         {
-            case true when (ballDirection > 0):
+            case (false, _):
+                animationPlayer.Play("idle");
+                break;
+            case (true, true):
                 animationPlayer.Play("roll");
                 animationPlayer.Advance(0);
                 break;
-            case true when (ballDirection < 0):
+            case (true, false):
                 animationPlayer.PlayBackwards("roll");
                 animationPlayer.Advance(0);
-                break;
-            case false:
-                animationPlayer.Play("idle");
                 break;
         }
         
