@@ -21,7 +21,7 @@ public partial class PlayerStateTackling : PlayerState
         AddChild(slideTimer);
     }
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
         var slidingVelocity = player.Velocity;
         slidingVelocity = slidingVelocity.MoveToward(Vector2.Zero, groundFriction * (float)delta);
@@ -34,7 +34,7 @@ public partial class PlayerStateTackling : PlayerState
         
         player.Velocity = slidingVelocity;
     }
-    
+
     private void OnSlideTimerTimeout()
     {
         TransitionState(Player.State.Recovering);

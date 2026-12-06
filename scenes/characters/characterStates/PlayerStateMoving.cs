@@ -5,7 +5,8 @@ namespace Game.Characters.States;
 
 public partial class PlayerStateMoving : PlayerState
 {
-    public override void _Process(double delta)
+
+    public override void _PhysicsProcess(double delta)
     {
         switch (player.Scheme)
         {
@@ -21,7 +22,7 @@ public partial class PlayerStateMoving : PlayerState
         player.SetMovementAnimation();
         player.SetHeading();
     }
-    
+
     public void HandleHumanMovement()
     {
         var direction = KeyUtils.GetInputVector(player.Scheme);

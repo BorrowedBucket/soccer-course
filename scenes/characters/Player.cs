@@ -54,6 +54,11 @@ public partial class Player : CharacterBody2D
     {
         
         FlipSprite();
+        
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
         MoveAndSlide();
     }
 

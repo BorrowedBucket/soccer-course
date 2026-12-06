@@ -15,7 +15,7 @@ public partial class BallStateCarried : BallState
         "The ball entered Carried without a carrier.");
     }
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
         var ballXOffset = offsetFromPlayer.X;
         var ballYOffset = offsetFromPlayer.Y;
@@ -43,7 +43,6 @@ public partial class BallStateCarried : BallState
         {
             BallBounce();
         }
-
     }
 
     private void BallBounce()

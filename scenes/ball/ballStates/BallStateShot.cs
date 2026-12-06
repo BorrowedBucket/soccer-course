@@ -36,7 +36,7 @@ public partial class BallStateShot : BallState
 
     }
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
         ball.MoveAndCollide(ball.Velocity * (float)delta);
     }
