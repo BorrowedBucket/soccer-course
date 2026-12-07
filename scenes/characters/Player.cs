@@ -1,6 +1,8 @@
+using System.Xml;
 using Game.Characters.States;
 using Game.Balls;
 using Godot;
+using Godot.Collections;
 
 namespace Game.Characters;
 
@@ -17,11 +19,20 @@ public partial class Player : CharacterBody2D
     private AnimationPlayer animationPlayer;
     private Sprite2D playerSprite;
     private Area2D teammateDetectionArea;
+    private Sprite2D controlSprite;
     
     // Variables
     public Vector2 Heading { get; private set; } = Vector2.Right;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
+    
+    // Dictionaries
+    private static readonly Dictionary<ControlScheme, Texture2D> ControlSchemeMap = new()
+    {
+        { ControlScheme.P1, GD.Load<Texture2D>("res://assets/art/props/1p.png") },
+        { ControlScheme.P2, GD.Load<Texture2D>("res://assets/art/props/2p.png") },
+        { ControlScheme.CPU, GD.Load<Texture2D>("res://assets/art/props/cpu.png") }
+    };
     
     // Enums
     public enum ControlScheme
@@ -48,15 +59,18 @@ public partial class Player : CharacterBody2D
         animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
         playerSprite = GetNode<Sprite2D>("%PlayerSprite");
         teammateDetectionArea = GetNode<Area2D>("%TeammateDetectionArea");
+        controlSprite = GetNode<Sprite2D>("PlayerSprite/ControlSprite");
+
+        SetControlTexture();
         
         SwitchState(State.Moving);
     }
 
     public override void _Process(double delta)
     {
+        SetSpriteVisibility();
         
         FlipSprite();
-        
     }
 
     public override void _PhysicsProcess(double delta)
@@ -97,6 +111,16 @@ public partial class Player : CharacterBody2D
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "PlayerStateMachine: " + state;
         CallDeferred("add_child", currentState);
+    }
+
+    private void SetControlTexture()
+    {
+        controlSprite.Texture = ControlSchemeMap[controlScheme];
+    }
+    
+    private void SetSpriteVisibility()
+    {
+        controlSprite.Visible = HasBall() || (controlScheme != ControlScheme.CPU);
     }
     
     private void FlipSprite()
