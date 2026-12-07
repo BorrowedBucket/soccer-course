@@ -48,9 +48,9 @@ public partial class BallState : Node
         }
     }
 
-    protected void ProcessGravity(float delta)
+    protected void ProcessGravity(float delta, float bounciness = 0.0f)
     {
-        if (ball.Height > 0)
+        if (ball.Height > 0 || ball.HeightVelocity > 0)
         {
             ball.HeightVelocity -= Gravity * delta;
             ball.Height += ball.HeightVelocity * delta;
@@ -58,7 +58,11 @@ public partial class BallState : Node
             if (ball.Height < 0)
             {
                 ball.Height = 0;
-                ball.HeightVelocity = 0;
+                if (bounciness > 0 && ball.HeightVelocity < 0)
+                {
+                    ball.HeightVelocity = -ball.HeightVelocity * bounciness;
+                    ball.Velocity *= bounciness;
+                }
             }
         }
     }

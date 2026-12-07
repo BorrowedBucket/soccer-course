@@ -5,7 +5,7 @@ namespace Game.Balls.States;
 public partial class BallStateShot : BallState
 {
     private const float ShotSpriteScale = 0.8f;
-    private const float ShotHeight = 5.0f;
+    private const float ShotHeight = 25.0f;
     
     private Timer shotTimer;
     

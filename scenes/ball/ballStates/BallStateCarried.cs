@@ -49,6 +49,8 @@ public partial class BallStateCarried : BallState
         {
             BallBounce();
         }
+        
+        ProcessGravity((float)delta);
     }
 
     private void BallBounce()
