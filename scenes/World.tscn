@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://c7u1okmvwavso"]
 
 [ext_resource type="Texture2D" uid="uid://bhpbt2shht4" path="res://assets/art/backgrounds/pitch-background.png" id="1_d1c63"]
+[ext_resource type="Script" uid="uid://cnelne1p1torc" path="res://scenes/Camera2d.cs" id="1_hlk0d"]
 [ext_resource type="Texture2D" uid="uid://fb8rx2m64put" path="res://assets/art/backgrounds/pitch-pattern.png" id="2_1lgw5"]
 [ext_resource type="Texture2D" uid="uid://cm71cjcbvlpo0" path="res://assets/art/backgrounds/pitch-lines.png" id="3_hlk0d"]
 [ext_resource type="PackedScene" uid="uid://c4j4en4ko34wd" path="res://scenes/characters/Player.tscn" id="4_0uv0p"]
 [ext_resource type="PackedScene" uid="uid://cbqw20c2xa57i" path="res://scenes/ball/Ball.tscn" id="5_1lgw5"]
 
 [node name="World" type="Node2D" unique_id=49832549]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1978937964 node_paths=PackedStringArray("ball")]
+limit_left = 0
+limit_top = 0
+limit_right = 850
+limit_bottom = 360
+position_smoothing_enabled = true
+script = ExtResource("1_hlk0d")
+ball = NodePath("../ActorsContainer/Ball")
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=1947007811]
 
