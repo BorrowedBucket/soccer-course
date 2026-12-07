@@ -23,11 +23,11 @@ public partial class PlayerStatePassing : PlayerState
                 .Where(p => p != player)
                 .OrderBy(p => p.Position.DistanceSquaredTo(player.Position))
                 .FirstOrDefault();
-        
-        GD.Print(passTarget);
 
-        var target = new Vector2(10, 10);
-        ball.Pass(target);
+        var destination = passTarget != null
+            ? passTarget.Position + passTarget.Velocity
+            : ball.Position + player.Heading * player.Speed;
+        ball.Pass(destination);
         
         TransitionState(Player.State.Moving);
     }
