@@ -16,6 +16,7 @@ public partial class Player : CharacterBody2D
     // Node variables
     private AnimationPlayer animationPlayer;
     private Sprite2D playerSprite;
+    private Area2D teammateDetectionArea;
     
     // Variables
     public Vector2 Heading { get; private set; } = Vector2.Right;
@@ -33,6 +34,7 @@ public partial class Player : CharacterBody2D
     public enum State
     {
         Moving,
+        Passing,
         Tackling,
         Recovering,
         PreppingShot,
@@ -45,9 +47,9 @@ public partial class Player : CharacterBody2D
     {
         animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
         playerSprite = GetNode<Sprite2D>("%PlayerSprite");
+        teammateDetectionArea = GetNode<Area2D>("%TeammateDetectionArea");
         
         SwitchState(State.Moving);
-        
     }
 
     public override void _Process(double delta)
@@ -91,7 +93,7 @@ public partial class Player : CharacterBody2D
         }
 
         currentState = stateFactory.Create(state);
-        currentState.Setup(this, stateData, animationPlayer, ball);
+        currentState.Setup(this, stateData, animationPlayer, ball, teammateDetectionArea);
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "PlayerStateMachine: " + state;
         CallDeferred("add_child", currentState);

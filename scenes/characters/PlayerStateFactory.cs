@@ -10,6 +10,7 @@ public class PlayerStateFactory
     public PlayerStateFactory()
     {
         states.Add(Player.State.Moving, () => new PlayerStateMoving());
+        states.Add(Player.State.Passing, () => new PlayerStatePassing());
         states.Add(Player.State.Tackling, () => new PlayerStateTackling());
         states.Add(Player.State.Recovering, () => new PlayerStateRecovering());
         states.Add(Player.State.PreppingShot, () => new PlayerStatePreppingShot());

@@ -27,10 +27,19 @@ public partial class PlayerStateMoving : PlayerState
     {
         var direction = KeyUtils.GetInputVector(player.Scheme);
         player.Velocity = direction * player.Speed;
+        
+        if (player.Velocity != Vector2.Zero)
+        {
+            teammateDetectionArea.Rotation = player.Velocity.Angle();
+        }
 
         if (player.HasBall() && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
         {
             TransitionState(Player.State.PreppingShot);
+        }
+        if (player.HasBall() && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Pass))
+        {
+            TransitionState(Player.State.Passing);
         }
 
         if (!player.HasBall() && player.Velocity != Vector2.Zero &&

@@ -11,13 +11,19 @@ public partial class PlayerState : Node
     protected Ball ball { get; private set; }
     protected AnimationPlayer animationPlayer { get; private set; }
     protected PlayerStateData stateData { get; private set; }
+    protected Area2D teammateDetectionArea;
 
-    public void Setup(Player contextPlayer, PlayerStateData contextData, AnimationPlayer contextAnimationPlayer, Ball contextBall)
+    public void Setup(Player contextPlayer,
+        PlayerStateData contextData,
+        AnimationPlayer contextAnimationPlayer,
+        Ball contextBall,
+        Area2D contextTeammateDetectionArea)
     {
         player = contextPlayer;
         animationPlayer = contextAnimationPlayer;
         stateData = contextData;
         ball = contextBall;
+        teammateDetectionArea = contextTeammateDetectionArea;
     }
 
     public virtual void TransitionState(Player.State nextState, PlayerStateData stateData = null)
