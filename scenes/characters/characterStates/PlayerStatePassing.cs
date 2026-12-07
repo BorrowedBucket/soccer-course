@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Linq;
+using Game.Balls.States;
 
 namespace Game.Characters.States;
 
@@ -15,7 +16,6 @@ public partial class PlayerStatePassing : PlayerState
     public override void OnAnimationComplete()
     {
         var passTarget = FindTeammateInView();
-        GD.Print(passTarget);
 
         Player FindTeammateInView() =>
             teammateDetectionArea.GetOverlappingBodies()
@@ -23,6 +23,11 @@ public partial class PlayerStatePassing : PlayerState
                 .Where(p => p != player)
                 .OrderBy(p => p.Position.DistanceSquaredTo(player.Position))
                 .FirstOrDefault();
+        
+        GD.Print(passTarget);
+
+        var target = new Vector2(10, 10);
+        ball.Pass(target);
         
         TransitionState(Player.State.Moving);
     }

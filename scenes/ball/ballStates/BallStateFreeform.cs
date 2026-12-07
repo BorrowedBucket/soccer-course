@@ -5,8 +5,6 @@ namespace Game.Balls.States;
 
 public partial class BallStateFreeform : BallState
 {
-    private const float AirFriction = 35.0f;
-    private const float GroundFriction = 250.0f;
     private const float Bounciness = 0.8f;
     
     public override void _EnterTree()
@@ -22,7 +20,7 @@ public partial class BallStateFreeform : BallState
     public override void _PhysicsProcess(double delta)
     {
         SetBallAnimationFromVelocity();
-        var friction = ball.Height > 0 ? AirFriction : GroundFriction;
+        var friction = ball.Height > 0 ? ball.AirFriction : ball.GroundFriction;
         ball.Velocity = ball.Velocity.MoveToward(Vector2.Zero, friction * (float)delta);
         ProcessGravity((float)delta, Bounciness);
         SetSpriteHeight();

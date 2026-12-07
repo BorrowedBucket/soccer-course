@@ -7,7 +7,9 @@ namespace Game.Balls;
 public partial class Ball : AnimatableBody2D
 {
     // Export variables
-
+    [Export] public float AirFriction;
+    [Export] public float GroundFriction;
+    
     
     // Node variables
     public Sprite2D BallSprite { get; private set; }
@@ -56,6 +58,17 @@ public partial class Ball : AnimatableBody2D
         Carrier = null;
         
         SwitchState(State.Shot);
+    }
+
+    public void Pass(Vector2 destionation)
+    {
+        var direction = Position.DirectionTo(destionation);
+        var distance = Position.DistanceTo(destionation);
+        var intensity = Mathf.Sqrt(2 * distance * GroundFriction);
+        Velocity = direction * intensity;
+        Carrier = null;
+        
+        SwitchState(State.Freeform);
     }
 
     private void SwitchState(State state)
