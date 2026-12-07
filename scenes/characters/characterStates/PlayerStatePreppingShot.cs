@@ -30,7 +30,9 @@ public partial class PlayerStatePreppingShot : PlayerState
             var bonus = Mathf.Ease(easeTime, EaseRewardFactor);
             var shotPower = player.Power * (1 + bonus);
 
-            shotDirection = shotDirection.Normalized();
+            shotDirection = shotDirection == Vector2.Zero
+                ? player.Heading
+                : shotDirection.Normalized();
 
             var stateData = new PlayerStateData.Builder()
                 .WithShotDirection(shotDirection)

@@ -24,6 +24,5 @@ public partial class PlayerStateShooting : PlayerState
     private void ShootBall()
     {
         ball.Shoot(stateData.ShotDirection * stateData.ShotPower);
-        
     }
 }
