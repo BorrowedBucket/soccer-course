@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://co8dqh72nig44"]
+
+[ext_resource type="Script" uid="uid://caph7fxaxamvu" path="res://scenes/goal/Goal.cs" id="1_gqrin"]
+[ext_resource type="Texture2D" uid="uid://dfh8sfcawmiqr" path="res://assets/art/backgrounds/goal-top.png" id="1_qdqlm"]
+[ext_resource type="Texture2D" uid="uid://clc710grlte7n" path="res://assets/art/backgrounds/goal-bottom.png" id="2_gqrin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mvs0"]
+size = Vector2(26, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6oonm"]
+size = Vector2(26, 2)
+
+[node name="Goal" type="Node2D" unique_id=2035554298]
+script = ExtResource("1_gqrin")
+
+[node name="TopFrameSprite" type="Sprite2D" parent="." unique_id=917435005]
+position = Vector2(0, -65)
+texture = ExtResource("1_qdqlm")
+centered = false
+offset = Vector2(-23, -59)
+
+[node name="BottomFrameSprite" type="Sprite2D" parent="." unique_id=2091353523]
+texture = ExtResource("2_gqrin")
+centered = false
+offset = Vector2(-23, -125)
+
+[node name="BackNetArea" type="Area2D" parent="." unique_id=1008027023]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BackNetArea" unique_id=981402530]
+polygon = PackedVector2Array(-20, -2, -12, -65, -10, -65, -18, -2)
+
+[node name="BottomFrame" type="StaticBody2D" parent="." unique_id=2035844209]
+position = Vector2(-3, -1)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomFrame" unique_id=1845505284]
+shape = SubResource("RectangleShape2D_3mvs0")
+
+[node name="TopFrame" type="StaticBody2D" parent="." unique_id=1603203686]
+position = Vector2(7, -67)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopFrame" unique_id=2062551209]
+shape = SubResource("RectangleShape2D_6oonm")

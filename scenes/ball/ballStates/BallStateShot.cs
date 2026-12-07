@@ -5,7 +5,7 @@ namespace Game.Balls.States;
 public partial class BallStateShot : BallState
 {
     private const float ShotSpriteScale = 0.8f;
-    private const float ShotHeight = 25.0f;
+    private const float ShotHeight = 5.0f;
     
     private Timer shotTimer;
     
@@ -28,7 +28,9 @@ public partial class BallStateShot : BallState
     public override void _PhysicsProcess(double delta)
     {
         SetSpriteHeight();
-        ball.MoveAndCollide(ball.Velocity * (float)delta);
+        
+        if (MoveAndBounce((float)delta))
+            EmitSignalStateTransitionRequested(Ball.State.Freeform);
     }
 
     public override void _ExitTree()

@@ -21,7 +21,8 @@ public partial class Ball : AnimatableBody2D
     public Player Carrier;
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
-    public Vector2 Velocity { get; set; } = Vector2.Zero;
+    public float Bounciness { get; private set; } = 0.8f;
+    public Vector2 Velocity { get; set; } = Vector2.Zero; // only set through ball and ball states. for others, call methods.
     private BallState currentState;
     private BallStateFactory stateFactory = new();
     
@@ -69,6 +70,11 @@ public partial class Ball : AnimatableBody2D
         Carrier = null;
         
         SwitchState(State.Freeform);
+    }
+
+    public void StopInNet()
+    {
+        Velocity = Vector2.Zero;
     }
 
     private void SwitchState(State state)

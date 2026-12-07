@@ -94,4 +94,14 @@ public partial class BallState : Node
         spritePosition.Y = -ball.Height;
         ballSprite.Position = spritePosition;
     }
+
+    protected bool MoveAndBounce(float delta)
+    {
+        var collision = ball.MoveAndCollide(ball.Velocity * delta);
+        if (collision == null)
+            return false;
+
+        ball.Velocity = ball.Velocity.Bounce(collision.GetNormal()) * ball.Bounciness;
+        return true;
+    }
 }

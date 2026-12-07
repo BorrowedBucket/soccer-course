@@ -5,8 +5,6 @@ namespace Game.Balls.States;
 
 public partial class BallStateFreeform : BallState
 {
-    private const float Bounciness = 0.8f;
-    
     public override void _EnterTree()
     {
         playerDetectionArea.BodyEntered += OnBodyEntered;
@@ -22,9 +20,9 @@ public partial class BallStateFreeform : BallState
         SetBallAnimationFromVelocity();
         var friction = ball.Height > 0 ? ball.AirFriction : ball.GroundFriction;
         ball.Velocity = ball.Velocity.MoveToward(Vector2.Zero, friction * (float)delta);
-        ProcessGravity((float)delta, Bounciness);
+        ProcessGravity((float)delta, ball.Bounciness);
         SetSpriteHeight();
-        ball.MoveAndCollide(ball.Velocity * (float)delta);
+        MoveAndBounce((float)delta);
     }
 
     private void OnBodyEntered(Node2D body)
