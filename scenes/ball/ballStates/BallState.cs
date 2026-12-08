@@ -10,6 +10,9 @@ public partial class BallState : Node
     // Variables
     public const float Gravity = 600.0f;
     
+    // Getters
+    public virtual bool CanAirInteract => false;
+    
     // References
     protected Ball ball { get; private set; }
     protected Area2D playerDetectionArea { get; private set; }

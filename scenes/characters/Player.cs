@@ -1,8 +1,7 @@
-using System.Xml;
 using Game.Characters.States;
 using Game.Balls;
 using Godot;
-using Godot.Collections;
+using System.Collections.Generic;
 
 namespace Game.Characters;
 
@@ -19,10 +18,14 @@ public partial class Player : CharacterBody2D
     private AnimationPlayer animationPlayer;
     private Sprite2D playerSprite;
     private Area2D teammateDetectionArea;
+    private Area2D ballDetectionArea;
     private Sprite2D controlSprite;
     
     // Variables
     public Vector2 Heading { get; private set; } = Vector2.Right;
+    public float Height = 0.0f;
+    public float HeightVelocity = 0.0f;
+    private const float Gravity = 8.0f;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
     
@@ -49,16 +52,22 @@ public partial class Player : CharacterBody2D
         Tackling,
         Recovering,
         PreppingShot,
-        Shooting
+        Shooting,
+        Header,
+        VolleyKick,
+        BicycleKick
     }
 
+    // Getters
     public ControlScheme Scheme => controlScheme;
+    public bool HasBall => ball.Carrier == this;
     
     public override void _Ready()
     {
         animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
         playerSprite = GetNode<Sprite2D>("%PlayerSprite");
         teammateDetectionArea = GetNode<Area2D>("%TeammateDetectionArea");
+        ballDetectionArea = GetNode<Area2D>("BallDetectionArea");
         controlSprite = GetNode<Sprite2D>("PlayerSprite/ControlSprite");
 
         SetControlTexture();
@@ -75,6 +84,7 @@ public partial class Player : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        ProcessGravity((float)delta);
         MoveAndSlide();
     }
 
@@ -93,24 +103,31 @@ public partial class Player : CharacterBody2D
             _ => Heading
         };
     }
-    
-    public bool HasBall()
-    {
-        return ball.Carrier == this;
-    }
 
     private void SwitchState(State state, PlayerStateData stateData = null)
     {
-        if (currentState != null)
-        {
-            currentState.QueueFree();
-        }
+        currentState?.QueueFree();
 
         currentState = stateFactory.Create(state);
-        currentState.Setup(this, stateData, animationPlayer, ball, teammateDetectionArea);
+        currentState.Setup(this, stateData, animationPlayer, ball, teammateDetectionArea, ballDetectionArea);
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "PlayerStateMachine: " + state;
         CallDeferred("add_child", currentState);
+    }
+    
+    private void ProcessGravity(float delta)
+    {
+        if (Height > 0)
+        {
+            HeightVelocity -= Gravity * delta;
+            Height += HeightVelocity;
+            if (Height < 0)
+            {
+                Height = 0;
+            }
+        }
+
+        playerSprite.Position = Vector2.Up * Height;
     }
 
     private void SetControlTexture()
@@ -120,7 +137,7 @@ public partial class Player : CharacterBody2D
     
     private void SetSpriteVisibility()
     {
-        controlSprite.Visible = HasBall() || (controlScheme != ControlScheme.CPU);
+        controlSprite.Visible = HasBall || (controlScheme != ControlScheme.CPU);
     }
     
     private void FlipSprite()

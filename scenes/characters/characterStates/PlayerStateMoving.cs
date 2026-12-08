@@ -33,20 +33,34 @@ public partial class PlayerStateMoving : PlayerState
             teammateDetectionArea.Rotation = player.Velocity.Angle();
         }
 
-        if (player.HasBall() && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+        if (player.HasBall)
         {
-            TransitionState(Player.State.PreppingShot);
+            if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Pass))
+            {
+                TransitionState(Player.State.Passing);
+            }
+            else if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+            {
+                TransitionState(Player.State.PreppingShot);
+            }
         }
-        if (player.HasBall() && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Pass))
+        else if (ball.CanAirInteract && (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot)))
         {
-            TransitionState(Player.State.Passing);
-        }
+            if (player.Velocity == Vector2.Zero)
+            {
 
-        if (!player.HasBall() && player.Velocity != Vector2.Zero &&
-            KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
-        {
-            TransitionState(Player.State.Tackling);
+            }
+            else
+            {
+                TransitionState(Player.State.Header);
+            }
         }
+        
+        // if (!player.HasBall && player.Velocity != Vector2.Zero &&
+        //     KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+        // {
+        //     TransitionState(Player.State.Tackling);
+        // }
         
     }
 }

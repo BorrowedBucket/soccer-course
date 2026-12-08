@@ -7,6 +7,7 @@ public partial class BallStateCarried : BallState
 {
     private readonly Vector2 offsetFromPlayer = new Vector2(10, 2);
     private Tween bounceTween;
+    private Vector2 bounceOffset = Vector2.Zero;
     
     public override void _EnterTree()
     {
@@ -51,6 +52,7 @@ public partial class BallStateCarried : BallState
         }
         
         ProcessGravity((float)delta);
+        UpdateSpritePosition();
     }
 
     private void BallBounce()
@@ -58,26 +60,28 @@ public partial class BallStateCarried : BallState
         bounceTween = CreateTween();
 
         var peakOffset = new Vector2(7f, -2f);
-        var sprite = ball.BallSprite;
-        var startOffset = new Vector2(
-            sprite.Position.X * carrier.Heading.X,
-            sprite.Position.Y);
 
         var applyOffset = Callable.From<Vector2>(offset =>
         {
-            float x = carrier.Velocity == Vector2.Zero
-                ? sprite.Position.X
-                : carrier.Heading.X * offset.X;
-
-            sprite.Position = new Vector2(x, offset.Y);
+            var isMoving = carrier.Velocity != Vector2.Zero;
+            bounceOffset = new Vector2(
+                isMoving ? offset.X : bounceOffset.X,
+                offset.Y);
         });
 
-        bounceTween.TweenMethod(applyOffset, startOffset, peakOffset, .3f)
+        bounceTween.TweenMethod(applyOffset, bounceOffset, peakOffset, .3f)
             .SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.Out);
 
         bounceTween.TweenMethod(applyOffset, peakOffset, Vector2.Zero, .5f)
             .SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.In);
+    }
+
+    private void UpdateSpritePosition()
+    {
+        ballSprite.Position = new Vector2(
+            bounceOffset.X * carrier.Heading.X, // bounce sideways, in the facing direction
+            bounceOffset.Y - ball.Height); // bounce up and down, plus height
     }
 }

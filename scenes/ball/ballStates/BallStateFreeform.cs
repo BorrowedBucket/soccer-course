@@ -5,6 +5,9 @@ namespace Game.Balls.States;
 
 public partial class BallStateFreeform : BallState
 {
+    // Getters
+    public override bool CanAirInteract => true;
+
     public override void _EnterTree()
     {
         playerDetectionArea.BodyEntered += OnBodyEntered;

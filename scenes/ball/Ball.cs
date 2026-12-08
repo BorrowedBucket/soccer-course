@@ -9,7 +9,8 @@ public partial class Ball : AnimatableBody2D
     // Export variables
     [Export] public float AirFriction;
     [Export] public float GroundFriction;
-    
+    [Export] public float AirConnectMinHeight;
+    [Export] public float AirConnectMaxHeight;
     
     // Node variables
     public Sprite2D BallSprite { get; private set; }
@@ -23,6 +24,7 @@ public partial class Ball : AnimatableBody2D
     public float HeightVelocity = 0.0f;
     public float Bounciness { get; private set; } = 0.8f;
     public Vector2 Velocity { get; set; } = Vector2.Zero; // only set through ball and ball states. for others, call methods.
+    private const float DistanceHighPass = 130.0f;
     private BallState currentState;
     private BallStateFactory stateFactory = new();
     
@@ -34,6 +36,11 @@ public partial class Ball : AnimatableBody2D
         Freeform,
         Shot
     }
+    
+    // Getters
+    public bool IsFreeform => currentState is BallStateFreeform;
+    public bool CanAirInteract => currentState is { CanAirInteract: true };
+    public bool CanAirConnect => AirConnectMinHeight <= Height && Height <= AirConnectMaxHeight;
 
     public override void _Ready()
     {
@@ -61,12 +68,16 @@ public partial class Ball : AnimatableBody2D
         SwitchState(State.Shot);
     }
 
-    public void Pass(Vector2 destionation)
+    public void Pass(Vector2 destination)
     {
-        var direction = Position.DirectionTo(destionation);
-        var distance = Position.DistanceTo(destionation);
+        var direction = Position.DirectionTo(destination);
+        var distance = Position.DistanceTo(destination);
         var intensity = Mathf.Sqrt(2 * distance * GroundFriction);
         Velocity = direction * intensity;
+        if (distance > DistanceHighPass)
+        {
+            HeightVelocity = BallState.Gravity * distance / ((float)1.8 * intensity);
+        }
         Carrier = null;
         
         SwitchState(State.Freeform);
@@ -76,6 +87,7 @@ public partial class Ball : AnimatableBody2D
     {
         Velocity = Vector2.Zero;
     }
+    
 
     private void SwitchState(State state)
     {

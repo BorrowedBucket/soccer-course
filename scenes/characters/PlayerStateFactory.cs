@@ -15,6 +15,9 @@ public class PlayerStateFactory
         states.Add(Player.State.Recovering, () => new PlayerStateRecovering());
         states.Add(Player.State.PreppingShot, () => new PlayerStatePreppingShot());
         states.Add(Player.State.Shooting, () => new PlayerStateShooting());
+        states.Add(Player.State.BicycleKick, () => new PlayerStateBicycleKick());
+        states.Add(Player.State.VolleyKick, () => new PlayerStateVolleyKick());
+        states.Add(Player.State.Header, () => new PlayerStateHeader());
     }
 
     public PlayerState Create(Player.State state)
