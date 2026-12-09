@@ -9,6 +9,8 @@ public partial class PlayerStateHeader : PlayerState
     private const float BonusPower = 1.3f;
     private const float HeightStart = 0.1f;
     private const float HeightVelocity = 1.5f;
+    private const float BallHeightMin = 10.0f;
+    private const float BallHeightMax = 30.0f;
     
     public override void _EnterTree()
     {
@@ -34,7 +36,7 @@ public partial class PlayerStateHeader : PlayerState
 
     private void OnBallEntered(Node2D body)
     {
-        if (body is not Ball { CanAirConnect: true })
+        if (body is not Ball contactBall || !contactBall.CanAirConnect(BallHeightMin, BallHeightMax))
             return;
 
         ball.Shoot(player.Velocity.Normalized() * player.Power * BonusPower);

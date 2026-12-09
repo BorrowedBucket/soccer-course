@@ -9,8 +9,6 @@ public partial class Ball : AnimatableBody2D
     // Export variables
     [Export] public float AirFriction;
     [Export] public float GroundFriction;
-    [Export] public float AirConnectMinHeight;
-    [Export] public float AirConnectMaxHeight;
     
     // Node variables
     public Sprite2D BallSprite { get; private set; }
@@ -40,7 +38,7 @@ public partial class Ball : AnimatableBody2D
     // Getters
     public bool IsFreeform => currentState is BallStateFreeform;
     public bool CanAirInteract => currentState is { CanAirInteract: true };
-    public bool CanAirConnect => AirConnectMinHeight <= Height && Height <= AirConnectMaxHeight;
+    public bool CanAirConnect(float airConnectMinHeight, float airConnectMaxHeight) => airConnectMinHeight <= Height && Height <= airConnectMaxHeight;
 
     public override void _Ready()
     {

@@ -48,7 +48,14 @@ public partial class PlayerStateMoving : PlayerState
         {
             if (player.Velocity == Vector2.Zero)
             {
-
+                if (player.IsFacingTargetGoal())
+                {
+                    TransitionState(Player.State.VolleyKick);
+                }
+                else
+                {
+                    TransitionState(Player.State.BicycleKick);
+                }
             }
             else
             {

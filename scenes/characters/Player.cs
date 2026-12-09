@@ -2,6 +2,7 @@ using Game.Characters.States;
 using Game.Balls;
 using Godot;
 using System.Collections.Generic;
+using Game.Goals;
 
 namespace Game.Characters;
 
@@ -11,6 +12,8 @@ public partial class Player : CharacterBody2D
     // Export variables
     [Export] public float Speed { get; private set; }
     [Export] public float Power { get; private set; }
+    [Export] public Goal GoalHome { get; private set; }
+    [Export] public Goal GoalAway { get; private set; }
     [Export] private Ball ball; 
     [Export] private ControlScheme controlScheme;
 
@@ -102,6 +105,12 @@ public partial class Player : CharacterBody2D
             < 0 => Vector2.Left,
             _ => Heading
         };
+    }
+    
+    public bool IsFacingTargetGoal()
+    {
+        var toGoal = GlobalPosition.DirectionTo(GoalAway.GlobalPosition);
+        return Heading.Dot(toGoal) > 0;
     }
 
     private void SwitchState(State state, PlayerStateData stateData = null)

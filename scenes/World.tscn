@@ -50,10 +50,12 @@ y_sort_enabled = true
 y_sort_enabled = true
 
 [node name="GoalHome" parent="ActorsContainer/PitchObjects" unique_id=2035554298 instance=ExtResource("5_0uv0p")]
+unique_name_in_owner = true
 y_sort_enabled = true
 position = Vector2(35, 220)
 
 [node name="GoalAway" parent="ActorsContainer/PitchObjects" unique_id=370435436 instance=ExtResource("5_0uv0p")]
+unique_name_in_owner = true
 y_sort_enabled = true
 position = Vector2(815, 219)
 scale = Vector2(-1, 1)
@@ -107,17 +109,23 @@ collision_mask = 0
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ActorsContainer/PitchObjects/RightWall/StaticBody2D" unique_id=1420644212]
 polygon = PackedVector2Array(14, -1, 24, -1, 10, 121, 0, 121)
 
-[node name="Player" parent="ActorsContainer" unique_id=598758700 node_paths=PackedStringArray("ball") instance=ExtResource("4_0uv0p")]
+[node name="Player" parent="ActorsContainer" unique_id=598758700 node_paths=PackedStringArray("GoalHome", "GoalAway", "ball") instance=ExtResource("4_0uv0p")]
 position = Vector2(131, 96)
+GoalHome = NodePath("../PitchObjects/GoalHome")
+GoalAway = NodePath("../PitchObjects/GoalAway")
 ball = NodePath("../Ball")
 
-[node name="Player2" parent="ActorsContainer" unique_id=1966851016 node_paths=PackedStringArray("ball") instance=ExtResource("4_0uv0p")]
+[node name="Player2" parent="ActorsContainer" unique_id=1966851016 node_paths=PackedStringArray("GoalHome", "GoalAway", "ball") instance=ExtResource("4_0uv0p")]
 position = Vector2(196, 100)
+GoalHome = NodePath("../PitchObjects/GoalHome")
+GoalAway = NodePath("../PitchObjects/GoalAway")
 ball = NodePath("../Ball")
 controlScheme = 1
 
-[node name="Player3" parent="ActorsContainer" unique_id=1530825725 node_paths=PackedStringArray("ball") instance=ExtResource("4_0uv0p")]
+[node name="Player3" parent="ActorsContainer" unique_id=1530825725 node_paths=PackedStringArray("GoalHome", "GoalAway", "ball") instance=ExtResource("4_0uv0p")]
 position = Vector2(156, 126)
+GoalHome = NodePath("../PitchObjects/GoalHome")
+GoalAway = NodePath("../PitchObjects/GoalAway")
 ball = NodePath("../Ball")
 controlScheme = 2
 

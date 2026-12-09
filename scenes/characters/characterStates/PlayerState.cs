@@ -13,6 +13,8 @@ public partial class PlayerState : Node
     protected PlayerStateData stateData { get; private set; }
     protected Area2D teammateDetectionArea;
     protected Area2D ballDetectionArea;
+    protected Node2D goalHome;
+    protected Node2D goalAway;
 
     public void Setup(Player contextPlayer,
         PlayerStateData contextData,
