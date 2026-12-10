@@ -6,7 +6,7 @@ namespace Game.Characters.States;
 
 public partial class PlayerStateVolleyKick : PlayerState
 {
-    private const float BonusPower = 2.0f;
+    private const float BonusPower = 1.6f;
     private const float BallHeightMin = 1.0f;
     private const float BallHeightMax = 20.0f;
     
