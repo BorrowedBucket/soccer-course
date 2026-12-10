@@ -29,6 +29,7 @@ public partial class Player : CharacterBody2D
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
     private const float Gravity = 8.0f;
+    private const float BallControlHeight = 8.0f;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
     
@@ -58,7 +59,8 @@ public partial class Player : CharacterBody2D
         Shooting,
         Header,
         VolleyKick,
-        BicycleKick
+        BicycleKick,
+        ChestControl
     }
 
     // Getters
@@ -107,11 +109,20 @@ public partial class Player : CharacterBody2D
         };
     }
     
+    public void BallControl()
+    {
+        if (ball.Height > BallControlHeight)
+        {
+            SwitchState(Player.State.ChestControl);
+        }
+    }
+    
     public bool IsFacingTargetGoal()
     {
         var toGoal = GlobalPosition.DirectionTo(GoalAway.GlobalPosition);
         return Heading.Dot(toGoal) > 0;
     }
+    
 
     private void SwitchState(State state, PlayerStateData stateData = null)
     {

@@ -33,6 +33,7 @@ public partial class BallStateFreeform : BallState
         if (body is Player player)
         {
             ball.Carrier = player;
+            player.BallControl();
             EmitSignalStateTransitionRequested(Ball.State.Carried);
         }
     }
