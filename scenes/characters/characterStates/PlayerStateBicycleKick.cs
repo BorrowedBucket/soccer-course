@@ -27,7 +27,7 @@ public partial class PlayerStateBicycleKick : PlayerState
         if (body is not Ball contactBall || !contactBall.CanAirConnect(BallHeightMin, BallHeightMax))
             return;
 
-        var destination = player.GoalAway.GetRandomPosition();
+        var destination = player.TargetGoal.GetRandomPosition();
         var direction = ball.Position.DirectionTo(destination);
         ball.Shoot(direction * player.Power * BonusPower);
         

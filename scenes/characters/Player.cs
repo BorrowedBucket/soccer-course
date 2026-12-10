@@ -3,6 +3,7 @@ using Game.Balls;
 using Godot;
 using System.Collections.Generic;
 using Game.Goals;
+using Game.Resources;
 
 namespace Game.Characters;
 
@@ -12,10 +13,10 @@ public partial class Player : CharacterBody2D
     // Export variables
     [Export] public float Speed { get; private set; }
     [Export] public float Power { get; private set; }
-    [Export] public Goal GoalHome { get; private set; }
-    [Export] public Goal GoalAway { get; private set; }
+    [Export] public Goal OwnGoal { get; private set; }
+    [Export] public Goal TargetGoal { get; private set; }
     [Export] private Ball ball; 
-    [Export] private ControlScheme controlScheme;
+    [Export] private ControlScheme controlScheme = ControlScheme.CPU;
 
     // Node variables
     private AnimationPlayer animationPlayer;
@@ -25,6 +26,9 @@ public partial class Player : CharacterBody2D
     private Sprite2D controlSprite;
     
     // Variables
+    public string PlayerFullName { get; private set; } = "";
+    public Role PlayerRole { get; private set; } = Role.Midfield;
+    public SkinColor PlayerSkinColor { get; private set; } = SkinColor.Medium;
     public Vector2 Heading { get; private set; } = Vector2.Right;
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
@@ -63,6 +67,21 @@ public partial class Player : CharacterBody2D
         ChestControl
     }
 
+    public enum Role
+    {
+        Goalie,
+        Defense,
+        Midfield,
+        Offense
+    }
+
+    public enum SkinColor
+    {
+        Light,
+        Medium,
+        Dark
+    }
+
     // Getters
     public ControlScheme Scheme => controlScheme;
     public bool HasBall => ball.Carrier == this;
@@ -93,6 +112,21 @@ public partial class Player : CharacterBody2D
         MoveAndSlide();
     }
 
+    public void Initialize(Vector2 contextPosition, Ball contextBall, Goal contextOwnGoal, Goal contextTargetGoal, PlayerResource contextPlayerData)
+    {
+        Position = contextPosition;
+        ball = contextBall;
+        OwnGoal = contextOwnGoal;
+        TargetGoal = contextTargetGoal;
+        Speed = contextPlayerData.Speed;
+        Power = contextPlayerData.Power;
+        PlayerFullName = contextPlayerData.FullName;
+        PlayerRole = contextPlayerData.Role;
+        PlayerSkinColor = contextPlayerData.SkinColor;
+        Heading = TargetGoal.Position.X < Position.X ? Vector2.Left : Vector2.Right;
+    }
+        
+
     public void SetMovementAnimation()
     {
         var animation = Velocity != Vector2.Zero ? "run" : "idle";
@@ -119,10 +153,16 @@ public partial class Player : CharacterBody2D
     
     public bool IsFacingTargetGoal()
     {
-        var toGoal = GlobalPosition.DirectionTo(GoalAway.GlobalPosition);
+        var toGoal = GlobalPosition.DirectionTo(TargetGoal.GlobalPosition);
         return Heading.Dot(toGoal) > 0;
     }
-    
+
+    public void SetControlScheme(ControlScheme scheme)
+    {
+        controlScheme = scheme;
+        SetControlTexture();
+
+    }
 
     private void SwitchState(State state, PlayerStateData stateData = null)
     {
