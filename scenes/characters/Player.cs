@@ -31,8 +31,11 @@ public partial class Player : CharacterBody2D
     public SkinColor PlayerSkinColor { get; private set; } = SkinColor.Medium;
     public Country PlayerCountry { get; private set; } = Country.Default;
     public Vector2 Heading { get; private set; } = Vector2.Right;
+    public Vector2 SpawnPosition { get; private set; } = Vector2.Zero;
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
+    public AIBehaviour aiBehaviour;
+    public float WeightOnDutySteering = 0.0f;
     private const float Gravity = 8.0f;
     private const float BallControlHeight = 8.0f;
     private PlayerState currentState;
@@ -99,6 +102,7 @@ public partial class Player : CharacterBody2D
     // Getters
     public ControlScheme Scheme => controlScheme;
     public bool HasBall => ball.Carrier == this;
+    public void ProcessAI() => aiBehaviour.ProcessAI();
     
     public override void _Ready()
     {
@@ -107,18 +111,21 @@ public partial class Player : CharacterBody2D
         teammateDetectionArea = GetNode<Area2D>("%TeammateDetectionArea");
         ballDetectionArea = GetNode<Area2D>("BallDetectionArea");
         controlSprite = GetNode<Sprite2D>("PlayerSprite/ControlSprite");
+        
+        SpawnPosition = Position;
 
         SetShaderProperties();
 
         SetControlTexture();
         
         SwitchState(State.Moving);
+        
+        aiBehaviour = new AIBehaviour(this, ball);
     }
 
     public override void _Process(double delta)
     {
         SetSpriteVisibility();
-        
         FlipSprite();
     }
 

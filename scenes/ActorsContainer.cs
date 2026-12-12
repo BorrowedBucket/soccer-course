@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Game.Balls;
 using Game.Goals;
@@ -17,26 +18,42 @@ public partial class ActorsContainer : Node2D
     [Export] private Player.Country teamAway;
     [Export] private PackedScene playerPrefab;
 
+    private const int DurationWeightOnDutySteering = 200;
+
+    private List<Player> squadHome = new();
+    private List<Player> squadAway = new();
     private Node2D spawns;
+    private ulong nextWeightOnDutySteeringUpdateTime = Time.GetTicksMsec();
+    
+    private IEnumerable<Player> AllPlayers => squadHome.Concat(squadAway); // might use it later for some logic, so keeping it here for now
 
     public override void _Ready()
     {
         spawns = GetNode<Node2D>("%Spawns");
-
-        SpawnPlayers(teamHome, goalHome);
+        
+        squadHome = SpawnPlayers(teamHome, goalHome);
         
         var flippedSpawn = spawns.Scale;
         flippedSpawn.X = -1;
         spawns.Scale = flippedSpawn;
         
-        SpawnPlayers(teamAway, goalAway);
-
-        var player = GetChildren().OfType<Player>().ElementAt(4);
-        player.SetControlScheme(Player.ControlScheme.P1);
+        squadAway = SpawnPlayers(teamAway, goalAway);
+        
+        squadHome[4].SetControlScheme(Player.ControlScheme.P1);
     }
 
-    private void SpawnPlayers(Player.Country country, Goal ownGoal)
+    public override void _PhysicsProcess(double delta)
     {
+        if (Time.GetTicksMsec() >= nextWeightOnDutySteeringUpdateTime)
+        {
+            SetOnDutyWeights();
+            nextWeightOnDutySteeringUpdateTime = Time.GetTicksMsec() + DurationWeightOnDutySteering;
+        }
+    }
+
+    private List<Player> SpawnPlayers(Player.Country country, Goal ownGoal)
+    {
+        var playerNodes = new List<Player>();
         var players = DataLoader.GetSquad(country);
         var targetGoal = ownGoal == goalAway ? goalHome : goalAway;
 
@@ -45,8 +62,11 @@ public partial class ActorsContainer : Node2D
             Vector2 playerPosition = spawns.GetChild<Node2D>(i).GlobalPosition;
             var playerData = players[i];
             var player = SpawnPlayer(playerPosition, ball, ownGoal, targetGoal, playerData, country);
+            playerNodes.Add(player);
             AddChild(player);
         }
+
+        return playerNodes;
     }
 
     private Player SpawnPlayer(Vector2 playerPosition, Ball playerBall, Goal ownGoal, Goal targetGoal,
@@ -55,5 +75,21 @@ public partial class ActorsContainer : Node2D
         var player = playerPrefab.Instantiate<Player>();
         player.Initialize(playerPosition, playerBall, ownGoal, targetGoal, playerResource, country);
         return player;
+    }
+
+    private void SetOnDutyWeights()
+    {
+        foreach (var squad in new[] { squadHome, squadAway })
+        {
+            var cpuPlayersByDistance = squad
+                .Where(p => p.Scheme == Player.ControlScheme.CPU && p.PlayerRole != Player.Role.Goalie)
+                .OrderBy(p => p.GlobalPosition.DistanceSquaredTo(ball.GlobalPosition))
+                .ToList();
+            
+            for (int i = 0; i < cpuPlayersByDistance.Count; i++)
+            {
+                cpuPlayersByDistance[i].WeightOnDutySteering = 1 - Mathf.Ease(i / 10.0f, 0.1f);
+            }
+        }
     }
 }

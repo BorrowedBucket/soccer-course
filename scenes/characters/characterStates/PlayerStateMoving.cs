@@ -15,7 +15,7 @@ public partial class PlayerStateMoving : PlayerState
                 HandleHumanMovement();
                 break;
             case Player.ControlScheme.CPU:
-                // temp
+                player.ProcessAI();
                 break;
         }
         
