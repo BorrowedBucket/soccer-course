@@ -2,6 +2,7 @@ using Game.Characters.States;
 using Game.Balls;
 using Godot;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Game.Goals;
 using Game.Resources;
 
@@ -38,6 +39,7 @@ public partial class Player : CharacterBody2D
     public float WeightOnDutySteering = 0.0f;
     private const float Gravity = 8.0f;
     private const float BallControlHeight = 8.0f;
+    private const float WalkAnimationThreshold = 0.6f;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
     
@@ -159,8 +161,13 @@ public partial class Player : CharacterBody2D
 
     public void SetMovementAnimation()
     {
-        var animation = Velocity != Vector2.Zero ? "run" : "idle";
-        animationPlayer.Play(animation);
+        var animationName = Velocity.Length() switch
+        {
+            < 1 => "idle",
+            var v when v < WalkAnimationThreshold * Speed => "walk",
+            _ => "run"
+        };
+        animationPlayer.Play(animationName);
     }
 
     public void SetHeading()
