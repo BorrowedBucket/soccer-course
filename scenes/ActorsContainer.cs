@@ -13,8 +13,8 @@ public partial class ActorsContainer : Node2D
     [Export] private Ball ball;
     [Export] private Goal goalHome;
     [Export] private Goal goalAway;
-    [Export] private string teamHome;
-    [Export] private string teamAway;
+    [Export] private Player.Country teamHome;
+    [Export] private Player.Country teamAway;
     [Export] private PackedScene playerPrefab;
 
     private Node2D spawns;
@@ -35,7 +35,7 @@ public partial class ActorsContainer : Node2D
         player.SetControlScheme(Player.ControlScheme.P1);
     }
 
-    private void SpawnPlayers(string country, Goal ownGoal)
+    private void SpawnPlayers(Player.Country country, Goal ownGoal)
     {
         var players = DataLoader.GetSquad(country);
         var targetGoal = ownGoal == goalAway ? goalHome : goalAway;
@@ -44,16 +44,16 @@ public partial class ActorsContainer : Node2D
         {
             Vector2 playerPosition = spawns.GetChild<Node2D>(i).GlobalPosition;
             var playerData = players[i];
-            var player = SpawnPlayer(playerPosition, ball, ownGoal, targetGoal, playerData);
+            var player = SpawnPlayer(playerPosition, ball, ownGoal, targetGoal, playerData, country);
             AddChild(player);
         }
     }
 
     private Player SpawnPlayer(Vector2 playerPosition, Ball playerBall, Goal ownGoal, Goal targetGoal,
-        PlayerResource playerResource)
+        PlayerResource playerResource, Player.Country country)
     {
         var player = playerPrefab.Instantiate<Player>();
-        player.Initialize(playerPosition, playerBall, ownGoal, targetGoal, playerResource);
+        player.Initialize(playerPosition, playerBall, ownGoal, targetGoal, playerResource, country);
         return player;
     }
 }

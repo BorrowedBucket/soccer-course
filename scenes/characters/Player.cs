@@ -29,6 +29,7 @@ public partial class Player : CharacterBody2D
     public string PlayerFullName { get; private set; } = "";
     public Role PlayerRole { get; private set; } = Role.Midfield;
     public SkinColor PlayerSkinColor { get; private set; } = SkinColor.Medium;
+    public Country PlayerCountry { get; private set; } = Country.Default;
     public Vector2 Heading { get; private set; } = Vector2.Right;
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
@@ -67,6 +68,19 @@ public partial class Player : CharacterBody2D
         ChestControl
     }
 
+    public enum Country
+    {
+        Default,
+        France,
+        Argentina,
+        Brazil,
+        England,
+        Germany,
+        Italy,
+        Spain,
+        USA
+    }
+
     public enum Role
     {
         Goalie,
@@ -94,6 +108,8 @@ public partial class Player : CharacterBody2D
         ballDetectionArea = GetNode<Area2D>("BallDetectionArea");
         controlSprite = GetNode<Sprite2D>("PlayerSprite/ControlSprite");
 
+        SetShaderProperties();
+
         SetControlTexture();
         
         SwitchState(State.Moving);
@@ -112,7 +128,13 @@ public partial class Player : CharacterBody2D
         MoveAndSlide();
     }
 
-    public void Initialize(Vector2 contextPosition, Ball contextBall, Goal contextOwnGoal, Goal contextTargetGoal, PlayerResource contextPlayerData)
+    public void Initialize(
+        Vector2 contextPosition,
+        Ball contextBall,
+        Goal contextOwnGoal,
+        Goal contextTargetGoal,
+        PlayerResource contextPlayerData,
+        Country contextCountry)
     {
         Position = contextPosition;
         ball = contextBall;
@@ -124,6 +146,7 @@ public partial class Player : CharacterBody2D
         PlayerRole = contextPlayerData.Role;
         PlayerSkinColor = contextPlayerData.SkinColor;
         Heading = TargetGoal.Position.X < Position.X ? Vector2.Left : Vector2.Right;
+        PlayerCountry = contextCountry;
     }
         
 
@@ -188,6 +211,13 @@ public partial class Player : CharacterBody2D
         }
 
         playerSprite.Position = Vector2.Up * Height;
+    }
+    
+    private void SetShaderProperties()
+    {
+        var material = (ShaderMaterial)playerSprite.Material;
+        material.SetShaderParameter("team_color", (int)PlayerCountry);
+        material.SetShaderParameter("skin_color", (int)PlayerSkinColor);
     }
 
     private void SetControlTexture()

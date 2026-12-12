@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
@@ -20,7 +21,7 @@ public partial class DataLoader : Node
         AllowTrailingCommas = true, // squads.json has trailing commas
     };
 
-    private static readonly Dictionary<string, List<PlayerResource>> Squads = new();
+    private static readonly Dictionary<Player.Country, List<PlayerResource>> Squads = new();
 
     public DataLoader()
     {
@@ -35,7 +36,12 @@ public partial class DataLoader : Node
 
         foreach (var team in teams)
         {
-            Squads[team.Country] = team.Players
+            if (!Enum.TryParse<Player.Country>(team.Country, ignoreCase: true, out var country))
+            {
+                GD.PrintErr($"Unknown country in {SquadsPath}: {team.Country}");
+                continue;
+            }
+            Squads[country] = team.Players
                 .Select(p => new PlayerResource(
                     p.Name,
                     (Player.SkinColor)p.Skin,
@@ -46,6 +52,6 @@ public partial class DataLoader : Node
         }
     }
 
-    public static List<PlayerResource> GetSquad(string country) =>
+    public static List<PlayerResource> GetSquad(Player.Country country) =>
         Squads.GetValueOrDefault(country, []);
 }

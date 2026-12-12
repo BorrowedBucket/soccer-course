@@ -73,8 +73,6 @@ sync_to_physics = false
 script = ExtResource("1_ectdj")
 AirFriction = 35.0
 GroundFriction = 250.0
-AirConnectMinHeight = 10.0
-AirConnectMaxHeight = 30.0
 
 [node name="BallSprite" type="Sprite2D" parent="." unique_id=1903887537]
 unique_name_in_owner = true
