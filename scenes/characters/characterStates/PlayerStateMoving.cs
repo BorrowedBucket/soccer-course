@@ -63,11 +63,11 @@ public partial class PlayerStateMoving : PlayerState
             }
         }
         
-        // if (!player.HasBall && player.Velocity != Vector2.Zero &&
-        //     KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
-        // {
-        //     TransitionState(Player.State.Tackling);
-        // }
+        if (!player.HasBall && player.Velocity != Vector2.Zero &&
+            KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+        {
+            TransitionState(Player.State.Tackling);
+        }
         
     }
 }

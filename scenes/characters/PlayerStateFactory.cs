@@ -19,6 +19,7 @@ public class PlayerStateFactory
         states.Add(Player.State.VolleyKick, () => new PlayerStateVolleyKick());
         states.Add(Player.State.Header, () => new PlayerStateHeader());
         states.Add(Player.State.ChestControl, () => new PlayerStateChestControl());
+        states.Add(Player.State.Hurt, () => new PlayerStateHurt());
     }
 
     public PlayerState Create(Player.State state)

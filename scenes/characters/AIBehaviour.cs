@@ -11,6 +11,8 @@ public class AIBehaviour
     private const float SpreadAssistFactor = 0.8f;
     private const float ShotDistance = 150.0f;
     private const float ShotProbability = 0.3f;
+    private const float TackleDistance = 15.0f;
+    private const float TackleProbability = 0.3f;
     
     private readonly Player player;
     private readonly Ball ball;
@@ -56,6 +58,10 @@ public class AIBehaviour
 
     private void PerformDecision()
     {
+        if (IsBallPossessedByOpponent() && player.Position.DistanceTo(ball.Position) < TackleDistance && GD.Randf() < TackleProbability)
+        {
+            player.SwitchState(Player.State.Tackling);
+        }
         if (player.HasBall)
         {
             var target = player.TargetGoal.TargetCenterPosition;
@@ -113,5 +119,10 @@ public class AIBehaviour
         {
             player.Heading *= -1;
         }
+    }
+    
+    private bool IsBallPossessedByOpponent()
+    {
+        return ball.Carrier != null && ball.Carrier.PlayerCountry != player.PlayerCountry;
     }
 }

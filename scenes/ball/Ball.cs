@@ -23,6 +23,7 @@ public partial class Ball : AnimatableBody2D
     public float Bounciness { get; private set; } = 0.8f;
     public Vector2 Velocity { get; set; } = Vector2.Zero; // only set through ball and ball states. for others, call methods.
     private const float DistanceHighPass = 130.0f;
+    private const float TumbleHeightVelocity = 180.0f;
     private BallState currentState;
     private BallStateFactory stateFactory = new();
     
@@ -77,6 +78,15 @@ public partial class Ball : AnimatableBody2D
             HeightVelocity = BallState.Gravity * distance / ((float)1.8 * intensity);
         }
         Carrier = null;
+        
+        SwitchState(State.Freeform);
+    }
+
+    public void Tumble(Vector2 tumbleVelocity)
+    {
+        Velocity = tumbleVelocity;
+        Carrier = null;
+        HeightVelocity = TumbleHeightVelocity;
         
         SwitchState(State.Freeform);
     }

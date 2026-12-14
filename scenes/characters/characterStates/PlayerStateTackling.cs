@@ -12,6 +12,7 @@ public partial class PlayerStateTackling : PlayerState
     public override void _EnterTree()
     {
         animationPlayer.Play("tackle");
+        tackleDamageEmitterArea.Monitoring = true;
         
         slideTimer = new Timer();
         slideTimer.WaitTime = 0.2;
@@ -19,6 +20,13 @@ public partial class PlayerStateTackling : PlayerState
         slideTimer.Timeout += OnSlideTimerTimeout;
         
         AddChild(slideTimer);
+    }
+    
+    public override void _ExitTree()
+    {
+        tackleDamageEmitterArea.Monitoring = false;
+        slideTimer.Timeout -= OnSlideTimerTimeout;
+        slideTimer.QueueFree();
     }
 
     public override void _PhysicsProcess(double delta)

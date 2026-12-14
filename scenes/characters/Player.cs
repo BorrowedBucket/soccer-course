@@ -25,6 +25,7 @@ public partial class Player : CharacterBody2D
     private Area2D teammateDetectionArea;
     private Area2D ballDetectionArea;
     private Sprite2D controlSprite;
+    private Area2D tackleDamageEmitterArea;
     
     // Variables
     public string PlayerFullName { get; private set; } = "";
@@ -70,7 +71,8 @@ public partial class Player : CharacterBody2D
         Header,
         VolleyKick,
         BicycleKick,
-        ChestControl
+        ChestControl,
+        Hurt
     }
 
     public enum Country
@@ -111,17 +113,16 @@ public partial class Player : CharacterBody2D
         animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
         playerSprite = GetNode<Sprite2D>("%PlayerSprite");
         teammateDetectionArea = GetNode<Area2D>("%TeammateDetectionArea");
-        ballDetectionArea = GetNode<Area2D>("BallDetectionArea");
-        controlSprite = GetNode<Sprite2D>("PlayerSprite/ControlSprite");
+        ballDetectionArea = GetNode<Area2D>("%BallDetectionArea");
+        controlSprite = GetNode<Sprite2D>("%ControlSprite");
+        tackleDamageEmitterArea = GetNode<Area2D>("%TackleDamageEmitterArea");
+        
+        tackleDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
         
         SpawnPosition = Position;
-
         SetShaderProperties();
-
         SetControlTexture();
-        
         SwitchState(State.Moving);
-        
         aiBehaviour = new AIBehaviour(this, ball);
     }
 
@@ -156,6 +157,17 @@ public partial class Player : CharacterBody2D
         PlayerSkinColor = contextPlayerData.SkinColor;
         Heading = TargetGoal.Position.X < Position.X ? Vector2.Left : Vector2.Right;
         PlayerCountry = contextCountry;
+    }
+    
+    public void SwitchState(State state, PlayerStateData stateData = null)
+    {
+        currentState?.QueueFree();
+
+        currentState = stateFactory.Create(state);
+        currentState.Setup(this, stateData, animationPlayer, ball, teammateDetectionArea, ballDetectionArea, tackleDamageEmitterArea);
+        currentState.StateTransitionRequested += SwitchState;
+        currentState.Name = "PlayerStateMachine: " + state;
+        CallDeferred("add_child", currentState);
     }
         
 
@@ -200,31 +212,26 @@ public partial class Player : CharacterBody2D
         SetControlTexture();
 
     }
-
-    public void SwitchState(State state, PlayerStateData stateData = null)
-    {
-        currentState?.QueueFree();
-
-        currentState = stateFactory.Create(state);
-        currentState.Setup(this, stateData, animationPlayer, ball, teammateDetectionArea, ballDetectionArea);
-        currentState.StateTransitionRequested += SwitchState;
-        currentState.Name = "PlayerStateMachine: " + state;
-        CallDeferred("add_child", currentState);
-    }
     
     private void ProcessGravity(float delta)
     {
-        if (Height > 0)
+        if (Height > 0 || HeightVelocity > 0)
         {
             HeightVelocity -= Gravity * delta;
             Height += HeightVelocity;
             if (Height < 0)
             {
                 Height = 0;
+                HeightVelocity = 0;
             }
         }
 
         playerSprite.Position = Vector2.Up * Height;
+    }
+    
+    private void OnAnimationComplete()
+    {
+        currentState?.OnAnimationComplete();
     }
     
     private void SetShaderProperties()
@@ -246,13 +253,36 @@ public partial class Player : CharacterBody2D
     
     private void FlipSprite()
     {
-        playerSprite.FlipH = Heading == Vector2.Left;
+        var tackleAreaScale = tackleDamageEmitterArea.Scale;
+        if (Heading == Vector2.Right)
+        {
+            playerSprite.FlipH = false;
+            tackleAreaScale.X = 1;
+        }
+        else if (Heading == Vector2.Left)
+        {
+            playerSprite.FlipH = true;
+            tackleAreaScale.X = -1;
+        }
+        tackleDamageEmitterArea.Scale = tackleAreaScale;
     }
 
-    private void OnAnimationComplete()
+
+    
+    private void OnTackleDamageEmitterAreaBodyEntered(Node2D body)
     {
-        currentState?.OnAnimationComplete();
+        if (body is Player otherPlayer && otherPlayer.PlayerCountry != PlayerCountry && otherPlayer.HasBall)
+        {
+            otherPlayer.GetHurt(Position.DirectionTo(otherPlayer.Position));
+        }
     }
 
+    private void GetHurt(Vector2 hurtOrigin)
+    {
+        var stateData = new PlayerStateData.Builder()
+            .WithHurtDirection(hurtOrigin)
+            .Build();
 
+        SwitchState(State.Hurt, stateData);
+    }
 }

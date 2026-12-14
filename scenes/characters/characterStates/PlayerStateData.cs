@@ -7,12 +7,14 @@ public partial class PlayerStateData : RefCounted
 {
     public Vector2 ShotDirection { get; private set; }
     public float ShotPower { get; private set; }
+    public Vector2 HurtDirection { get; private set; }
 
     public sealed class Builder
     {
         private Vector2 shotDirection;
         private float shotPower;
-
+        private Vector2 hurtDirection;
+        
         public Builder WithShotDirection(Vector2 direction)
         {
             shotDirection = direction;
@@ -24,13 +26,20 @@ public partial class PlayerStateData : RefCounted
             shotPower = power;
             return this;
         }
+        
+        public Builder WithHurtDirection(Vector2 direction)
+        {
+            hurtDirection = direction;
+            return this;
+        }
 
         public PlayerStateData Build()
         {
             return new PlayerStateData
             {
                 ShotDirection = shotDirection,
-                ShotPower = shotPower
+                ShotPower = shotPower,
+                HurtDirection = hurtDirection
             };
         }
     }
