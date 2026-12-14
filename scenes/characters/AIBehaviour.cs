@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Game.Balls;
+using Game.Characters.States;
 
 namespace Game.Characters;
 
@@ -8,6 +9,8 @@ public class AIBehaviour
 {
     private const int AITickFrequency = 200;
     private const float SpreadAssistFactor = 0.8f;
+    private const float ShotDistance = 150.0f;
+    private const float ShotProbability = 0.3f;
     
     private readonly Player player;
     private readonly Ball ball;
@@ -53,12 +56,25 @@ public class AIBehaviour
 
     private void PerformDecision()
     {
-        
+        if (player.HasBall)
+        {
+            var target = player.TargetGoal.TargetCenterPosition;
+            if (player.Position.DistanceTo(target) < ShotDistance && GD.Randf() < ShotProbability)
+            {
+                FaceTowardsTargetGoal();
+                var shotDirection = player.Position.DirectionTo(player.TargetGoal.GetRandomPosition());
+                var data = new PlayerStateData.Builder()
+                    .WithShotDirection(shotDirection)
+                    .WithShotPower(player.Power)
+                    .Build();
+                player.SwitchState(Player.State.Shooting, data);
+            }
+        }
     }
     
     private Vector2 GetCarrierSteeringForce()
     {
-        var target = player.TargetGoal.CenterTargetPosition;
+        var target = player.TargetGoal.TargetCenterPosition;
         var direction = player.Position.DirectionTo(target);
         var weight = GetBicircularWeight(player.Position, target, 100.0f, 150, 0, 1.0f);
         return weight * direction;
@@ -89,5 +105,13 @@ public class AIBehaviour
     private bool IsBallCarriedByTeammate()
     {
         return ball.Carrier != null && ball.Carrier != player && ball.Carrier.PlayerCountry == player.PlayerCountry;
+    }
+    
+    private void FaceTowardsTargetGoal()
+    {
+        if (player.IsFacingTargetGoal() == false)
+        {
+            player.Heading *= -1;
+        }
     }
 }

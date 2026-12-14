@@ -31,7 +31,7 @@ public partial class Player : CharacterBody2D
     public Role PlayerRole { get; private set; } = Role.Midfield;
     public SkinColor PlayerSkinColor { get; private set; } = SkinColor.Medium;
     public Country PlayerCountry { get; private set; } = Country.Default;
-    public Vector2 Heading { get; private set; } = Vector2.Right;
+    public Vector2 Heading { get; set; } = Vector2.Right;
     public Vector2 SpawnPosition { get; private set; } = Vector2.Zero;
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
@@ -201,7 +201,7 @@ public partial class Player : CharacterBody2D
 
     }
 
-    private void SwitchState(State state, PlayerStateData stateData = null)
+    public void SwitchState(State state, PlayerStateData stateData = null)
     {
         currentState?.QueueFree();
 

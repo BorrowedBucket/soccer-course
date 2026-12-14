@@ -9,7 +9,7 @@ public partial class Goal : Node2D
     private Area2D backNetArea;
     private Node2D targets;
     
-    public Vector2 CenterTargetPosition =>
+    public Vector2 TargetCenterPosition =>
         targets.GetChild<Node2D>(targets.GetChildCount() / 2).GlobalPosition;
 
     public override void _Ready()
