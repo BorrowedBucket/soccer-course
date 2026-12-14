@@ -7,6 +7,7 @@ namespace Game.Characters;
 public class AIBehaviour
 {
     private const int AITickFrequency = 200;
+    private const float SpreadAssistFactor = 0.8f;
     
     private readonly Player player;
     private readonly Ball ball;
@@ -34,7 +35,18 @@ public class AIBehaviour
     private void PerformMovement()
     {
         var totalSteeringForce = Vector2.Zero;
-        totalSteeringForce += GetOnDutySteeringForce();
+        if (player.HasBall)
+        {
+            totalSteeringForce += GetCarrierSteeringForce();
+        }
+        else if (player.PlayerRole != Player.Role.Goalie)
+        {
+            totalSteeringForce += GetOnDutySteeringForce();
+            if (IsBallCarriedByTeammate())
+            {
+                totalSteeringForce += GetAssistFormationSteeringForce();
+            }
+        }
         totalSteeringForce = totalSteeringForce.LimitLength(1.0f);
         player.Velocity = totalSteeringForce * player.Speed;
     }
@@ -42,5 +54,40 @@ public class AIBehaviour
     private void PerformDecision()
     {
         
+    }
+    
+    private Vector2 GetCarrierSteeringForce()
+    {
+        var target = player.TargetGoal.CenterTargetPosition;
+        var direction = player.Position.DirectionTo(target);
+        var weight = GetBicircularWeight(player.Position, target, 100.0f, 150, 0, 1.0f);
+        return weight * direction;
+    }
+    
+    private Vector2 GetAssistFormationSteeringForce()
+    {
+        var spawnDifference = ball.Carrier.SpawnPosition - player.SpawnPosition;
+        var assistDestination = ball.Carrier.Position - spawnDifference * SpreadAssistFactor;
+        var direction = player.Position.DirectionTo(assistDestination);
+        var weight = GetBicircularWeight(player.Position, assistDestination, 30.0f, 60.0f, 0.2f, 1.0f);
+        return weight * direction;
+    }
+    
+    private float GetBicircularWeight(Vector2 position, Vector2 centerTarget, float innerRadius, float outerRadius, float innerWeight, float outerWeight)
+    {
+        var distanceToCenter = position.DistanceTo(centerTarget);
+        if (distanceToCenter < innerRadius)
+            return innerWeight;
+        if (distanceToCenter > outerRadius)
+            return outerWeight;
+
+        var distanceToInnerRadius = distanceToCenter - innerRadius;
+        var distanceBetweenRadii = outerRadius - innerRadius;
+        return Mathf.Lerp(innerWeight, outerWeight, distanceToInnerRadius / distanceBetweenRadii);
+    }
+    
+    private bool IsBallCarriedByTeammate()
+    {
+        return ball.Carrier != null && ball.Carrier != player && ball.Carrier.PlayerCountry == player.PlayerCountry;
     }
 }
