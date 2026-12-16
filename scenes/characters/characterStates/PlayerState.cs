@@ -15,6 +15,8 @@ public partial class PlayerState : Node
     protected Area2D ballDetectionArea;
     protected Area2D tackleDamageEmitterArea;
 
+    public virtual bool CanCarryBall => false;
+
     public void Setup(Player contextPlayer,
         PlayerStateData contextData,
         AnimationPlayer contextAnimationPlayer,
@@ -41,5 +43,5 @@ public partial class PlayerState : Node
     {
         // Override it
     }
-        
+    
 }

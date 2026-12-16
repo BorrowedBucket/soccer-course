@@ -4,7 +4,7 @@ namespace Game.Characters.States;
 
 public partial class PlayerStateTackling : PlayerState
 {
-    private const float groundFriction = 160;
+    private const float GroundFriction = 160;
     private bool isSliding = true;
     
     private Timer slideTimer;
@@ -25,14 +25,12 @@ public partial class PlayerStateTackling : PlayerState
     public override void _ExitTree()
     {
         tackleDamageEmitterArea.Monitoring = false;
-        slideTimer.Timeout -= OnSlideTimerTimeout;
-        slideTimer.QueueFree();
     }
 
     public override void _PhysicsProcess(double delta)
     {
         var slidingVelocity = player.Velocity;
-        slidingVelocity = slidingVelocity.MoveToward(Vector2.Zero, groundFriction * (float)delta);
+        slidingVelocity = slidingVelocity.MoveToward(Vector2.Zero, GroundFriction * (float)delta);
 
         if (slidingVelocity == Vector2.Zero && isSliding)
         {

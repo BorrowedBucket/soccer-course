@@ -20,6 +20,7 @@ public class PlayerStateFactory
         states.Add(Player.State.Header, () => new PlayerStateHeader());
         states.Add(Player.State.ChestControl, () => new PlayerStateChestControl());
         states.Add(Player.State.Hurt, () => new PlayerStateHurt());
+        states.Add(Player.State.Diving, () => new PlayerStateDiving());
     }
 
     public PlayerState Create(Player.State state)

@@ -6,16 +6,22 @@ namespace Game.Goals;
 
 public partial class Goal : Node2D
 {
-    private Area2D backNetArea;
+    public Area2D ScoringArea { get; private set; }
     private Node2D targets;
+    private Area2D backNetArea;
     
-    public Vector2 TargetCenterPosition =>
+    public Vector2 GetTopPosition =>
+        targets.GetChild<Node2D>(0).GlobalPosition;
+    public Vector2 GetCenterPosition =>
         targets.GetChild<Node2D>(targets.GetChildCount() / 2).GlobalPosition;
+    public Vector2 GetBottomPosition =>
+        targets.GetChild<Node2D>(targets.GetChildCount() - 1).GlobalPosition;
 
     public override void _Ready()
     {
         backNetArea = GetNode<Area2D>("%BackNetArea");
         targets = GetNode<Node2D>("%Targets");
+        ScoringArea = GetNode<Area2D>("%ScoringArea");
 
         backNetArea.BodyEntered += OnBallEnteredBackNet;
     }

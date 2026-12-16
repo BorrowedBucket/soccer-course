@@ -5,6 +5,8 @@ namespace Game.Characters.States;
 
 public partial class PlayerStateMoving : PlayerState
 {
+    
+    public override bool CanCarryBall => true;
 
     public override void _PhysicsProcess(double delta)
     {
@@ -62,12 +64,10 @@ public partial class PlayerStateMoving : PlayerState
                 TransitionState(Player.State.Header);
             }
         }
-        
-        if (!player.HasBall && player.Velocity != Vector2.Zero &&
+        else if (!player.HasBall && player.Velocity != Vector2.Zero &&
             KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
         {
             TransitionState(Player.State.Tackling);
         }
-        
     }
 }

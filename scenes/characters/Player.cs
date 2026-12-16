@@ -3,6 +3,7 @@ using Game.Balls;
 using Godot;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Game.Characters.AIBehaviours;
 using Game.Goals;
 using Game.Resources;
 
@@ -27,6 +28,9 @@ public partial class Player : CharacterBody2D
     private Sprite2D controlSprite;
     private Area2D tackleDamageEmitterArea;
     private Area2D opponentDetectionArea;
+    private Area2D permanentDamageEmitterArea;
+    private CollisionShape2D goalieHandsCollider;
+    
     
     // Variables
     public string PlayerFullName { get; private set; } = "";
@@ -37,11 +41,11 @@ public partial class Player : CharacterBody2D
     public Vector2 SpawnPosition { get; private set; } = Vector2.Zero;
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
-    public AIBehaviour aiBehaviour;
     public float WeightOnDutySteering = 0.0f;
     private const float Gravity = 8.0f;
     private const float BallControlHeight = 8.0f;
     private const float WalkAnimationThreshold = 0.6f;
+    private AIBehaviour aiBehaviour;
     private PlayerState currentState;
     private PlayerStateFactory stateFactory = new();
     
@@ -73,7 +77,8 @@ public partial class Player : CharacterBody2D
         VolleyKick,
         BicycleKick,
         ChestControl,
-        Hurt
+        Hurt,
+        Diving
     }
 
     public enum Country
@@ -107,6 +112,7 @@ public partial class Player : CharacterBody2D
     // Getters
     public ControlScheme Scheme => controlScheme;
     public bool HasBall => ball.Carrier == this;
+    public bool CanCarryBall => currentState is { CanCarryBall: true };
     public void ProcessAI() => aiBehaviour.ProcessAI();
     
     public override void _Ready()
@@ -118,15 +124,20 @@ public partial class Player : CharacterBody2D
         controlSprite = GetNode<Sprite2D>("%ControlSprite");
         tackleDamageEmitterArea = GetNode<Area2D>("%TackleDamageEmitterArea");
         opponentDetectionArea = GetNode<Area2D>("%OpponentDetectionArea");
+        goalieHandsCollider = GetNode<CollisionShape2D>("%GoalieHandsCollider");
+        permanentDamageEmitterArea = GetNode<Area2D>("%PermanentDamageEmitterArea");
         
         tackleDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
+        permanentDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
         opponentDetectionArea.BodyEntered += OnOpponentDetectionAreaBodyEntered;
-        
+
+        goalieHandsCollider.Disabled = PlayerRole != Role.Goalie;
+        permanentDamageEmitterArea.Monitoring = PlayerRole == Role.Goalie;
         SpawnPosition = Position;
         SetShaderProperties();
         SetControlTexture();
         SwitchState(State.Moving);
-        aiBehaviour = new AIBehaviour(this, ball, opponentDetectionArea);
+        aiBehaviour = AIBehaviourFactory.Create(this, ball, opponentDetectionArea);
     }
 
     public override void _Process(double delta)
@@ -273,8 +284,6 @@ public partial class Player : CharacterBody2D
         tackleDamageEmitterArea.Scale = tackleAreaScale;
         opponentDetectionArea.Scale = opponentAreaScale;
     }
-
-
     
     private void OnTackleDamageEmitterAreaBodyEntered(Node2D body)
     {

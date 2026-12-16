@@ -30,7 +30,7 @@ public partial class BallStateFreeform : BallState
 
     private void OnBodyEntered(Node2D body)
     {
-        if (body is Player player)
+        if (body is Player player && player.CanCarryBall)
         {
             ball.Carrier = player;
             player.BallControl();

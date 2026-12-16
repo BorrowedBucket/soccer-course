@@ -16,14 +16,6 @@ public partial class PlayerStatePassing : PlayerState
     public override void OnAnimationComplete()
     {
         var passTarget = FindTeammateInView();
-
-        Player FindTeammateInView() =>
-            teammateDetectionArea.GetOverlappingBodies()
-                .OfType<Player>()
-                .Where(p => p != player)
-                .OrderBy(p => p.Position.DistanceSquaredTo(player.Position))
-                .FirstOrDefault();
-
         var destination = passTarget != null
             ? passTarget.Position + passTarget.Velocity
             : ball.Position + player.Heading * player.Speed;
@@ -32,4 +24,10 @@ public partial class PlayerStatePassing : PlayerState
         TransitionState(Player.State.Moving);
     }
     
+    private Player FindTeammateInView() =>
+        teammateDetectionArea.GetOverlappingBodies()
+            .OfType<Player>()
+            .Where(p => p != player && player.PlayerCountry == p.PlayerCountry)
+            .OrderBy(p => p.Position.DistanceSquaredTo(player.Position))
+            .FirstOrDefault();
 }

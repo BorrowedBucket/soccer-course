@@ -12,6 +12,7 @@ public partial class Ball : AnimatableBody2D
     
     // Node variables
     public Sprite2D BallSprite { get; private set; }
+    public RayCast2D ScoringRaycast { get; private set; }
     private Area2D playerDetectionArea;
     private AnimationPlayer animationPlayer;
     private Sprite2D shadowSprite;
@@ -47,6 +48,7 @@ public partial class Ball : AnimatableBody2D
         animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
         BallSprite = GetNode<Sprite2D>("%BallSprite");
         shadowSprite = GetNode<Sprite2D>("%ShadowSprite");
+        ScoringRaycast = GetNode<RayCast2D>("%ScoringRaycast");
 
         SwitchState(State.Freeform);
     }
@@ -57,6 +59,7 @@ public partial class Ball : AnimatableBody2D
         var ballPosition = BallSprite.Position;
         shadowPosition.X = ballPosition.X;
         shadowSprite.Position = shadowPosition;
+        ScoringRaycast.Rotation = Velocity.Angle();
     }
     
     public void Shoot(Vector2 shootVelocity)
@@ -96,6 +99,13 @@ public partial class Ball : AnimatableBody2D
         Velocity = Vector2.Zero;
     }
     
+    public bool IsHeadedTowardsGoal(Area2D goalScoringArea)
+    {
+        if (!ScoringRaycast.IsColliding())
+            return false;
+        return ScoringRaycast.GetCollider() == goalScoringArea;
+    }
+    
 
     private void SwitchState(State state)
     {
@@ -110,5 +120,6 @@ public partial class Ball : AnimatableBody2D
         currentState.Name = "BallStateMachine";
         CallDeferred("add_child", currentState);
     }
+    
     
 }

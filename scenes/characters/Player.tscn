@@ -79,6 +79,40 @@ tracks/0/keys = {
 "values": [42]
 }
 
+[sub_resource type="Animation" id="Animation_bb7xv"]
+resource_name = "dive_down"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [72]
+}
+
+[sub_resource type="Animation" id="Animation_m0xnk"]
+resource_name = "dive_up"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [66]
+}
+
 [sub_resource type="Animation" id="Animation_7lms1"]
 resource_name = "header"
 length = 0.2
@@ -286,6 +320,8 @@ _data = {
 &"RESET": SubResource("Animation_gin2a"),
 &"bicycle_kick": SubResource("Animation_m6phi"),
 &"chest_control": SubResource("Animation_ufbvs"),
+&"dive_down": SubResource("Animation_bb7xv"),
+&"dive_up": SubResource("Animation_m0xnk"),
 &"header": SubResource("Animation_7lms1"),
 &"hurt": SubResource("Animation_bpxo2"),
 &"idle": SubResource("Animation_7n8ao"),
@@ -313,8 +349,16 @@ size = Vector2(7, 7)
 radius = 40.0
 height = 120.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6phi"]
+size = Vector2(7, 7)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7lms1"]
+radius = 3.0
+height = 18.0
+
 [node name="Player" type="CharacterBody2D" unique_id=598758700]
 collision_layer = 2
+collision_mask = 9
 script = ExtResource("1_gin2a")
 Speed = 80.0
 Power = 150.0
@@ -384,6 +428,7 @@ shape = SubResource("RectangleShape2D_miirx")
 
 [node name="OpponentDetectionArea" type="Area2D" parent="." unique_id=1801794972]
 unique_name_in_owner = true
+visible = false
 collision_layer = 0
 collision_mask = 2
 
@@ -391,3 +436,24 @@ collision_mask = 2
 position = Vector2(20, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_h1bdy")
+
+[node name="PermanentDamageEmitterArea" type="Area2D" parent="." unique_id=1557782361]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PermanentDamageEmitterArea" unique_id=606151374]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_m6phi")
+
+[node name="GoalieHands" type="AnimatableBody2D" parent="." unique_id=401944826]
+collision_layer = 32
+collision_mask = 0
+sync_to_physics = false
+
+[node name="GoalieHandsCollider" type="CollisionShape2D" parent="GoalieHands" unique_id=820677506]
+unique_name_in_owner = true
+position = Vector2(0, -14)
+shape = SubResource("CapsuleShape2D_7lms1")
