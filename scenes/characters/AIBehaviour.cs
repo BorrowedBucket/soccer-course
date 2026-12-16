@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 using Game.Balls;
 using Game.Characters.States;
 
@@ -13,18 +14,21 @@ public class AIBehaviour
     private const float ShotProbability = 0.3f;
     private const float TackleDistance = 15.0f;
     private const float TackleProbability = 0.3f;
+    private const float PassProbability = 0.05f;
     
     private readonly Player player;
     private readonly Ball ball;
+    private readonly Area2D opponentDetectionArea;
     private ulong nextAITickTime = Time.GetTicksMsec() + (ulong)GD.RandRange(0, AITickFrequency);
     
     public Vector2 GetOnDutySteeringForce() =>
         player.WeightOnDutySteering * player.Position.DirectionTo(ball.Position);
 
-    public AIBehaviour(Player player, Ball ball)
+    public AIBehaviour(Player player, Ball ball, Area2D opponentDetectionArea)
     {
         this.player = player;
         this.ball = ball;
+        this.opponentDetectionArea = opponentDetectionArea;
     }
 
     public void ProcessAI()
@@ -74,6 +78,10 @@ public class AIBehaviour
                     .WithShotPower(player.Power)
                     .Build();
                 player.SwitchState(Player.State.Shooting, data);
+            }
+            else if (IsOpponentInRange() && GD.Randf() < PassProbability)
+            {
+                player.SwitchState(Player.State.Passing);
             }
         }
     }
@@ -125,4 +133,9 @@ public class AIBehaviour
     {
         return ball.Carrier != null && ball.Carrier.PlayerCountry != player.PlayerCountry;
     }
+
+    private bool IsOpponentInRange() =>
+        opponentDetectionArea.GetOverlappingBodies()
+            .OfType<Player>()
+            .Any(opponent => opponent.PlayerCountry != player.PlayerCountry);
 }

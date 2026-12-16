@@ -26,6 +26,7 @@ public partial class Player : CharacterBody2D
     private Area2D ballDetectionArea;
     private Sprite2D controlSprite;
     private Area2D tackleDamageEmitterArea;
+    private Area2D opponentDetectionArea;
     
     // Variables
     public string PlayerFullName { get; private set; } = "";
@@ -116,14 +117,16 @@ public partial class Player : CharacterBody2D
         ballDetectionArea = GetNode<Area2D>("%BallDetectionArea");
         controlSprite = GetNode<Sprite2D>("%ControlSprite");
         tackleDamageEmitterArea = GetNode<Area2D>("%TackleDamageEmitterArea");
+        opponentDetectionArea = GetNode<Area2D>("%OpponentDetectionArea");
         
         tackleDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
+        opponentDetectionArea.BodyEntered += OnOpponentDetectionAreaBodyEntered;
         
         SpawnPosition = Position;
         SetShaderProperties();
         SetControlTexture();
         SwitchState(State.Moving);
-        aiBehaviour = new AIBehaviour(this, ball);
+        aiBehaviour = new AIBehaviour(this, ball, opponentDetectionArea);
     }
 
     public override void _Process(double delta)
@@ -254,17 +257,21 @@ public partial class Player : CharacterBody2D
     private void FlipSprite()
     {
         var tackleAreaScale = tackleDamageEmitterArea.Scale;
+        var opponentAreaScale = opponentDetectionArea.Scale;
         if (Heading == Vector2.Right)
         {
             playerSprite.FlipH = false;
             tackleAreaScale.X = 1;
+            opponentAreaScale.X = 1;
         }
         else if (Heading == Vector2.Left)
         {
             playerSprite.FlipH = true;
             tackleAreaScale.X = -1;
+            opponentAreaScale.X = -1;
         }
         tackleDamageEmitterArea.Scale = tackleAreaScale;
+        opponentDetectionArea.Scale = opponentAreaScale;
     }
 
 
@@ -274,6 +281,14 @@ public partial class Player : CharacterBody2D
         if (body is Player otherPlayer && otherPlayer.PlayerCountry != PlayerCountry && otherPlayer.HasBall)
         {
             otherPlayer.GetHurt(Position.DirectionTo(otherPlayer.Position));
+        }
+    }
+    
+    private void OnOpponentDetectionAreaBodyEntered(Node2D body)
+    {
+        if (body is Player otherPlayer && otherPlayer.PlayerCountry != PlayerCountry)
+        {
+            // Handle opponent detection
         }
     }
 

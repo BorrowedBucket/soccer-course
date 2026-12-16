@@ -98,7 +98,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_bpxo2"]
 resource_name = "hurt"
-length = 0.19999999999999998
+length = 0.2
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -309,6 +309,10 @@ height = 20.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_miirx"]
 size = Vector2(7, 7)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h1bdy"]
+radius = 40.0
+height = 120.0
+
 [node name="Player" type="CharacterBody2D" unique_id=598758700]
 collision_layer = 2
 script = ExtResource("1_gin2a")
@@ -377,3 +381,13 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TackleDamageEmitterArea" unique_id=1289400343]
 position = Vector2(14, -4)
 shape = SubResource("RectangleShape2D_miirx")
+
+[node name="OpponentDetectionArea" type="Area2D" parent="." unique_id=1801794972]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OpponentDetectionArea" unique_id=1925966066]
+position = Vector2(20, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_h1bdy")
