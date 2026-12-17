@@ -41,43 +41,50 @@ public partial class PlayerStateMoving : PlayerState
             teammateDetectionArea.Rotation = player.Velocity.Angle();
         }
 
-        if (player.HasBall)
+        if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Pass))
         {
-            if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Pass))
+            if (player.HasBall)
             {
                 TransitionState(Player.State.Passing);
             }
-            else if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+            else if (CanTeammatePassBall)
             {
-                TransitionState(Player.State.PreppingShot);
-            }
-        }
-        else if (CanTeammatePassBall && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Pass))
-        {
-            ball.Carrier.RequestPass(player);
-        }
-        else if (ball.CanAirInteract && (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot)))
-        {
-            if (player.Velocity == Vector2.Zero)
-            {
-                if (player.IsFacingTargetGoal())
-                {
-                    TransitionState(Player.State.VolleyKick);
-                }
-                else
-                {
-                    TransitionState(Player.State.BicycleKick);
-                }
+                ball.Carrier.RequestPass(player);
             }
             else
             {
-                TransitionState(Player.State.Header);
-            }
+                player.RequestSwap();
+            } 
         }
-        else if (!player.HasBall && player.Velocity != Vector2.Zero &&
-            KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+        
+        if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
         {
-            TransitionState(Player.State.Tackling);
+            if (player.HasBall)
+            {
+                TransitionState(Player.State.PreppingShot);
+            }
+            else if (ball.CanAirInteract)
+            {
+                if (player.Velocity == Vector2.Zero)
+                {
+                    if (player.IsFacingTargetGoal())
+                    {
+                        TransitionState(Player.State.VolleyKick);
+                    }
+                    else
+                    {
+                        TransitionState(Player.State.BicycleKick);
+                    }
+                }
+                else
+                {
+                    TransitionState(Player.State.Header);
+                }
+            }
+            else if (player.Velocity != Vector2.Zero)
+            {
+                TransitionState(Player.State.Tackling);
+            }
         }
     }
 }

@@ -74,7 +74,26 @@ public partial class ActorsContainer : Node2D
     {
         var player = playerPrefab.Instantiate<Player>();
         player.Initialize(playerPosition, playerBall, ownGoal, targetGoal, playerResource, country);
+        player.SwapRequested += OnPlayerSwapRequested;
         return player;
+    }
+
+    private void OnPlayerSwapRequested(Player requestingPlayer)
+    {
+        var squad = requestingPlayer.PlayerCountry == teamHome ? squadHome : squadAway;
+        var closestCpuPlayer = squad
+            .Where(p => p.Scheme == Player.ControlScheme.CPU)
+            .MinBy(p => p.GlobalPosition.DistanceSquaredTo(ball.GlobalPosition));
+
+        if (closestCpuPlayer is null ||
+            closestCpuPlayer.GlobalPosition.DistanceSquaredTo(ball.GlobalPosition) >=
+            requestingPlayer.GlobalPosition.DistanceSquaredTo(ball.GlobalPosition))
+            return;
+        
+        var playerControlScheme = requestingPlayer.Scheme;
+        requestingPlayer.SetControlScheme(Player.ControlScheme.CPU);
+        closestCpuPlayer.SetControlScheme(playerControlScheme);
+
     }
 
     private void SetOnDutyWeights()

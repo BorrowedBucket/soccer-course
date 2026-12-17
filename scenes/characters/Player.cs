@@ -12,6 +12,8 @@ namespace Game.Characters;
 
 public partial class Player : CharacterBody2D
 {
+    [Signal] public delegate void SwapRequestedEventHandler(Player requestingPlayer);
+    
     // Export variables
     [Export] public float Speed { get; private set; }
     [Export] public float Power { get; private set; }
@@ -114,6 +116,9 @@ public partial class Player : CharacterBody2D
     public bool HasBall => ball.Carrier == this;
     public bool CanCarryBall => currentState is { CanCarryBall: true };
     public void ProcessAI() => aiBehaviour.ProcessAI();
+    
+    // Events
+    public void RequestSwap() => EmitSignalSwapRequested(this);
     
     public override void _Ready()
     {
