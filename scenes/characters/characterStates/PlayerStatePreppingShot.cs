@@ -12,6 +12,8 @@ public partial class PlayerStatePreppingShot : PlayerState
     private Vector2 shotDirection = Vector2.Zero;
     private ulong timeStartShot = Time.GetTicksMsec();
     
+    public override bool CanPass => true;
+    
     public override void _EnterTree()
     {
         animationPlayer.Play("prep_kick");

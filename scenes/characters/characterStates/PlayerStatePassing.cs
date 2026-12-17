@@ -15,7 +15,8 @@ public partial class PlayerStatePassing : PlayerState
 
     public override void OnAnimationComplete()
     {
-        var passTarget = FindTeammateInView();
+        var passTarget = stateData?.PassTarget;
+        passTarget ??= FindTeammateInView();
         var destination = passTarget != null
             ? passTarget.Position + passTarget.Velocity
             : ball.Position + player.Heading * player.Speed;

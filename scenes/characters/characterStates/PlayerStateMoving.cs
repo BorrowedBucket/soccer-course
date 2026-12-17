@@ -7,6 +7,12 @@ public partial class PlayerStateMoving : PlayerState
 {
     
     public override bool CanCarryBall => true;
+    public override bool CanPass => true;
+
+    private bool CanTeammatePassBall =>
+        ball.Carrier != null &&
+        ball.Carrier.PlayerCountry == player.PlayerCountry &&
+        ball.Carrier.Scheme == Player.ControlScheme.CPU;
 
     public override void _PhysicsProcess(double delta)
     {
@@ -45,6 +51,10 @@ public partial class PlayerStateMoving : PlayerState
             {
                 TransitionState(Player.State.PreppingShot);
             }
+        }
+        else if (CanTeammatePassBall && KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Pass))
+        {
+            ball.Carrier.RequestPass(player);
         }
         else if (ball.CanAirInteract && (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot)))
         {

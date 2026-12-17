@@ -227,6 +227,17 @@ public partial class Player : CharacterBody2D
 
     }
     
+    public void RequestPass(Player requestingPlayer)
+    {
+        if (HasBall && currentState is { CanPass: true })
+        {
+            var stateData = new PlayerStateData.Builder()
+                .WithPassTarget(requestingPlayer)
+                .Build();
+            SwitchState(State.Passing, stateData);
+        }
+    }
+    
     private void ProcessGravity(float delta)
     {
         if (Height > 0 || HeightVelocity > 0)

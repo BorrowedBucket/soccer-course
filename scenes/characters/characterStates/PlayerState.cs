@@ -16,6 +16,7 @@ public partial class PlayerState : Node
     protected Area2D tackleDamageEmitterArea;
 
     public virtual bool CanCarryBall => false;
+    public virtual bool CanPass => false;
 
     public void Setup(Player contextPlayer,
         PlayerStateData contextData,

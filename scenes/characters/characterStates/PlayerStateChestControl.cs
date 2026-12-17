@@ -6,7 +6,9 @@ namespace Game.Characters.States;
 public partial class PlayerStateChestControl : PlayerState
 {
     private Timer chestControlTimer;
-    
+
+    public override bool CanPass => true;
+
     public override void _EnterTree()
     {
         animationPlayer.Play("chest_control");
