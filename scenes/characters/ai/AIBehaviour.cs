@@ -13,16 +13,18 @@ public class AIBehaviour
     protected readonly Player player;
     protected readonly Ball ball;
     protected readonly Area2D opponentDetectionArea;
+    protected readonly Area2D teammateDetectionArea;
     private ulong nextAITickTime = Time.GetTicksMsec() + (ulong)GD.RandRange(0, AITickFrequency);
     
     public Vector2 GetOnDutySteeringForce() =>
         player.WeightOnDutySteering * player.Position.DirectionTo(ball.Position);
 
-    public AIBehaviour(Player player, Ball ball, Area2D opponentDetectionArea)
+    public AIBehaviour(Player player, Ball ball, Area2D opponentDetectionArea, Area2D teammateDetectionArea)
     {
         this.player = player;
         this.ball = ball;
         this.opponentDetectionArea = opponentDetectionArea;
+        this.teammateDetectionArea = teammateDetectionArea;
     }
 
     public void ProcessAI()
@@ -76,7 +78,7 @@ public class AIBehaviour
         return ball.Carrier != null && ball.Carrier.PlayerCountry != player.PlayerCountry;
     }
 
-    protected bool IsOpponentInRange() =>
+    protected bool HasOpponentInRange() =>
         opponentDetectionArea.GetOverlappingBodies()
             .OfType<Player>()
             .Any(opponent => opponent.PlayerCountry != player.PlayerCountry);

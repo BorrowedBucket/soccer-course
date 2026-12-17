@@ -137,7 +137,7 @@ public partial class Player : CharacterBody2D
         SetShaderProperties();
         SetControlTexture();
         SwitchState(State.Moving);
-        aiBehaviour = AIBehaviourFactory.Create(this, ball, opponentDetectionArea);
+        aiBehaviour = AIBehaviourFactory.Create(this, ball, opponentDetectionArea, teammateDetectionArea);
     }
 
     public override void _Process(double delta)

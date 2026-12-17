@@ -1,19 +1,20 @@
 using Godot;
 using System;
+using System.Linq;
 using Game.Balls;
 using Game.Characters.States;
 
 namespace Game.Characters.AIBehaviours;
 
-public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetectionArea)
-    : AIBehaviour(player, ball, opponentDetectionArea)
+public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetectionArea, Area2D teammateDetectionArea)
+    : AIBehaviour(player, ball, opponentDetectionArea, teammateDetectionArea)
 {
     private const float SpreadAssistFactor = 0.8f;
     private const float ShotDistance = 150.0f;
     private const float ShotProbability = 0.3f;
     private const float TackleDistance = 15.0f;
     private const float TackleProbability = 0.3f;
-    private const float PassProbability = 0.05f;
+    private const float PassProbability = 0.15f;
     
     protected override void PerformMovement()
     {
@@ -22,13 +23,25 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
         {
             totalSteeringForce += GetCarrierSteeringForce();
         }
+        else if (IsBallCarriedByTeammate())
+        {
+            totalSteeringForce += GetAssistFormationSteeringForce();
+        }
         else
         {
             totalSteeringForce += GetOnDutySteeringForce();
-            if (IsBallCarriedByTeammate())
+            if (totalSteeringForce.LengthSquared() < 1)
             {
-                totalSteeringForce += GetAssistFormationSteeringForce();
+                if (IsBallPossessedByOpponent())
+                {
+                    totalSteeringForce += GetSpawnSteeringForce();
+                }
+                else if (ball.Carrier == null)
+                {
+                    totalSteeringForce += GetBallProximitySteeringForce();
+                }
             }
+
         }
         totalSteeringForce = totalSteeringForce.LimitLength(1.0f);
         player.Velocity = totalSteeringForce * player.Speed;
@@ -53,7 +66,7 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
                     .Build();
                 player.SwitchState(Player.State.Shooting, data);
             }
-            else if (IsOpponentInRange() && GD.Randf() < PassProbability)
+            else if (GD.Randf() < PassProbability && HasOpponentInRange() && HasTeammateInRange())
             {
                 player.SwitchState(Player.State.Passing);
             }
@@ -63,8 +76,8 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
     private Vector2 GetCarrierSteeringForce()
     {
         var target = player.TargetGoal.GetCenterPosition;
-        var direction = player.Position.DirectionTo(target);
         var weight = GetBicircularWeight(player.Position, target, 100.0f, 150, 0, 1.0f);
+        var direction = player.Position.DirectionTo(target);
         return weight * direction;
     }
     
@@ -72,8 +85,27 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
     {
         var spawnDifference = ball.Carrier.SpawnPosition - player.SpawnPosition;
         var assistDestination = ball.Carrier.Position - spawnDifference * SpreadAssistFactor;
-        var direction = player.Position.DirectionTo(assistDestination);
         var weight = GetBicircularWeight(player.Position, assistDestination, 30.0f, 60.0f, 0.2f, 1.0f);
+        var direction = player.Position.DirectionTo(assistDestination);
         return weight * direction;
     }
+    
+    private Vector2 GetBallProximitySteeringForce()
+    {
+        var weight = GetBicircularWeight(player.Position, ball.Position, 50.0f, 120.0f, 1.0f, 0.0f);
+        var direction = player.Position.DirectionTo(ball.Position);
+        return weight * direction;
+    }
+
+    private Vector2 GetSpawnSteeringForce()
+    {
+        var weight = GetBicircularWeight(player.Position, player.SpawnPosition, 30.0f, 100.0f, 0.0f, 1.0f);
+        var direction = player.Position.DirectionTo(player.SpawnPosition);
+        return weight * direction;
+    }
+    
+    private bool HasTeammateInRange() =>
+        teammateDetectionArea.GetOverlappingBodies()
+            .OfType<Player>()
+            .Any(teammate => teammate.PlayerCountry == player.PlayerCountry && teammate != player);
 }

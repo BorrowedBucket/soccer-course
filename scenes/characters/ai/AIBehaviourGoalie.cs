@@ -4,8 +4,8 @@ using Game.Balls;
 
 namespace Game.Characters.AIBehaviours;
 
-public class AIBehaviourGoalie(Player player, Ball ball, Area2D opponentDetectionArea)
-    : AIBehaviour(player, ball, opponentDetectionArea)
+public class AIBehaviourGoalie(Player player, Ball ball, Area2D opponentDetectionArea, Area2D teammateDetectionArea)
+    : AIBehaviour(player, ball, opponentDetectionArea, teammateDetectionArea)
 {
     private const float ProximityConcern = 10.0f;
     
