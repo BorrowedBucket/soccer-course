@@ -57,7 +57,7 @@ public partial class PlayerStateMoving : PlayerState
             } 
         }
         
-        if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
+        else if (KeyUtils.IsActionJustPressed(player.Scheme, KeyUtils.InputAction.Shoot))
         {
             if (player.HasBall)
             {

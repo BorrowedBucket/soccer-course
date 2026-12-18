@@ -80,7 +80,9 @@ public partial class Player : CharacterBody2D
         BicycleKick,
         ChestControl,
         Hurt,
-        Diving
+        Diving,
+        Celebrating,
+        Mourning
     }
 
     public enum Country
@@ -135,6 +137,7 @@ public partial class Player : CharacterBody2D
         tackleDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
         permanentDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
         opponentDetectionArea.BodyEntered += OnOpponentDetectionAreaBodyEntered;
+        GameEvents.GoalScored += OnGoalScored;
 
         goalieHandsCollider.Disabled = PlayerRole != Role.Goalie;
         permanentDamageEmitterArea.Monitoring = PlayerRole == Role.Goalie;
@@ -324,5 +327,10 @@ public partial class Player : CharacterBody2D
             .Build();
 
         SwitchState(State.Hurt, stateData);
+    }
+    
+    private void OnGoalScored(Country obj)
+    {
+        SwitchState(PlayerCountry == obj ? State.Mourning : State.Celebrating);
     }
 }

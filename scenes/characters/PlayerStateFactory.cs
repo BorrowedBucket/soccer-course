@@ -21,6 +21,8 @@ public class PlayerStateFactory
         states.Add(Player.State.ChestControl, () => new PlayerStateChestControl());
         states.Add(Player.State.Hurt, () => new PlayerStateHurt());
         states.Add(Player.State.Diving, () => new PlayerStateDiving());
+        states.Add(Player.State.Celebrating, () => new PlayerStateCelebrating());
+        states.Add(Player.State.Mourning, () => new PlayerStateMourning());
     }
 
     public PlayerState Create(Player.State state)

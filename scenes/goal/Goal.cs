@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Game.Balls;
+using Game.Characters;
 
 namespace Game.Goals;
 
@@ -9,6 +10,10 @@ public partial class Goal : Node2D
     public Area2D ScoringArea { get; private set; }
     private Node2D targets;
     private Area2D backNetArea;
+
+    private Player.Country country;
+    
+    public void Initialize(Player.Country contextCountry) => country = contextCountry;
     
     public Vector2 GetTopPosition =>
         targets.GetChild<Node2D>(0).GlobalPosition;
@@ -24,11 +29,13 @@ public partial class Goal : Node2D
         ScoringArea = GetNode<Area2D>("%ScoringArea");
 
         backNetArea.BodyEntered += OnBallEnteredBackNet;
+        ScoringArea.BodyEntered += OnBallEnteredScoringArea;
     }
 
     public override void _ExitTree()
     {
         backNetArea.BodyEntered -= OnBallEnteredBackNet;
+        ScoringArea.BodyEntered -= OnBallEnteredScoringArea;
     }
 
     public Vector2 GetRandomPosition()
@@ -42,6 +49,15 @@ public partial class Goal : Node2D
         if (body is Ball ball)
         {
             ball.StopInNet();
+            
+        }
+    }
+    
+    private void OnBallEnteredScoringArea(Node2D body)
+    {
+        if (body is Ball ball)
+        {
+            GameEvents.RaiseGoalScored(country);
         }
     }
 }

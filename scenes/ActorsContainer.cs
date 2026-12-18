@@ -30,14 +30,15 @@ public partial class ActorsContainer : Node2D
     public override void _Ready()
     {
         spawns = GetNode<Node2D>("%Spawns");
-        
         squadHome = SpawnPlayers(teamHome, goalHome);
+        goalHome.Initialize(teamHome);
         
         var flippedSpawn = spawns.Scale;
         flippedSpawn.X = -1;
         spawns.Scale = flippedSpawn;
         
         squadAway = SpawnPlayers(teamAway, goalAway);
+        goalAway.Initialize(teamAway);
         
         squadHome[4].SetControlScheme(Player.ControlScheme.P1);
     }
