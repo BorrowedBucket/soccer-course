@@ -1,0 +1,70 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using Game.Characters;
+using Game.Managers.States;
+
+namespace Game.Managers;
+
+public partial class GameManager : Node
+{
+    public static GameManager Instance { get; private set; }
+    
+    private const int GameDurationSeconds = 2 * 60;
+    public float TimeLeft { get; private set; }
+    
+    private readonly Dictionary<Player.Country, int> score = new();
+    private readonly Player.Country homeTeam = Player.Country.France;
+    private readonly Player.Country awayTeam = Player.Country.USA;
+    
+    private GameState currentState;
+    private GameStateFactory stateFactory = new();
+    
+    public enum State
+    {
+        InPlay,
+        Scored,
+        Reset,
+        Kickoff,
+        Overtime,
+        GameOver
+    }
+    
+    public int GetScore(Player.Country country) => score[country];
+    public void TickClock(float delta) => TimeLeft = Math.Max(0, TimeLeft - delta);
+
+    public Player.Country HomeTeam => homeTeam;
+    public Player.Country AwayTeam => awayTeam;
+
+    public override void _EnterTree()
+    {
+        Instance = this;
+    }
+    
+    public override void _Ready()
+    {
+        TimeLeft = GameDurationSeconds;
+        
+        score[homeTeam] = 0;
+        score[awayTeam] = 0;
+        
+        SwitchState(State.InPlay);
+    }
+
+    public void SwitchState(State state, GameStateData stateData = null)
+    {
+        currentState?.QueueFree();
+        
+        currentState = stateFactory.CreateState(state);
+        currentState.Setup(this, stateData);
+        currentState.StateTransitionRequested += SwitchState;
+        currentState.Name = "GameState" + state;
+        CallDeferred("add_child", currentState);
+    }
+    
+    public void AddGoalAgainst(Player.Country concedingTeam)
+    {
+        var scoringTeam = concedingTeam == homeTeam ? awayTeam : homeTeam;
+        score[scoringTeam]++;
+    }
+}

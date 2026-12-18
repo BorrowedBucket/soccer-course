@@ -5,6 +5,7 @@ using System.Linq;
 using Game.Balls;
 using Game.Goals;
 using Game.Resources;
+using Game.Managers;
 using Game.Utils;
 
 namespace Game.Characters;
@@ -14,8 +15,8 @@ public partial class ActorsContainer : Node2D
     [Export] private Ball ball;
     [Export] private Goal goalHome;
     [Export] private Goal goalAway;
-    [Export] private Player.Country teamHome;
-    [Export] private Player.Country teamAway;
+    // [Export] private Player.Country teamHome;
+    // [Export] private Player.Country teamAway;
     [Export] private PackedScene playerPrefab;
 
     private const int DurationWeightOnDutySteering = 200;
@@ -26,6 +27,8 @@ public partial class ActorsContainer : Node2D
     private ulong nextWeightOnDutySteeringUpdateTime = Time.GetTicksMsec();
     
     private IEnumerable<Player> AllPlayers => squadHome.Concat(squadAway); // might use it later for some logic, so keeping it here for now
+    private Player.Country teamHome => GameManager.Instance.HomeTeam;
+    private Player.Country teamAway => GameManager.Instance.AwayTeam;
 
     public override void _Ready()
     {

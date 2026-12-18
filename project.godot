@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 KeyUtils="*uid://3y2uumd46trx"
 DataLoader="*uid://r8dxav2k3ieb"
+Manager="*uid://cu1p86pgs85ct"
 
 [display]
 
