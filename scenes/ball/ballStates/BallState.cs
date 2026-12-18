@@ -5,7 +5,7 @@ namespace Game.Balls.States;
 
 public partial class BallState : Node
 {
-    [Signal] public delegate void StateTransitionRequestedEventHandler(Ball.State nextState);
+    [Signal] public delegate void StateTransitionRequestedEventHandler(Ball.State nextState, BallStateData stateData);
 
     // Variables
     public const float Gravity = 600.0f;
@@ -19,14 +19,18 @@ public partial class BallState : Node
     protected Player carrier { get; private set; }
     protected AnimationPlayer animationPlayer { get; private set; }
     protected Sprite2D ballSprite { get; private set; }
+    protected BallStateData stateData { get; private set; }
     
-    public void Setup(Ball contextBall,
+    public void Setup(
+        Ball contextBall,
+        BallStateData contextStateData,
         Area2D contextPlayerDetectionArea,
         Player contextCarrier,
         AnimationPlayer contextAnimationPlayer,
         Sprite2D contextBallSprite)
     {
         ball = contextBall;
+        stateData = contextStateData ?? new BallStateData();
         playerDetectionArea = contextPlayerDetectionArea;
         carrier = contextCarrier;
         animationPlayer = contextAnimationPlayer;
@@ -49,6 +53,11 @@ public partial class BallState : Node
             animationPlayer.PlayBackwards("roll");
             animationPlayer.Advance(0);
         }
+    }
+    
+    public virtual void TransitionState(Ball.State nextState, BallStateData stateData = null)
+    {
+        EmitSignalStateTransitionRequested(nextState, stateData);
     }
 
     protected void ProcessGravity(float delta, float bounciness = 0.0f)

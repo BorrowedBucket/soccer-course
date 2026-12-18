@@ -30,7 +30,7 @@ public partial class BallStateShot : BallState
         SetSpriteHeight();
         
         if (MoveAndBounce((float)delta))
-            EmitSignalStateTransitionRequested(Ball.State.Freeform);
+            TransitionState(Ball.State.Freeform);
     }
 
     public override void _ExitTree()
@@ -52,7 +52,7 @@ public partial class BallStateShot : BallState
     
     private void OnShotTimerTimeout()
     {
-        EmitSignalStateTransitionRequested(Ball.State.Freeform);
+        TransitionState(Ball.State.Freeform);
     }
     
 }

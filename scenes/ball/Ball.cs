@@ -25,6 +25,8 @@ public partial class Ball : AnimatableBody2D
     public Vector2 Velocity { get; set; } = Vector2.Zero; // only set through ball and ball states. for others, call methods.
     private const float DistanceHighPass = 130.0f;
     private const float TumbleHeightVelocity = 180.0f;
+    private const float DurationTumbleLock = 0.2f;
+    private const float DurationPassLock = 0.5f;
     private BallState currentState;
     private BallStateFactory stateFactory = new();
     
@@ -82,7 +84,11 @@ public partial class Ball : AnimatableBody2D
         }
         Carrier = null;
         
-        SwitchState(State.Freeform);
+        var data = new BallStateData.Builder()
+            .WithLockDuration(DurationPassLock)
+            .Build();
+        
+        SwitchState(State.Freeform, data);
     }
 
     public void Tumble(Vector2 tumbleVelocity)
@@ -91,7 +97,11 @@ public partial class Ball : AnimatableBody2D
         Carrier = null;
         HeightVelocity = TumbleHeightVelocity;
         
-        SwitchState(State.Freeform);
+        var data = new BallStateData.Builder()
+            .WithLockDuration(DurationTumbleLock)
+            .Build();
+        
+        SwitchState(State.Freeform, data);
     }
 
     public void StopInNet()
@@ -107,15 +117,12 @@ public partial class Ball : AnimatableBody2D
     }
     
 
-    private void SwitchState(State state)
+    private void SwitchState(State state, BallStateData stateData = null)
     {
-        if (currentState != null)
-        {
-            currentState.QueueFree();
-        }
+        currentState?.QueueFree();
 
         currentState = stateFactory.Create(state);
-        currentState.Setup(this, playerDetectionArea, Carrier, animationPlayer, BallSprite);
+        currentState.Setup(this, stateData, playerDetectionArea, Carrier, animationPlayer, BallSprite);
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "BallStateMachine";
         CallDeferred("add_child", currentState);
