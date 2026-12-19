@@ -15,7 +15,7 @@ public class GameStateFactory
         states.Add(GameManager.State.Overtime, () => new GameStateOvertime());
         states.Add(GameManager.State.Reset, () => new GameStateReset());
         states.Add(GameManager.State.GameOver, () => new GameStateGameOver());
-        // states.Add(GameManager.State.Kickoff, () => new GameStateKickoff());
+        states.Add(GameManager.State.KickOff, () => new GameStateKickOff());
     }
     
     public GameState CreateState(GameManager.State state)

@@ -11,6 +11,13 @@ public partial class PlayerStateCelebrating : PlayerState
     public override void _EnterTree()
     {
         Celebrate();
+        
+        GameEvents.TeamReset += OnTeamReset;
+    }
+    
+    public override void _ExitTree()
+    {
+        GameEvents.TeamReset -= OnTeamReset;
     }
     
     public override void _PhysicsProcess(double delta)
@@ -27,5 +34,13 @@ public partial class PlayerStateCelebrating : PlayerState
     {
         animationPlayer.Play("celebrate");
         player.HeightVelocity = CelebratingHeight;
+    }
+    
+    private void OnTeamReset()
+    {
+        var resetData = new PlayerStateData.Builder()
+            .WithResetPosition(player.SpawnPosition)
+            .Build();
+        TransitionState(Player.State.Resetting, resetData);
     }
 }

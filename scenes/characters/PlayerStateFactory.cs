@@ -23,6 +23,7 @@ public class PlayerStateFactory
         states.Add(Player.State.Diving, () => new PlayerStateDiving());
         states.Add(Player.State.Celebrating, () => new PlayerStateCelebrating());
         states.Add(Player.State.Mourning, () => new PlayerStateMourning());
+        states.Add(Player.State.Resetting, () => new PlayerStateResetting());
     }
 
     public PlayerState Create(Player.State state)

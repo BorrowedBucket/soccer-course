@@ -25,7 +25,7 @@ public partial class GameManager : Node
         InPlay,
         Scored,
         Reset,
-        Kickoff,
+        KickOff,
         Overtime,
         GameOver
     }

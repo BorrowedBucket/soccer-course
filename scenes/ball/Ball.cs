@@ -23,6 +23,7 @@ public partial class Ball : AnimatableBody2D
     public float HeightVelocity = 0.0f;
     public float Bounciness { get; private set; } = 0.8f;
     public Vector2 Velocity { get; set; } = Vector2.Zero; // only set through ball and ball states. for others, call methods.
+    private Vector2 spawnPosition = Vector2.Zero;
     private const float DistanceHighPass = 130.0f;
     private const float TumbleHeightVelocity = 180.0f;
     private const float DurationTumbleLock = 0.2f;
@@ -52,7 +53,10 @@ public partial class Ball : AnimatableBody2D
         shadowSprite = GetNode<Sprite2D>("%ShadowSprite");
         ScoringRaycast = GetNode<RayCast2D>("%ScoringRaycast");
 
+        spawnPosition = Position;
         SwitchState(State.Freeform);
+        
+        GameEvents.TeamReset += OnTeamReset;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -128,5 +132,14 @@ public partial class Ball : AnimatableBody2D
         CallDeferred("add_child", currentState);
     }
     
+    private void OnTeamReset()
+    {
+        Position = spawnPosition;
+        Velocity = Vector2.Zero;
+        Height = 0.0f;
+        HeightVelocity = 0.0f;
+        Carrier = null;
+        SwitchState(State.Freeform);
+    }
     
 }

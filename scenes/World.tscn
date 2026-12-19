@@ -50,8 +50,6 @@ script = ExtResource("5_h1bdy")
 ball = NodePath("Ball")
 goalHome = NodePath("PitchObjects/GoalHome")
 goalAway = NodePath("PitchObjects/GoalAway")
-teamHome = 7
-teamAway = 5
 playerPrefab = ExtResource("4_0uv0p")
 
 [node name="Spawns" type="Node2D" parent="ActorsContainer" unique_id=2089332613]
@@ -75,6 +73,16 @@ position = Vector2(-70, -48)
 
 [node name="OffensePosition2" type="Node2D" parent="ActorsContainer/Spawns" unique_id=1422926495]
 position = Vector2(-70, 56)
+
+[node name="KickOffs" type="Node2D" parent="ActorsContainer" unique_id=1527450786]
+unique_name_in_owner = true
+position = Vector2(425, 180)
+
+[node name="KickOffPosition" type="Node2D" parent="ActorsContainer/KickOffs" unique_id=241747487]
+position = Vector2(-10, 0)
+
+[node name="KickOffPosition2" type="Node2D" parent="ActorsContainer/KickOffs" unique_id=219677066]
+position = Vector2(-5, 30)
 
 [node name="PitchObjects" type="Node2D" parent="ActorsContainer" unique_id=88765519]
 y_sort_enabled = true
@@ -140,4 +148,4 @@ collision_mask = 0
 polygon = PackedVector2Array(14, -1, 24, -1, 10, 121, 0, 121)
 
 [node name="Ball" parent="ActorsContainer" unique_id=396275959 instance=ExtResource("5_1lgw5")]
-position = Vector2(411, 141)
+position = Vector2(425, 180)

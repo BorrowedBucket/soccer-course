@@ -17,21 +17,25 @@ public partial class ActorsContainer : Node2D
     [Export] private Goal goalAway;
     // [Export] private Player.Country teamHome;
     // [Export] private Player.Country teamAway;
+    [Export] private Node2D kickOffs;
     [Export] private PackedScene playerPrefab;
 
     private const int DurationWeightOnDutySteering = 200;
 
+    private readonly List <Player> playersThatArrivedAtResetPosition = new();
     private List<Player> squadHome = new();
     private List<Player> squadAway = new();
     private Node2D spawns;
     private ulong nextWeightOnDutySteeringUpdateTime = Time.GetTicksMsec();
     
-    private IEnumerable<Player> AllPlayers => squadHome.Concat(squadAway); // might use it later for some logic, so keeping it here for now
+    private IEnumerable<Player> AllPlayers => squadHome.Concat(squadAway);
+    public bool HasEveryoneArrivedAtResetPosition => playersThatArrivedAtResetPosition.Count == AllPlayers.Count();
     private Player.Country teamHome => GameManager.Instance.HomeTeam;
     private Player.Country teamAway => GameManager.Instance.AwayTeam;
 
     public override void _Ready()
     {
+        kickOffs = GetNode<Node2D>("%KickOffs");
         spawns = GetNode<Node2D>("%Spawns");
         squadHome = SpawnPlayers(teamHome, goalHome);
         goalHome.Initialize(teamHome);
@@ -39,11 +43,17 @@ public partial class ActorsContainer : Node2D
         var flippedSpawn = spawns.Scale;
         flippedSpawn.X = -1;
         spawns.Scale = flippedSpawn;
+
+        var flippedKickOff = kickOffs.Scale;
+        flippedKickOff.X = -1;
+        kickOffs.Scale = flippedKickOff;
         
         squadAway = SpawnPlayers(teamAway, goalAway);
         goalAway.Initialize(teamAway);
         
         squadHome[4].SetControlScheme(Player.ControlScheme.P1);
+        
+        GameEvents.PlayerArrivedAtResetPosition += OnPlayerArrivedAtResetPosition;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -65,7 +75,12 @@ public partial class ActorsContainer : Node2D
         {
             Vector2 playerPosition = spawns.GetChild<Node2D>(i).GlobalPosition;
             var playerData = players[i];
-            var player = SpawnPlayer(playerPosition, ball, ownGoal, targetGoal, playerData, country);
+            var kickOffPosition = playerPosition;
+            if (i > 3)
+            {
+                kickOffPosition = kickOffs.GetChild<Node2D>(i - 4).GlobalPosition; // might be iffy
+            }
+            var player = SpawnPlayer(playerPosition, kickOffPosition, ball, ownGoal, targetGoal, playerData, country);
             playerNodes.Add(player);
             AddChild(player);
         }
@@ -73,11 +88,11 @@ public partial class ActorsContainer : Node2D
         return playerNodes;
     }
 
-    private Player SpawnPlayer(Vector2 playerPosition, Ball playerBall, Goal ownGoal, Goal targetGoal,
+    private Player SpawnPlayer(Vector2 playerPosition, Vector2 kickOffPosition, Ball playerBall, Goal ownGoal, Goal targetGoal,
         PlayerResource playerResource, Player.Country country)
     {
         var player = playerPrefab.Instantiate<Player>();
-        player.Initialize(playerPosition, playerBall, ownGoal, targetGoal, playerResource, country);
+        player.Initialize(playerPosition, kickOffPosition, playerBall, ownGoal, targetGoal, playerResource, country);
         player.SwapRequested += OnPlayerSwapRequested;
         return player;
     }
@@ -114,5 +129,18 @@ public partial class ActorsContainer : Node2D
                 cpuPlayersByDistance[i].WeightOnDutySteering = 1 - Mathf.Ease(i / 10.0f, 0.1f);
             }
         }
+    }
+    
+    private void OnPlayerArrivedAtResetPosition(Player player)
+    {
+        if (!playersThatArrivedAtResetPosition.Contains(player))
+        {
+            playersThatArrivedAtResetPosition.Add(player);
+        }
+        
+        if (!HasEveryoneArrivedAtResetPosition) return;
+        
+        playersThatArrivedAtResetPosition.Clear();
+        GameEvents.RaiseTeamIsReadyForKickOff();
     }
 }

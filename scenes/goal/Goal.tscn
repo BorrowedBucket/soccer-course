@@ -70,7 +70,7 @@ collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InvisibleWalls" unique_id=33194803]
-position = Vector2(20, -35)
+position = Vector2(12, -35)
 shape = SubResource("RectangleShape2D_gqrin")
 
 [node name="ScoringArea" type="Area2D" parent="." unique_id=585866836]
@@ -79,5 +79,5 @@ collision_layer = 16
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScoringArea" unique_id=64391031]
-position = Vector2(0, -35)
+position = Vector2(5, -35)
 shape = SubResource("RectangleShape2D_xhvhr")

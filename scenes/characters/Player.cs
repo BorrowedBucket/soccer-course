@@ -41,6 +41,7 @@ public partial class Player : CharacterBody2D
     public Country PlayerCountry { get; private set; } = Country.Default;
     public Vector2 Heading { get; set; } = Vector2.Right;
     public Vector2 SpawnPosition { get; private set; } = Vector2.Zero;
+    public Vector2 KickOffPosition { get; private set; } = Vector2.Zero;
     public float Height = 0.0f;
     public float HeightVelocity = 0.0f;
     public float WeightOnDutySteering = 0.0f;
@@ -82,7 +83,8 @@ public partial class Player : CharacterBody2D
         Hurt,
         Diving,
         Celebrating,
-        Mourning
+        Mourning,
+        Resetting
     }
 
     public enum Country
@@ -162,6 +164,7 @@ public partial class Player : CharacterBody2D
 
     public void Initialize(
         Vector2 contextPosition,
+        Vector2 contextKickOffPosition,
         Ball contextBall,
         Goal contextOwnGoal,
         Goal contextTargetGoal,
@@ -169,6 +172,7 @@ public partial class Player : CharacterBody2D
         Country contextCountry)
     {
         Position = contextPosition;
+        KickOffPosition = contextKickOffPosition;
         ball = contextBall;
         OwnGoal = contextOwnGoal;
         TargetGoal = contextTargetGoal;
@@ -218,7 +222,7 @@ public partial class Player : CharacterBody2D
     {
         if (ball.Height > BallControlHeight)
         {
-            SwitchState(Player.State.ChestControl);
+            SwitchState(State.ChestControl);
         }
     }
     
@@ -226,6 +230,14 @@ public partial class Player : CharacterBody2D
     {
         var toGoal = GlobalPosition.DirectionTo(TargetGoal.GlobalPosition);
         return Heading.Dot(toGoal) > 0;
+    }
+    
+    public void FaceTowardsTargetGoal()
+    {
+        if (IsFacingTargetGoal() == false)
+        {
+            Heading *= -1;
+        }
     }
 
     public void SetControlScheme(ControlScheme scheme)

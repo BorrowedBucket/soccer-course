@@ -9,6 +9,7 @@ public partial class PlayerStateData : RefCounted
     public float ShotPower { get; private set; }
     public Vector2 HurtDirection { get; private set; }
     public Player PassTarget { get; private set; }
+    public Vector2 ResetPosition { get; private set; }
 
     public sealed class Builder
     {
@@ -16,6 +17,7 @@ public partial class PlayerStateData : RefCounted
         private float shotPower;
         private Vector2 hurtDirection;
         private Player passTarget;
+        private Vector2 resetPosition;
         
         public Builder WithShotDirection(Vector2 direction)
         {
@@ -40,6 +42,12 @@ public partial class PlayerStateData : RefCounted
             passTarget = target;
             return this;
         }
+        
+        public Builder WithResetPosition(Vector2 position)
+        {
+            resetPosition = position;
+            return this;
+        }
 
         public PlayerStateData Build()
         {
@@ -48,6 +56,7 @@ public partial class PlayerStateData : RefCounted
                 ShotDirection = shotDirection,
                 ShotPower = shotPower,
                 HurtDirection = hurtDirection,
+                ResetPosition = resetPosition,
                 PassTarget = passTarget
             };
         }

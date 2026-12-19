@@ -65,14 +65,6 @@ public class AIBehaviour
         return ball.Carrier != null && ball.Carrier != player && ball.Carrier.PlayerCountry == player.PlayerCountry;
     }
     
-    protected void FaceTowardsTargetGoal()
-    {
-        if (player.IsFacingTargetGoal() == false)
-        {
-            player.Heading *= -1;
-        }
-    }
-    
     protected bool IsBallPossessedByOpponent()
     {
         return ball.Carrier != null && ball.Carrier.PlayerCountry != player.PlayerCountry;

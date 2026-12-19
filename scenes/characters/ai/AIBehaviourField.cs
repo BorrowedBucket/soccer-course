@@ -14,7 +14,7 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
     private const float ShotProbability = 0.3f;
     private const float TackleDistance = 15.0f;
     private const float TackleProbability = 0.3f;
-    private const float PassProbability = 0.15f;
+    private const float PassProbability = 0.05f;
     
     protected override void PerformMovement()
     {
@@ -58,7 +58,7 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
             var target = player.TargetGoal.GetCenterPosition;
             if (player.Position.DistanceTo(target) < ShotDistance && GD.Randf() < ShotProbability)
             {
-                FaceTowardsTargetGoal();
+                player.FaceTowardsTargetGoal();
                 var shotDirection = player.Position.DirectionTo(player.TargetGoal.GetRandomPosition());
                 var data = new PlayerStateData.Builder()
                     .WithShotDirection(shotDirection)
