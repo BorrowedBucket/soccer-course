@@ -12,7 +12,9 @@ public partial class GameManager : Node
     
     private const int GameDurationSeconds = 2 * 60;
     public float TimeLeft { get; private set; }
-    
+
+    public Player.Country P1Country { get; } = Player.Country.USA;
+    public Player.Country? P2Country { get; } = null;
     private readonly Dictionary<Player.Country, int> score = new();
     private readonly Player.Country homeTeam = Player.Country.France;
     private readonly Player.Country awayTeam = Player.Country.USA;
@@ -35,6 +37,8 @@ public partial class GameManager : Node
 
     public Player.Country HomeTeam => homeTeam;
     public Player.Country AwayTeam => awayTeam;
+    public bool IsSinglePlayer => P2Country is null;
+    public bool IsCoop => P2Country == P1Country;
 
     public override void _EnterTree()
     {
@@ -48,7 +52,7 @@ public partial class GameManager : Node
         score[homeTeam] = 0;
         score[awayTeam] = 0;
         
-        SwitchState(State.InPlay);
+        SwitchState(State.Reset);
     }
 
     public void SwitchState(State state, GameStateData stateData = null)

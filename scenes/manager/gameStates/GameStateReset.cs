@@ -20,6 +20,6 @@ public partial class GameStateReset : GameState
 
     private void OnTeamIsReadyForKickOff()
     {
-        TransitionState(GameManager.State.KickOff);
+        TransitionState(GameManager.State.KickOff, stateData);
     }
 }

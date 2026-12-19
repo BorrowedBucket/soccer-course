@@ -29,6 +29,7 @@ public partial class ActorsContainer : Node2D
     private ulong nextWeightOnDutySteeringUpdateTime = Time.GetTicksMsec();
     
     private IEnumerable<Player> AllPlayers => squadHome.Concat(squadAway);
+    private List<Player> GetSpawnedSquad(Player.Country country) => country == teamHome ? squadHome : squadAway;
     public bool HasEveryoneArrivedAtResetPosition => playersThatArrivedAtResetPosition.Count == AllPlayers.Count();
     private Player.Country teamHome => GameManager.Instance.HomeTeam;
     private Player.Country teamAway => GameManager.Instance.AwayTeam;
@@ -51,9 +52,14 @@ public partial class ActorsContainer : Node2D
         squadAway = SpawnPlayers(teamAway, goalAway);
         goalAway.Initialize(teamAway);
         
-        squadHome[4].SetControlScheme(Player.ControlScheme.P1);
+        SetControlSchemesForPlayers();
         
         GameEvents.PlayerArrivedAtResetPosition += OnPlayerArrivedAtResetPosition;
+    }
+    
+    public override void _ExitTree()
+    {
+        GameEvents.PlayerArrivedAtResetPosition -= OnPlayerArrivedAtResetPosition;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -101,7 +107,7 @@ public partial class ActorsContainer : Node2D
     {
         var squad = requestingPlayer.PlayerCountry == teamHome ? squadHome : squadAway;
         var closestCpuPlayer = squad
-            .Where(p => p.Scheme == Player.ControlScheme.CPU)
+            .Where(p => p.Scheme == Player.ControlScheme.CPU && p.PlayerRole != Player.Role.Goalie)
             .MinBy(p => p.GlobalPosition.DistanceSquaredTo(ball.GlobalPosition));
 
         if (closestCpuPlayer is null ||
@@ -141,6 +147,24 @@ public partial class ActorsContainer : Node2D
         if (!HasEveryoneArrivedAtResetPosition) return;
         
         playersThatArrivedAtResetPosition.Clear();
+        SetControlSchemesForPlayers();
         GameEvents.RaiseTeamIsReadyForKickOff();
+    }
+    
+    private void SetControlSchemesForPlayers()
+    {
+        foreach (var player in AllPlayers)
+        {
+            player.SetControlScheme(Player.ControlScheme.CPU);
+        }
+        
+        var game = GameManager.Instance;
+        
+        GetSpawnedSquad(game.P1Country)[5].SetControlScheme(Player.ControlScheme.P1);
+        
+        if (game.IsSinglePlayer) return;
+        
+        var p2Index = game.IsCoop ? 4 : 5;
+        GetSpawnedSquad(game.P2Country.Value)[p2Index].SetControlScheme(Player.ControlScheme.P2);
     }
 }

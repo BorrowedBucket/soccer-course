@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Game.Characters.AIBehaviours;
 using Game.Goals;
+using Game.Managers;
 using Game.Resources;
 
 namespace Game.Characters;
@@ -146,8 +147,13 @@ public partial class Player : CharacterBody2D
         SpawnPosition = Position;
         SetShaderProperties();
         SetControlTexture();
-        SwitchState(State.Moving);
+        ResetToKickOffPosition();
         aiBehaviour = AIBehaviourFactory.Create(this, ball, opponentDetectionArea, teammateDetectionArea);
+    }
+    
+    public override void _ExitTree()
+    {
+        GameEvents.GoalScored -= OnGoalScored;
     }
 
     public override void _Process(double delta)
@@ -344,5 +350,14 @@ public partial class Player : CharacterBody2D
     private void OnGoalScored(Country obj)
     {
         SwitchState(PlayerCountry == obj ? State.Mourning : State.Celebrating);
+    }
+    
+    private void ResetToKickOffPosition()
+    {
+        var startPosition = PlayerCountry == GameManager.Instance.HomeTeam ? KickOffPosition : SpawnPosition;
+        var stateData = new PlayerStateData.Builder()
+            .WithResetPosition(startPosition)
+            .Build();
+        SwitchState(State.Resetting, stateData);
     }
 }

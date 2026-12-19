@@ -28,6 +28,7 @@ public partial class Ball : AnimatableBody2D
     private const float TumbleHeightVelocity = 180.0f;
     private const float DurationTumbleLock = 0.2f;
     private const float DurationPassLock = 0.5f;
+    private const float KickOffPassDistance = 30.0f;
     private BallState currentState;
     private BallStateFactory stateFactory = new();
     
@@ -57,6 +58,13 @@ public partial class Ball : AnimatableBody2D
         SwitchState(State.Freeform);
         
         GameEvents.TeamReset += OnTeamReset;
+        GameEvents.KickOffStarted += OnKickOffStarted;
+    }
+    
+    public override void _ExitTree()
+    {
+        GameEvents.TeamReset -= OnTeamReset;
+        GameEvents.KickOffStarted -= OnKickOffStarted;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -76,7 +84,7 @@ public partial class Ball : AnimatableBody2D
         SwitchState(State.Shot);
     }
 
-    public void Pass(Vector2 destination)
+    public void Pass(Vector2 destination, float lockDuration = DurationPassLock)
     {
         var direction = Position.DirectionTo(destination);
         var distance = Position.DistanceTo(destination);
@@ -89,7 +97,7 @@ public partial class Ball : AnimatableBody2D
         Carrier = null;
         
         var data = new BallStateData.Builder()
-            .WithLockDuration(DurationPassLock)
+            .WithLockDuration(lockDuration)
             .Build();
         
         SwitchState(State.Freeform, data);
@@ -140,6 +148,11 @@ public partial class Ball : AnimatableBody2D
         HeightVelocity = 0.0f;
         Carrier = null;
         SwitchState(State.Freeform);
+    }
+    
+    private void OnKickOffStarted()
+    {
+        Pass(spawnPosition + Vector2.Down * KickOffPassDistance, 0.0f);
     }
     
 }

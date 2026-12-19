@@ -1,12 +1,34 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Game.Characters;
+using Game.Utils;
 
 namespace Game.Managers.States;
 
 public partial class GameStateKickOff : GameState
 {
+    private readonly List<Player.ControlScheme> validControlSchemes = new();
+    
     public override void _EnterTree()
     {
-        GD.Print("GameStateKickOff: EnterTree");
+        var countryServingKickOff = stateData?.ConcedingTeam ?? gameManager.HomeTeam;
+        
+        if (countryServingKickOff == gameManager.P1Country)
+            validControlSchemes.Add(Player.ControlScheme.P1);
+        if (countryServingKickOff == gameManager.P2Country)
+            validControlSchemes.Add(Player.ControlScheme.P2);
+        if (validControlSchemes.Count == 0)
+            validControlSchemes.Add(Player.ControlScheme.P1);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (validControlSchemes.Any(s => KeyUtils.IsActionJustPressed(s, KeyUtils.InputAction.Pass)))
+        {
+            GameEvents.RaiseKickOffStarted();
+            TransitionState(GameManager.State.InPlay);
+        }
     }
 }

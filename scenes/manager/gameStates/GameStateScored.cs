@@ -23,6 +23,6 @@ public partial class GameStateScored : GameState
 
     private void OnCelebrationTimerTimeout()
     {
-        TransitionState(GameManager.State.Reset);
+        TransitionState(GameManager.State.Reset, stateData);
     }
 }

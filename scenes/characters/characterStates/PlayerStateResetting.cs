@@ -8,6 +8,16 @@ namespace Game.Characters.States;
 public partial class PlayerStateResetting : PlayerState
 {
     private bool hasArrivedAtResetPosition;
+    
+    public override void _EnterTree()
+    {
+        GameEvents.KickOffStarted += OnKickOffStarted;
+    }
+    
+    public override void _ExitTree()
+    {
+        GameEvents.KickOffStarted -= OnKickOffStarted;
+    }
 
     public override void _Process(double delta)
     {
@@ -30,5 +40,10 @@ public partial class PlayerStateResetting : PlayerState
             player.SetHeading();
             
         }
+    }
+
+    private void OnKickOffStarted()
+    {
+        TransitionState(Player.State.Moving);
     }
 }
