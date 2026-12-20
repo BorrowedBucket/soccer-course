@@ -141,6 +141,7 @@ public partial class Player : CharacterBody2D
         permanentDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
         opponentDetectionArea.BodyEntered += OnOpponentDetectionAreaBodyEntered;
         GameEvents.GoalScored += OnGoalScored;
+        GameEvents.GameOver += OnGameOver;
 
         goalieHandsCollider.Disabled = PlayerRole != Role.Goalie;
         permanentDamageEmitterArea.Monitoring = PlayerRole == Role.Goalie;
@@ -150,10 +151,11 @@ public partial class Player : CharacterBody2D
         ResetToKickOffPosition();
         aiBehaviour = AIBehaviourFactory.Create(this, ball, opponentDetectionArea, teammateDetectionArea);
     }
-    
+
     public override void _ExitTree()
     {
         GameEvents.GoalScored -= OnGoalScored;
+        GameEvents.GameOver -= OnGameOver;
     }
 
     public override void _Process(double delta)
@@ -359,5 +361,10 @@ public partial class Player : CharacterBody2D
             .WithResetPosition(startPosition)
             .Build();
         SwitchState(State.Resetting, stateData);
+    }
+    
+    private void OnGameOver(Country winningCountry)
+    {
+        SwitchState(PlayerCountry == winningCountry ? State.Celebrating : State.Mourning);
     }
 }

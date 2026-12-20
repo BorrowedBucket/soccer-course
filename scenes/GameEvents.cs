@@ -13,6 +13,7 @@ public static class GameEvents
     public static event Action<Player> BallPossessed;
     public static event Action BallReleased;
     public static event Action ScoreUpdated;
+    public static event Action<Player.Country> GameOver; 
     
     public static void RaiseGoalScored(Player.Country concedingTeam) => GoalScored?.Invoke(concedingTeam);
     public static void RaiseTeamReset() => TeamReset?.Invoke();
@@ -22,5 +23,6 @@ public static class GameEvents
     public static void RaiseBallPossessed(Player player) => BallPossessed?.Invoke(player);
     public static void RaiseBallReleased() => BallReleased?.Invoke();
     public static void RaiseScoreUpdated() => ScoreUpdated?.Invoke();
+    public static void RaiseGameOver(Player.Country winningTeam) => GameOver?.Invoke(winningTeam);
 }
 

@@ -39,6 +39,7 @@ public partial class Ui : CanvasLayer
         GameEvents.BallReleased += OnBallReleased;
         GameEvents.TeamReset += OnTeamReset;
         GameEvents.ScoreUpdated += OnScoreUpdated;
+        GameEvents.GameOver += OnGameOver;
         
         UpdateScore();
         UpdateFlags();
@@ -51,6 +52,7 @@ public partial class Ui : CanvasLayer
         GameEvents.BallReleased -= OnBallReleased;
         GameEvents.TeamReset -= OnTeamReset;
         GameEvents.ScoreUpdated -= OnScoreUpdated;
+        GameEvents.GameOver -= OnGameOver;
     }
 
     public override void _Process(double delta)
@@ -98,7 +100,10 @@ public partial class Ui : CanvasLayer
     private void OnScoreUpdated()
     {
         var game = GameManager.Instance;
+
         UpdateScore();
+        
+        if (game.IsTimeUp) return;
         
         goalScorerLabel.Text = $"{lastBallCarrierName} SCORED!";
         scoreInfoLabel.Text = ScoreHelper.GetCurrentScoreInfo(
@@ -112,6 +117,19 @@ public partial class Ui : CanvasLayer
     
     private void OnTeamReset()
     {
+        if (!GameManager.Instance.HasAnyoneScored) return;
         animationPlayer.Play("goal_hide");
+    }
+    
+    private void OnGameOver(Player.Country winningCountry)
+    {
+        var game = GameManager.Instance;
+        
+        scoreInfoLabel.Text = ScoreHelper.GetFinalScoreInfo(
+            game.GetScore(game.HomeTeam),
+            game.GetScore(game.AwayTeam),
+            game.HomeTeam,
+            game.AwayTeam);
+        animationPlayer.Play("game_over");
     }
 }

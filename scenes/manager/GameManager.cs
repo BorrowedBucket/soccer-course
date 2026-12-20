@@ -9,7 +9,7 @@ namespace Game.Managers;
 public partial class GameManager : Node
 {
     public static GameManager Instance { get; private set; }
-    
+
     private const int GameDurationSeconds = 2 * 60;
     public float TimeLeft { get; private set; }
 
@@ -39,6 +39,9 @@ public partial class GameManager : Node
     public Player.Country AwayTeam => awayTeam;
     public bool IsSinglePlayer => P2Country is null;
     public bool IsCoop => P2Country == P1Country;
+    public bool IsGameTied => score[homeTeam] == score[awayTeam];
+    public bool IsTimeUp => TimeLeft <= 0;
+    public bool HasAnyoneScored => score[homeTeam] > 0 || score[awayTeam] > 0;
 
     public override void _EnterTree()
     {
@@ -70,5 +73,16 @@ public partial class GameManager : Node
     {
         var scoringTeam = concedingTeam == homeTeam ? awayTeam : homeTeam;
         score[scoringTeam]++;
+        
+        GameEvents.RaiseScoreUpdated();
     }
+    
+    public Player.Country GetLeadingTeam()
+    {
+        System.Diagnostics.Debug.Assert(
+            score[homeTeam] != score[awayTeam],
+            "GetLeadingTeam called when the game is tied."); 
+        
+        return score[homeTeam] > score[awayTeam] ? homeTeam : awayTeam;
+    }   
 }

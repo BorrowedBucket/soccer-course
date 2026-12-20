@@ -19,4 +19,13 @@ public static class ScoreHelper
         }
         return $"{awayTeam} IS LEADING {awayScore} - {homeScore}";
     }
+    
+    public static string GetFinalScoreInfo(int homeScore, int awayScore, Player.Country homeTeam, Player.Country awayTeam)
+    {
+        if (homeScore > awayScore)
+        {
+            return $"{homeTeam} WINS {homeScore} - {awayScore}";
+        }
+        return $"{awayTeam} WINS {awayScore} - {homeScore}";
+    }
 }

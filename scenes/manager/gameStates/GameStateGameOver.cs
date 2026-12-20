@@ -7,6 +7,7 @@ public partial class GameStateGameOver : GameState
 {
     public override void _EnterTree()
     {
-        GD.Print("Game Over");
+        var winningTeam = gameManager.GetLeadingTeam();
+        GameEvents.RaiseGameOver(winningTeam);
     }
 }

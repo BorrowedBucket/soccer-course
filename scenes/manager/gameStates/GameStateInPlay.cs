@@ -20,9 +20,9 @@ public partial class GameStateInPlay : GameState
     {
         gameManager.TickClock((float)delta);
 
-        if (gameManager.TimeLeft <= 0)
+        if (gameManager.IsTimeUp)
         {
-            if (gameManager.GetScore(gameManager.HomeTeam) == gameManager.GetScore(gameManager.AwayTeam))
+            if (gameManager.IsGameTied)
             {
                 TransitionState(GameManager.State.Overtime);
             }
