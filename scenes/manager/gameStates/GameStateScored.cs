@@ -13,6 +13,8 @@ public partial class GameStateScored : GameState
     {
         gameManager.AddGoalAgainst(stateData.ConcedingTeam);
         
+        GameEvents.RaiseScoreUpdated();
+        
         celebrationTimer = new Timer();
         celebrationTimer.WaitTime = CelebrationDurationSeconds;
         celebrationTimer.OneShot = true;

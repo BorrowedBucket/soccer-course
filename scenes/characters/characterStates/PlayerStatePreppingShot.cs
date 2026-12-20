@@ -19,6 +19,8 @@ public partial class PlayerStatePreppingShot : PlayerState
         animationPlayer.Play("prep_kick");
         player.Velocity = Vector2.Zero;
         timeStartShot = Time.GetTicksMsec();
+        
+        shotDirection = player.Heading;
     }
 
     public override void _Process(double delta)
@@ -32,9 +34,7 @@ public partial class PlayerStatePreppingShot : PlayerState
             var bonus = Mathf.Ease(easeTime, EaseRewardFactor);
             var shotPower = player.Power * (1 + bonus);
 
-            shotDirection = shotDirection == Vector2.Zero
-                ? player.Heading
-                : shotDirection.Normalized();
+            shotDirection = shotDirection.Normalized();
 
             var stateData = new PlayerStateData.Builder()
                 .WithShotDirection(shotDirection)

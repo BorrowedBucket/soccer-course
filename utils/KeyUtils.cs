@@ -4,7 +4,7 @@ using ControlScheme = Game.Characters.Player.ControlScheme;
 
 namespace Game.Utils;
 
-public partial class KeyUtils : Node
+public static class KeyUtils
 {
     public enum InputAction
     {

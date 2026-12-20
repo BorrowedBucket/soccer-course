@@ -13,7 +13,7 @@ public partial class GameManager : Node
     private const int GameDurationSeconds = 2 * 60;
     public float TimeLeft { get; private set; }
 
-    public Player.Country P1Country { get; } = Player.Country.USA;
+    public Player.Country P1Country { get; } = Player.Country.France;
     public Player.Country? P2Country { get; } = null;
     private readonly Dictionary<Player.Country, int> score = new();
     private readonly Player.Country homeTeam = Player.Country.France;

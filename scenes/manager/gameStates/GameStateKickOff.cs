@@ -23,7 +23,7 @@ public partial class GameStateKickOff : GameState
             validControlSchemes.Add(Player.ControlScheme.P1);
     }
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
         if (validControlSchemes.Any(s => KeyUtils.IsActionJustPressed(s, KeyUtils.InputAction.Pass)))
         {

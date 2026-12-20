@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cgbnb70b7kpqj" path="res://assets/art/backgrounds/top-wall.png" id="6_b3faq"]
 [ext_resource type="Texture2D" uid="uid://bfsvnp4pvk3ux" path="res://assets/art/backgrounds/bottom-wall.png" id="7_ygioq"]
 [ext_resource type="Texture2D" uid="uid://yjh7qoxjr63o" path="res://assets/art/backgrounds/side-wall.png" id="8_pdh0q"]
+[ext_resource type="PackedScene" uid="uid://mj3ytakrwqli" path="res://scenes/ui/Ui.tscn" id="12_7c4bj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3mvs0"]
 size = Vector2(802, 6)
@@ -149,3 +150,5 @@ polygon = PackedVector2Array(14, -1, 24, -1, 10, 121, 0, 121)
 
 [node name="Ball" parent="ActorsContainer" unique_id=396275959 instance=ExtResource("5_1lgw5")]
 position = Vector2(425, 180)
+
+[node name="UI" parent="." unique_id=787544449 instance=ExtResource("12_7c4bj")]

@@ -10,11 +10,17 @@ public static class GameEvents
     public static event Action<Player> PlayerArrivedAtResetPosition; 
     public static event Action TeamIsReadyForKickOff;
     public static event Action KickOffStarted;
+    public static event Action<Player> BallPossessed;
+    public static event Action BallReleased;
+    public static event Action ScoreUpdated;
     
     public static void RaiseGoalScored(Player.Country concedingTeam) => GoalScored?.Invoke(concedingTeam);
     public static void RaiseTeamReset() => TeamReset?.Invoke();
     public static void RaisePlayerArrivedAtResetPosition(Player player) => PlayerArrivedAtResetPosition?.Invoke(player);
     public static void RaiseTeamIsReadyForKickOff() => TeamIsReadyForKickOff?.Invoke();
     public static void RaiseKickOffStarted() => KickOffStarted?.Invoke();
+    public static void RaiseBallPossessed(Player player) => BallPossessed?.Invoke(player);
+    public static void RaiseBallReleased() => BallReleased?.Invoke();
+    public static void RaiseScoreUpdated() => ScoreUpdated?.Invoke();
 }
 

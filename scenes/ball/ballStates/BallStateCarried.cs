@@ -14,12 +14,14 @@ public partial class BallStateCarried : BallState
         System.Diagnostics.Debug.Assert(
         carrier != null,
         "The ball entered Carried without a carrier.");
+        GameEvents.RaiseBallPossessed(carrier);
     }
 
     public override void _ExitTree()
     {
         bounceTween?.Kill();
         ballSprite.Position = Vector2.Zero;
+        GameEvents.RaiseBallReleased();
     }
 
     public override void _PhysicsProcess(double delta)
