@@ -40,7 +40,8 @@ public partial class BallStateFreeform : BallState
         ball.Velocity = ball.Velocity.MoveToward(Vector2.Zero, friction * (float)delta);
         ProcessGravity((float)delta, ball.Bounciness);
         SetSpriteHeight();
-        MoveAndBounce((float)delta);
+        if (MoveAndBounce((float)delta))
+            playerDetectionArea.Monitoring = true; 
     }
 
     private void OnBodyEntered(Node2D body)

@@ -2,6 +2,7 @@ using Godot;
 using System;
 using Game.Balls;
 using Game.Characters;
+using Game.Sounds;
 
 namespace Game.Goals;
 
@@ -57,6 +58,7 @@ public partial class Goal : Node2D
     {
         if (body is Ball ball)
         {
+            SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.Whistle);
             GameEvents.RaiseGoalScored(country);
         }
     }

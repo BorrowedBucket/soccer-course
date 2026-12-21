@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Game.Balls;
+using Game.Sounds;
 
 namespace Game.Characters.States;
 
@@ -29,6 +30,7 @@ public partial class PlayerStateBicycleKick : PlayerState
 
         var destination = player.TargetGoal.GetRandomPosition();
         var direction = ball.Position.DirectionTo(destination);
+        SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.PowerShot);
         ball.Shoot(direction * player.Power * BonusPower);
         
     }

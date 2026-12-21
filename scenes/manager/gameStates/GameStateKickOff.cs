@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Characters;
+using Game.Sounds;
 using Game.Utils;
 
 namespace Game.Managers.States;
@@ -28,6 +29,7 @@ public partial class GameStateKickOff : GameState
         if (validControlSchemes.Any(s => KeyUtils.IsActionJustPressed(s, KeyUtils.InputAction.Pass)))
         {
             GameEvents.RaiseKickOffStarted();
+            SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.Whistle);
             TransitionState(GameManager.State.InPlay);
         }
     }

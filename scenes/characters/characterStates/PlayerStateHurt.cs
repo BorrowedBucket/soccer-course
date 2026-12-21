@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Game.Characters.States;
+using Game.Sounds;
 
 namespace Game.Characters.States;
 
@@ -21,6 +22,7 @@ public partial class PlayerStateHurt : PlayerState
         if (ball.Carrier == player)
         {
             ball.Tumble(stateData.HurtDirection * BallTumbleVelocity);
+            SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.Hurt);
             GameEvents.RaiseImpactReceived(player.Position, false);
             
         }

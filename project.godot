@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 DataLoader="*uid://r8dxav2k3ieb"
 Manager="*uid://cu1p86pgs85ct"
+SoundPlayer="*uid://bdmxe0n2xm2yj"
 
 [display]
 

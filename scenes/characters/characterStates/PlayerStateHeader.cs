@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Game.Balls;
+using Game.Sounds;
 
 namespace Game.Characters.States;
 
@@ -39,6 +40,7 @@ public partial class PlayerStateHeader : PlayerState
         if (body is not Ball contactBall || !contactBall.CanAirConnect(BallHeightMin, BallHeightMax))
             return;
 
+        SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.PowerShot);
         ball.Shoot(player.Velocity.Normalized() * player.Power * BonusPower);
     }
 }

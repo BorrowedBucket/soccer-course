@@ -1,4 +1,5 @@
 using Game.Characters;
+using Game.Sounds;
 using Godot;
 
 namespace Game.Balls.States;
@@ -117,6 +118,7 @@ public partial class BallState : Node
             return false;
 
         ball.Velocity = ball.Velocity.Bounce(collision.GetNormal()) * ball.Bounciness;
+        SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.Bounce);
         return true;
     }
 }

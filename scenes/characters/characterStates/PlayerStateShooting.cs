@@ -1,3 +1,4 @@
+using Game.Sounds;
 using Godot;
 
 namespace Game.Characters.States;
@@ -23,6 +24,7 @@ public partial class PlayerStateShooting : PlayerState
 
     private void ShootBall()
     {
+        SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.Shoot);
         ball.Shoot(stateData.ShotDirection * stateData.ShotPower);
     }
 }

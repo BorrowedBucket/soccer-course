@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Linq;
 using Game.Balls.States;
+using Game.Sounds;
 
 namespace Game.Characters.States;
 
@@ -10,6 +11,7 @@ public partial class PlayerStatePassing : PlayerState
     public override void _EnterTree()
     {
         animationPlayer.Play("kick");
+        SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.Pass);
         player.Velocity = Vector2.Zero;
     }
 
