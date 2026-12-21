@@ -39,6 +39,7 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
                 else if (ball.Carrier == null)
                 {
                     totalSteeringForce += GetBallProximitySteeringForce();
+                    totalSteeringForce += GetDensityAroundBallSteeringForce();
                 }
             }
 
@@ -108,4 +109,13 @@ public class AIBehaviourField(Player player, Ball ball, Area2D opponentDetection
         teammateDetectionArea.GetOverlappingBodies()
             .OfType<Player>()
             .Any(teammate => teammate.PlayerCountry == player.PlayerCountry && teammate != player);
+    
+    private Vector2 GetDensityAroundBallSteeringForce()
+    {
+        var teammatesNearBall = ball.GetProximityTeammatesCount(player.PlayerCountry);
+        if (teammatesNearBall == 0) return Vector2.Zero;
+        var weight = 1 - 1.0f / teammatesNearBall;
+        var direction = ball.Position.DirectionTo(player.Position);
+        return weight * direction;
+    }
 }

@@ -1,3 +1,4 @@
+using System.Linq;
 using Game.Balls.States;
 using Game.Characters;
 using Godot;
@@ -17,6 +18,7 @@ public partial class Ball : AnimatableBody2D
     private AnimationPlayer animationPlayer;
     private Sprite2D shadowSprite;
     private GpuParticles2D shotParticles;
+    private Area2D playerProximityArea;
     
     // Variables
     public Player Carrier;
@@ -55,6 +57,7 @@ public partial class Ball : AnimatableBody2D
         shadowSprite = GetNode<Sprite2D>("%ShadowSprite");
         ScoringRaycast = GetNode<RayCast2D>("%ScoringRaycast");
         shotParticles = GetNode<GpuParticles2D>("%ShotParticles");
+        playerProximityArea = GetNode<Area2D>("%PlayerProximityArea");
 
         spawnPosition = Position;
         SwitchState(State.Freeform);
@@ -128,6 +131,15 @@ public partial class Ball : AnimatableBody2D
         if (!ScoringRaycast.IsColliding())
             return false;
         return ScoringRaycast.GetCollider() == goalScoringArea;
+    }
+    
+    public int GetProximityTeammatesCount(Player.Country team)
+    {
+        var players = playerProximityArea.GetOverlappingBodies();
+        return players
+            .OfType<Player>()
+            .Count(player => player.PlayerCountry == team);
+
     }
     
 
