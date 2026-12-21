@@ -22,7 +22,17 @@ public partial class BallStateShot : BallState
         ball.Height = ShotHeight;
         
         SetSpriteHeight();
+        shotParticles.Emitting = true;
+        
+        GameEvents.RaiseImpactReceived(ball.Position, true);
 
+    }
+    public override void _ExitTree()
+    {
+        var neutralSpriteScale = ballSprite.Scale;
+        neutralSpriteScale.Y = 1.0f;
+        ballSprite.Scale = neutralSpriteScale;
+        shotParticles.Emitting = false;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -33,12 +43,6 @@ public partial class BallStateShot : BallState
             TransitionState(Ball.State.Freeform);
     }
 
-    public override void _ExitTree()
-    {
-        var neutralSpriteScale = ballSprite.Scale;
-        neutralSpriteScale.Y = 1.0f;
-        ballSprite.Scale = neutralSpriteScale;
-    }
 
     private void StartTheCount(float duration)
     {

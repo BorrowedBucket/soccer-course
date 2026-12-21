@@ -21,6 +21,7 @@ public partial class PlayerStateHurt : PlayerState
         if (ball.Carrier == player)
         {
             ball.Tumble(stateData.HurtDirection * BallTumbleVelocity);
+            GameEvents.RaiseImpactReceived(player.Position, false);
             
         }
         

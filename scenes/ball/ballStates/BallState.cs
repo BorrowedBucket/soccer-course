@@ -19,6 +19,7 @@ public partial class BallState : Node
     protected Player carrier { get; private set; }
     protected AnimationPlayer animationPlayer { get; private set; }
     protected Sprite2D ballSprite { get; private set; }
+    protected GpuParticles2D shotParticles { get; private set; }
     protected BallStateData stateData { get; private set; }
     
     public void Setup(
@@ -27,7 +28,8 @@ public partial class BallState : Node
         Area2D contextPlayerDetectionArea,
         Player contextCarrier,
         AnimationPlayer contextAnimationPlayer,
-        Sprite2D contextBallSprite)
+        Sprite2D contextBallSprite,
+        GpuParticles2D contextShotParticles)
     {
         ball = contextBall;
         stateData = contextStateData ?? new BallStateData();
@@ -35,6 +37,7 @@ public partial class BallState : Node
         carrier = contextCarrier;
         animationPlayer = contextAnimationPlayer;
         ballSprite = contextBallSprite;
+        shotParticles = contextShotParticles;
     }
     
     protected void SetBallAnimationFromVelocity()

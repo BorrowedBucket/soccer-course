@@ -11,6 +11,7 @@ public partial class GameManager : Node
     public static GameManager Instance { get; private set; }
 
     private const int GameDurationSeconds = 2 * 60;
+    private const float ImpactPauseDuration = 100f;
     public float TimeLeft { get; private set; }
 
     public Player.Country P1Country { get; } = Player.Country.France;
@@ -18,6 +19,7 @@ public partial class GameManager : Node
     private readonly Dictionary<Player.Country, int> score = new();
     private readonly Player.Country homeTeam = Player.Country.France;
     private readonly Player.Country awayTeam = Player.Country.USA;
+    private ulong timeSincePaused;
     
     private GameState currentState;
     private GameStateFactory stateFactory = new();
@@ -50,12 +52,23 @@ public partial class GameManager : Node
     
     public override void _Ready()
     {
+        ProcessMode = ProcessModeEnum.Always;
         TimeLeft = GameDurationSeconds;
+        
+        GameEvents.ImpactReceived += OnImpactReceived;
         
         score[homeTeam] = 0;
         score[awayTeam] = 0;
         
         SwitchState(State.Reset);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (GetTree().Paused && Time.GetTicksMsec() - timeSincePaused >= ImpactPauseDuration)
+        {
+            GetTree().Paused = false;
+        }
     }
 
     public void SwitchState(State state, GameStateData stateData = null)
@@ -84,5 +97,14 @@ public partial class GameManager : Node
             "GetLeadingTeam called when the game is tied."); 
         
         return score[homeTeam] > score[awayTeam] ? homeTeam : awayTeam;
-    }   
+    }
+    
+    private void OnImpactReceived(Vector2 impactPosition, bool isHighImpact)
+    {
+        if (isHighImpact)
+        {
+            timeSincePaused = Time.GetTicksMsec();
+            GetTree().Paused = true;
+        }
+    }
 }

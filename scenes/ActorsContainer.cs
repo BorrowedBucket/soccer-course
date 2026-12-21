@@ -12,6 +12,8 @@ namespace Game.Characters;
 
 public partial class ActorsContainer : Node2D
 {
+    [Export(PropertyHint.File, ".tscn")] private string sparkPrefabPath;
+    
     [Export] private Ball ball;
     [Export] private Goal goalHome;
     [Export] private Goal goalAway;
@@ -55,11 +57,13 @@ public partial class ActorsContainer : Node2D
         SetControlSchemesForPlayers();
         
         GameEvents.PlayerArrivedAtResetPosition += OnPlayerArrivedAtResetPosition;
+        GameEvents.ImpactReceived += OnImpactReceived;
     }
-    
+
     public override void _ExitTree()
     {
         GameEvents.PlayerArrivedAtResetPosition -= OnPlayerArrivedAtResetPosition;
+        GameEvents.ImpactReceived -= OnImpactReceived;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -166,5 +170,12 @@ public partial class ActorsContainer : Node2D
         
         var p2Index = game.IsCoop ? 4 : 5;
         GetSpawnedSquad(game.P2Country.Value)[p2Index].SetControlScheme(Player.ControlScheme.P2);
+    }
+    
+    private void OnImpactReceived(Vector2 impactPosition, bool isHighImpact)
+    {
+        var spark = GD.Load<PackedScene>(sparkPrefabPath).Instantiate<Sprite2D>();
+        spark.GlobalPosition = impactPosition;
+        AddChild(spark);
     }
 }

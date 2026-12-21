@@ -48,6 +48,7 @@ centered = false
 [node name="ActorsContainer" type="Node2D" parent="." unique_id=1489227968 node_paths=PackedStringArray("ball", "goalHome", "goalAway")]
 y_sort_enabled = true
 script = ExtResource("5_h1bdy")
+sparkPrefabPath = "uid://c1le6k7djo35t"
 ball = NodePath("Ball")
 goalHome = NodePath("PitchObjects/GoalHome")
 goalAway = NodePath("PitchObjects/GoalAway")

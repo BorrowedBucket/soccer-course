@@ -16,6 +16,7 @@ public partial class Ball : AnimatableBody2D
     private Area2D playerDetectionArea;
     private AnimationPlayer animationPlayer;
     private Sprite2D shadowSprite;
+    private GpuParticles2D shotParticles;
     
     // Variables
     public Player Carrier;
@@ -53,6 +54,7 @@ public partial class Ball : AnimatableBody2D
         BallSprite = GetNode<Sprite2D>("%BallSprite");
         shadowSprite = GetNode<Sprite2D>("%ShadowSprite");
         ScoringRaycast = GetNode<RayCast2D>("%ScoringRaycast");
+        shotParticles = GetNode<GpuParticles2D>("%ShotParticles");
 
         spawnPosition = Position;
         SwitchState(State.Freeform);
@@ -134,7 +136,7 @@ public partial class Ball : AnimatableBody2D
         currentState?.QueueFree();
 
         currentState = stateFactory.Create(state);
-        currentState.Setup(this, stateData, playerDetectionArea, Carrier, animationPlayer, BallSprite);
+        currentState.Setup(this, stateData, playerDetectionArea, Carrier, animationPlayer, BallSprite, shotParticles);
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "BallStateMachine";
         CallDeferred("add_child", currentState);

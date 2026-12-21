@@ -33,6 +33,8 @@ public partial class Player : CharacterBody2D
     private Area2D opponentDetectionArea;
     private Area2D permanentDamageEmitterArea;
     private CollisionShape2D goalieHandsCollider;
+    private Node2D nodeRunParticles;
+    private GpuParticles2D runParticles;
     
     
     // Variables
@@ -136,6 +138,8 @@ public partial class Player : CharacterBody2D
         opponentDetectionArea = GetNode<Area2D>("%OpponentDetectionArea");
         goalieHandsCollider = GetNode<CollisionShape2D>("%GoalieHandsCollider");
         permanentDamageEmitterArea = GetNode<Area2D>("%PermanentDamageEmitterArea");
+        nodeRunParticles = GetNode<Node2D>("%RootParticles");
+        runParticles = GetNode<GpuParticles2D>("%RunParticles");
         
         tackleDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
         permanentDamageEmitterArea.BodyEntered += OnTackleDamageEmitterAreaBodyEntered;
@@ -302,26 +306,31 @@ public partial class Player : CharacterBody2D
     private void SetSpriteVisibility()
     {
         controlSprite.Visible = HasBall || (controlScheme != ControlScheme.CPU);
+        runParticles.Emitting = Mathf.IsEqualApprox(Velocity.Length(), Speed);
     }
     
     private void FlipSprite()
     {
         var tackleAreaScale = tackleDamageEmitterArea.Scale;
         var opponentAreaScale = opponentDetectionArea.Scale;
+        var nodeRunParticlesScale = nodeRunParticles.Scale;
         if (Heading == Vector2.Right)
         {
             playerSprite.FlipH = false;
             tackleAreaScale.X = 1;
             opponentAreaScale.X = 1;
+            nodeRunParticlesScale.X = 1;
         }
         else if (Heading == Vector2.Left)
         {
             playerSprite.FlipH = true;
             tackleAreaScale.X = -1;
             opponentAreaScale.X = -1;
+            nodeRunParticlesScale.X = -1;
         }
         tackleDamageEmitterArea.Scale = tackleAreaScale;
         opponentDetectionArea.Scale = opponentAreaScale;
+        nodeRunParticles.Scale = nodeRunParticlesScale;
     }
     
     private void OnTackleDamageEmitterAreaBodyEntered(Node2D body)
