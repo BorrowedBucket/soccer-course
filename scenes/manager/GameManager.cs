@@ -14,8 +14,8 @@ public partial class GameManager : Node
     private const float ImpactPauseDuration = 100f;
     public float TimeLeft { get; private set; }
 
-    public Player.Country P1Country { get; } = Player.Country.France;
-    public Player.Country? P2Country { get; } = null;
+    public Player.Country P1Country { get; private set; } = Player.Country.France;
+    public Player.Country? P2Country { get; private set; } = null;
     private readonly Dictionary<Player.Country, int> score = new();
     private readonly Player.Country homeTeam = Player.Country.France;
     private readonly Player.Country awayTeam = Player.Country.USA;
@@ -80,6 +80,12 @@ public partial class GameManager : Node
         currentState.StateTransitionRequested += SwitchState;
         currentState.Name = "GameState" + state;
         CallDeferred("add_child", currentState);
+    }
+    
+    public void SetPlayerCountries(Player.Country p1Country, Player.Country? p2Country)
+    {
+        P1Country = p1Country;
+        P2Country = p2Country;
     }
     
     public void AddGoalAgainst(Player.Country concedingTeam)

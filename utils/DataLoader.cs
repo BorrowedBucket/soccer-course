@@ -14,6 +14,8 @@ public partial class DataLoader : Node
     public record TeamJson(string Country, List<PlayerJson> Players);
     
     private const string SquadsPath = "res://assets/json/squads.json";
+    
+    private static readonly List<Player.Country> AllCountries = [Player.Country.Default];
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -49,9 +51,15 @@ public partial class DataLoader : Node
                     p.Speed,
                     p.Power))
                 .ToList();
+            AllCountries.Add(country);
         }
     }
 
     public static List<PlayerResource> GetSquad(Player.Country country) =>
         Squads.GetValueOrDefault(country, []);
+    
+    public static IReadOnlyList<Player.Country> GetAllCountries()
+    {
+        return AllCountries;
+    }
 }

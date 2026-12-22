@@ -7,6 +7,7 @@ using Game.Characters.AIBehaviours;
 using Game.Goals;
 using Game.Managers;
 using Game.Resources;
+using Game.Utils;
 
 namespace Game.Characters;
 
@@ -41,7 +42,7 @@ public partial class Player : CharacterBody2D
     public string PlayerFullName { get; private set; } = "";
     public Role PlayerRole { get; private set; } = Role.Midfield;
     public SkinColor PlayerSkinColor { get; private set; } = SkinColor.Medium;
-    public Country PlayerCountry { get; private set; } = Country.Default;
+    public Country PlayerCountry { get; private set; } = DataLoader.GetAllCountries()[0];
     public Vector2 Heading { get; set; } = Vector2.Right;
     public Vector2 SpawnPosition { get; private set; } = Vector2.Zero;
     public Vector2 KickOffPosition { get; private set; } = Vector2.Zero;
