@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://c8n35wsbiffv"]
+
+[ext_resource type="Texture2D" uid="uid://c5sv5ag5aspxl" path="res://assets/art/props/1p.png" id="1_7jule"]
+[ext_resource type="Script" uid="uid://cmrpfuuke11v" path="res://scenes/screens/teamSelection/FlagSelector.cs" id="1_rp8d2"]
+[ext_resource type="Texture2D" uid="uid://dqkof3lydexww" path="res://assets/art/props/2p.png" id="2_rp8d2"]
+[ext_resource type="Texture2D" uid="uid://c1briscuplbv8" path="res://assets/art/ui/flags/flag-selection.png" id="3_jf1pg"]
+
+[sub_resource type="Animation" id="Animation_7jule"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Border:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rp8d2"]
+resource_name = "selected"
+length = 0.1
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Border:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jf1pg"]
+resource_name = "selecting"
+length = 0.39999999999999997
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Border:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xfs60"]
+_data = {
+&"RESET": SubResource("Animation_7jule"),
+&"selected": SubResource("Animation_rp8d2"),
+&"selecting": SubResource("Animation_jf1pg")
+}
+
+[node name="FlagSelector" type="Control" unique_id=1086224530]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rp8d2")
+
+[node name="Indicator1P" type="TextureRect" parent="." unique_id=777502014]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -4.0
+offset_top = -18.0
+offset_right = 11.0
+offset_bottom = -7.0
+scale = Vector2(2, 2)
+texture = ExtResource("1_7jule")
+stretch_mode = 2
+
+[node name="Indicator2P" type="TextureRect" parent="." unique_id=318384222]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 18.0
+offset_top = -18.0
+offset_right = 33.0
+offset_bottom = -7.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_rp8d2")
+stretch_mode = 2
+
+[node name="Border" type="TextureRect" parent="." unique_id=1427213701]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 46.0
+offset_bottom = 30.0
+texture = ExtResource("3_jf1pg")
+stretch_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1422516055]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_xfs60")
+autoplay = &"selecting"

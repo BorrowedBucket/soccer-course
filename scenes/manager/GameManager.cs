@@ -105,6 +105,22 @@ public partial class GameManager : Node
         return score[homeTeam] > score[awayTeam] ? homeTeam : awayTeam;
     }
     
+    public void SetPlayerCountry(Player.ControlScheme controlScheme, Player.Country country)
+    {
+        switch (controlScheme)
+        {
+            case Player.ControlScheme.P1:
+                P1Country = country;
+                break;
+            case Player.ControlScheme.P2:
+                P2Country = country;
+                break;
+            default:
+                GD.PushError($"{controlScheme} can't choose a country.");
+                break;
+        }
+    }
+    
     private void OnImpactReceived(Vector2 impactPosition, bool isHighImpact)
     {
         if (isHighImpact)
