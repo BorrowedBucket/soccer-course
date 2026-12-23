@@ -33,8 +33,8 @@ public partial class ActorsContainer : Node2D
     private IEnumerable<Player> AllPlayers => squadHome.Concat(squadAway);
     private List<Player> GetSpawnedSquad(Player.Country country) => country == teamHome ? squadHome : squadAway;
     public bool HasEveryoneArrivedAtResetPosition => playersThatArrivedAtResetPosition.Count == AllPlayers.Count();
-    private Player.Country teamHome => GameManager.Instance.HomeTeam;
-    private Player.Country teamAway => GameManager.Instance.AwayTeam;
+    private Player.Country teamHome => GameManager.Instance.CurrentMatch.HomeTeam;
+    private Player.Country teamAway => GameManager.Instance.CurrentMatch.AwayTeam;
 
     public override void _Ready()
     {

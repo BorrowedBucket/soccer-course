@@ -64,15 +64,15 @@ public partial class Ui : CanvasLayer
     private void UpdateScore()
     {
         var game = GameManager.Instance;
-        scoreLabel.Text = ScoreHelper.GetScoreText(game.GetScore(game.HomeTeam), game.GetScore(game.AwayTeam));
+        scoreLabel.Text = ScoreHelper.GetScoreText(game.CurrentMatch.HomeScore, game.CurrentMatch.AwayScore);
     }
     
     private void UpdateFlags()
     {
         var game = GameManager.Instance;
         
-        homeFlagTexture.Texture = FlagHelper.GetFlagTexture(game.HomeTeam);
-        awayFlagTexture.Texture = FlagHelper.GetFlagTexture(game.AwayTeam);
+        homeFlagTexture.Texture = FlagHelper.GetFlagTexture(game.CurrentMatch.HomeTeam);
+        awayFlagTexture.Texture = FlagHelper.GetFlagTexture(game.CurrentMatch.AwayTeam);
     }
     
     private void UpdateClock()
@@ -107,17 +107,17 @@ public partial class Ui : CanvasLayer
         
         goalScorerLabel.Text = $"{lastBallCarrierName} SCORED!";
         scoreInfoLabel.Text = ScoreHelper.GetCurrentScoreInfo(
-            game.GetScore(game.HomeTeam),
-            game.GetScore(game.AwayTeam),
-            game.HomeTeam,
-            game.AwayTeam);
+            game.CurrentMatch.HomeScore,
+            game.CurrentMatch.AwayScore,
+            game.CurrentMatch.HomeTeam,
+            game.CurrentMatch.AwayTeam);
         animationPlayer.Play("goal_appear");
         
     }
     
     private void OnTeamReset()
     {
-        if (!GameManager.Instance.HasAnyoneScored) return;
+        if (!GameManager.Instance.CurrentMatch.HasAnyoneScored()) return;
         animationPlayer.Play("goal_hide");
     }
     
@@ -126,10 +126,10 @@ public partial class Ui : CanvasLayer
         var game = GameManager.Instance;
         
         scoreInfoLabel.Text = ScoreHelper.GetFinalScoreInfo(
-            game.GetScore(game.HomeTeam),
-            game.GetScore(game.AwayTeam),
-            game.HomeTeam,
-            game.AwayTeam);
+            game.CurrentMatch.HomeScore,
+            game.CurrentMatch.AwayScore,
+            game.CurrentMatch.HomeTeam,
+            game.CurrentMatch.AwayTeam);
         animationPlayer.Play("game_over");
     }
 }

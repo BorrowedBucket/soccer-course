@@ -14,7 +14,7 @@ public partial class GameStateKickOff : GameState
     
     public override void _EnterTree()
     {
-        var countryServingKickOff = stateData?.ConcedingTeam ?? gameManager.HomeTeam;
+        var countryServingKickOff = stateData?.ConcedingTeam ?? gameManager.CurrentMatch.HomeTeam;
         
         if (countryServingKickOff == gameManager.P1Country)
             validControlSchemes.Add(Player.ControlScheme.P1);

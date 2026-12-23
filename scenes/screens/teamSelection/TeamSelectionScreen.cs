@@ -123,7 +123,7 @@ public partial class TeamSelectionScreen : Screen
 
         if (player2Country is { } p2 && p2 != player1Country)
         {
-            GameManager.Instance.SetTeams(player1Country, p2);
+            GameManager.Instance.CurrentMatch = new Match(player1Country, p2);
         }
         
         TransitionScreen(SoccerGame.ScreenState.Match);

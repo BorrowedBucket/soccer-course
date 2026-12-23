@@ -366,7 +366,7 @@ public partial class Player : CharacterBody2D
     
     private void ResetToKickOffPosition()
     {
-        var startPosition = PlayerCountry == GameManager.Instance.HomeTeam ? KickOffPosition : SpawnPosition;
+        var startPosition = PlayerCountry == GameManager.Instance.CurrentMatch.HomeTeam ? KickOffPosition : SpawnPosition;
         var stateData = new PlayerStateData.Builder()
             .WithResetPosition(startPosition)
             .Build();

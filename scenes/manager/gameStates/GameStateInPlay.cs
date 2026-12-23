@@ -22,7 +22,7 @@ public partial class GameStateInPlay : GameState
 
         if (gameManager.IsTimeUp)
         {
-            if (gameManager.IsGameTied)
+            if (gameManager.CurrentMatch.IsGameTied)
             {
                 TransitionState(GameManager.State.Overtime);
             }

@@ -3,12 +3,14 @@ using System;
 using System.Collections.Generic;
 using Game.Characters;
 using Game.Managers.States;
+using Game.Screens;
 
 namespace Game.Managers;
 
 public partial class GameManager : Node
 {
     public static GameManager Instance { get; private set; }
+    public Match CurrentMatch { get; set; }
 
     private const int GameDurationSeconds = 2 * 60;
     private const float ImpactPauseDuration = 100f;
@@ -16,9 +18,6 @@ public partial class GameManager : Node
 
     public Player.Country P1Country { get; private set; } = Player.Country.France;
     public Player.Country? P2Country { get; private set; } = null;
-    private readonly Dictionary<Player.Country, int> score = new();
-    private Player.Country homeTeam = Player.Country.France;
-    private Player.Country awayTeam = Player.Country.USA;
     private ulong timeSincePaused;
     
     private GameState currentState;
@@ -34,16 +33,10 @@ public partial class GameManager : Node
         GameOver
     }
     
-    public int GetScore(Player.Country country) => score[country];
     public void TickClock(float delta) => TimeLeft = Math.Max(0, TimeLeft - delta);
-
-    public Player.Country HomeTeam => homeTeam;
-    public Player.Country AwayTeam => awayTeam;
     public bool IsSinglePlayer => P2Country is null;
     public bool IsCoop => P2Country == P1Country;
-    public bool IsGameTied => score[homeTeam] == score[awayTeam];
     public bool IsTimeUp => TimeLeft <= 0;
-    public bool HasAnyoneScored => score[homeTeam] > 0 || score[awayTeam] > 0;
 
     public override void _EnterTree()
     {
@@ -81,8 +74,6 @@ public partial class GameManager : Node
     public void StartGame()
     {
         TimeLeft = GameDurationSeconds;
-        score[homeTeam] = 0;
-        score[awayTeam] = 0;
         SwitchState(State.KickOff);
     }
     
@@ -91,21 +82,10 @@ public partial class GameManager : Node
         P1Country = p1Country;
         P2Country = p2Country;
     }
-    
-    public void SetTeams(Player.Country home, Player.Country away)
-    {
-        homeTeam = home;
-        awayTeam = away;
-
-        score.Clear();
-        score[homeTeam] = 0;
-        score[awayTeam] = 0;
-    }
 
     public void AddGoalAgainst(Player.Country concedingTeam)
     {
-        var scoringTeam = concedingTeam == homeTeam ? awayTeam : homeTeam;
-        score[scoringTeam]++;
+        CurrentMatch.IncreaseScore(concedingTeam);
         
         GameEvents.RaiseScoreUpdated();
     }
@@ -113,10 +93,10 @@ public partial class GameManager : Node
     public Player.Country GetLeadingTeam()
     {
         System.Diagnostics.Debug.Assert(
-            score[homeTeam] != score[awayTeam],
-            "GetLeadingTeam called when the game is tied."); 
-        
-        return score[homeTeam] > score[awayTeam] ? homeTeam : awayTeam;
+            !CurrentMatch.IsGameTied,
+            "GetLeadingTeam called when the game is tied.");
+
+        return CurrentMatch.Winner.Value;
     }
     
     // public void SetPlayerCountry(Player.ControlScheme controlScheme, Player.Country country)
