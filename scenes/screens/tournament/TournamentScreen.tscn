@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://cdg70yegi3dg1"]
+
+[ext_resource type="Script" uid="uid://c1qi54au7nadd" path="res://scenes/screens/tournament/TournamentScreen.cs" id="1_888g5"]
+[ext_resource type="Texture2D" uid="uid://cotwv1u4pdojl" path="res://assets/art/ui/teamselection/tournament-screen.png" id="2_gxi34"]
+[ext_resource type="PackedScene" uid="uid://cga6ncxrc6un6" path="res://scenes/screens/tournament/BracketFlag.tscn" id="3_gxi34"]
+[ext_resource type="Texture2D" uid="uid://bwv4tbg6gpx1c" path="res://assets/art/ui/flags/flag-vseparator.png" id="4_ejscl"]
+[ext_resource type="Texture2D" uid="uid://cttf7jpuitluq" path="res://assets/art/ui/flags/flag-hseparator.png" id="5_n6pe1"]
+[ext_resource type="Texture2D" uid="uid://c5fxhv1repe83" path="res://assets/art/ui/teamselection/worldcup-label.png" id="6_n6pe1"]
+[ext_resource type="Texture2D" uid="uid://bvvgnqb8eqews" path="res://assets/art/ui/teamselection/quarters-label.png" id="7_6o83c"]
+
+[node name="TournamentScreen" type="Node" unique_id=618444527]
+script = ExtResource("1_888g5")
+
+[node name="Background" type="TextureRect" parent="." unique_id=455017312]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_gxi34")
+
+[node name="BracketsContainer" type="HBoxContainer" parent="Background" unique_id=769520579]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="QuarterFinalLeftContainer" type="VBoxContainer" parent="Background/BracketsContainer" unique_id=43197818]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BracketFlag" parent="Background/BracketsContainer/QuarterFinalLeftContainer" unique_id=1202444734 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalLink" type="TextureRect" parent="Background/BracketsContainer/QuarterFinalLeftContainer" unique_id=1903813705]
+layout_mode = 2
+texture = ExtResource("4_ejscl")
+
+[node name="BracketFlag2" parent="Background/BracketsContainer/QuarterFinalLeftContainer" unique_id=1181633401 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalPadding" type="Control" parent="Background/BracketsContainer/QuarterFinalLeftContainer" unique_id=1770232609]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="BracketFlag3" parent="Background/BracketsContainer/QuarterFinalLeftContainer" unique_id=989938402 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalLink2" type="TextureRect" parent="Background/BracketsContainer/QuarterFinalLeftContainer" unique_id=1599299218]
+layout_mode = 2
+texture = ExtResource("4_ejscl")
+
+[node name="BracketFlag4" parent="Background/BracketsContainer/QuarterFinalLeftContainer" unique_id=384360367 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="HorizontalPadding" type="Control" parent="Background/BracketsContainer" unique_id=1468289962]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="SemiFinalLeftContainer" type="VBoxContainer" parent="Background/BracketsContainer" unique_id=329437202]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BracketFlag" parent="Background/BracketsContainer/SemiFinalLeftContainer" unique_id=50740967 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalLink" type="TextureRect" parent="Background/BracketsContainer/SemiFinalLeftContainer" unique_id=317462297]
+layout_mode = 2
+texture = ExtResource("4_ejscl")
+
+[node name="BracketFlag2" parent="Background/BracketsContainer/SemiFinalLeftContainer" unique_id=547735965 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="HorizontalPadding4" type="Control" parent="Background/BracketsContainer" unique_id=1371600521]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="FinalLeftContainer" type="VBoxContainer" parent="Background/BracketsContainer" unique_id=782705710]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BracketFlag" parent="Background/BracketsContainer/FinalLeftContainer" unique_id=354886849 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="FinalLink" type="VBoxContainer" parent="Background/BracketsContainer" unique_id=1896820725]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Background/BracketsContainer/FinalLink" unique_id=360553860]
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+texture = ExtResource("5_n6pe1")
+
+[node name="FinalRightContainer" type="VBoxContainer" parent="Background/BracketsContainer" unique_id=1027521681]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BracketFlag" parent="Background/BracketsContainer/FinalRightContainer" unique_id=1570195202 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="HorizontalPadding2" type="Control" parent="Background/BracketsContainer" unique_id=612095384]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="SemiFinalRightContainer" type="VBoxContainer" parent="Background/BracketsContainer" unique_id=2021218904]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BracketFlag" parent="Background/BracketsContainer/SemiFinalRightContainer" unique_id=595465642 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalLink" type="TextureRect" parent="Background/BracketsContainer/SemiFinalRightContainer" unique_id=425704747]
+layout_mode = 2
+texture = ExtResource("4_ejscl")
+
+[node name="BracketFlag2" parent="Background/BracketsContainer/SemiFinalRightContainer" unique_id=1113792921 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="HorizontalPadding3" type="Control" parent="Background/BracketsContainer" unique_id=1095207328]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="QuarterFinalRightContainer" type="VBoxContainer" parent="Background/BracketsContainer" unique_id=1212030499]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BracketFlag" parent="Background/BracketsContainer/QuarterFinalRightContainer" unique_id=1079425382 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalLink" type="TextureRect" parent="Background/BracketsContainer/QuarterFinalRightContainer" unique_id=676870860]
+layout_mode = 2
+texture = ExtResource("4_ejscl")
+
+[node name="BracketFlag2" parent="Background/BracketsContainer/QuarterFinalRightContainer" unique_id=1933630088 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalPadding" type="Control" parent="Background/BracketsContainer/QuarterFinalRightContainer" unique_id=1501667152]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="BracketFlag3" parent="Background/BracketsContainer/QuarterFinalRightContainer" unique_id=1056300402 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="VerticalLink2" type="TextureRect" parent="Background/BracketsContainer/QuarterFinalRightContainer" unique_id=309076698]
+layout_mode = 2
+texture = ExtResource("4_ejscl")
+
+[node name="BracketFlag4" parent="Background/BracketsContainer/QuarterFinalRightContainer" unique_id=572689760 instance=ExtResource("3_gxi34")]
+layout_mode = 2
+
+[node name="PressKeyLabel" type="Label" parent="Background" unique_id=1686232330]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.19607843, 0.7058824, 1, 1)
+theme_override_constants/outline_size = 5
+text = "PRESS ANY KEY TO CONTINUE..."
+horizontal_alignment = 1
+
+[node name="WorldCupTexture" type="TextureRect" parent="Background" unique_id=783693156]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 4.0
+offset_right = 90.0
+offset_bottom = 33.0
+grow_horizontal = 2
+texture = ExtResource("6_n6pe1")
+
+[node name="StageTexture" type="TextureRect" parent="Background" unique_id=538693530]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -69.0
+offset_top = 35.0
+offset_right = 69.0
+offset_bottom = 63.0
+grow_horizontal = 2
+texture = ExtResource("7_6o83c")
+
+[node name="WinnerContainer" type="Control" parent="Background" unique_id=1716605302]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BracketFlag" parent="Background/WinnerContainer" unique_id=1937710198 instance=ExtResource("3_gxi34")]
+custom_minimum_size = Vector2(66, 42)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -57.0
+offset_right = 33.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
