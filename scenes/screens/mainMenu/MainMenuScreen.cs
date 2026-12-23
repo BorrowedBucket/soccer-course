@@ -6,9 +6,9 @@ using Game.Managers;
 using Game.Sounds;
 using Game.Utils;
 
-namespace Game.HUD;
+namespace Game.Screens;
 
-public partial class MainMenuScreen : Control
+public partial class MainMenuScreen : Screen
 {
     private TextureRect singlePlayerTexture;
     private TextureRect twoPlayersTexture;
@@ -90,6 +90,7 @@ public partial class MainMenuScreen : Control
         var defaultCountry = DataLoader.GetAllCountries()[1];
         Player.Country? player2Country = currentSelectedIndex == 0 ? null : defaultCountry;
         GameManager.Instance.SetPlayerCountries(defaultCountry, player2Country);
+        TransitionScreen(SoccerGame.ScreenState.TeamSelection);
     }
     
     private void OnSetActive()

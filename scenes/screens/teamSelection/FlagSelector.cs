@@ -4,10 +4,12 @@ using Game.Characters;
 using Game.Sounds;
 using Game.Utils;
 
-namespace Game.HUD;
+namespace Game.Screens;
 
 public partial class FlagSelector : Control
 {
+    [Signal] public delegate void FlagSelectedEventHandler();
+    
     private TextureRect indicator1P;
     private TextureRect indicator2P;
     private AnimationPlayer animationPlayer;
@@ -32,6 +34,7 @@ public partial class FlagSelector : Control
             isSelected = true;
             animationPlayer.Play("selected");
             SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.UISelect);
+            EmitSignalFlagSelected();
         }
         else if (isSelected && KeyUtils.IsActionJustPressed(controlScheme, KeyUtils.InputAction.Pass))
         {

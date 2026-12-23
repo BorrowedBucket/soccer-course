@@ -1,22 +1,24 @@
 [gd_scene format=3 uid="uid://c7u1okmvwavso"]
 
-[ext_resource type="Texture2D" uid="uid://bhpbt2shht4" path="res://assets/art/backgrounds/pitch-background.png" id="1_d1c63"]
-[ext_resource type="Script" uid="uid://cnelne1p1torc" path="res://scenes/Camera2d.cs" id="1_hlk0d"]
-[ext_resource type="Texture2D" uid="uid://fb8rx2m64put" path="res://assets/art/backgrounds/pitch-pattern.png" id="2_1lgw5"]
-[ext_resource type="Texture2D" uid="uid://cm71cjcbvlpo0" path="res://assets/art/backgrounds/pitch-lines.png" id="3_hlk0d"]
-[ext_resource type="PackedScene" uid="uid://c4j4en4ko34wd" path="res://scenes/characters/Player.tscn" id="4_0uv0p"]
-[ext_resource type="PackedScene" uid="uid://co8dqh72nig44" path="res://scenes/goal/Goal.tscn" id="5_0uv0p"]
-[ext_resource type="PackedScene" uid="uid://cbqw20c2xa57i" path="res://scenes/ball/Ball.tscn" id="5_1lgw5"]
-[ext_resource type="Script" uid="uid://5ruuepxrq5o0" path="res://scenes/ActorsContainer.cs" id="5_h1bdy"]
-[ext_resource type="Texture2D" uid="uid://cgbnb70b7kpqj" path="res://assets/art/backgrounds/top-wall.png" id="6_b3faq"]
-[ext_resource type="Texture2D" uid="uid://bfsvnp4pvk3ux" path="res://assets/art/backgrounds/bottom-wall.png" id="7_ygioq"]
-[ext_resource type="Texture2D" uid="uid://yjh7qoxjr63o" path="res://assets/art/backgrounds/side-wall.png" id="8_pdh0q"]
-[ext_resource type="PackedScene" uid="uid://mj3ytakrwqli" path="res://scenes/ui/Ui.tscn" id="12_7c4bj"]
+[ext_resource type="Script" uid="uid://cd5jsg78cco1b" path="res://scenes/screens/world/WorldScreen.cs" id="1_jrsws"]
+[ext_resource type="Script" uid="uid://cnelne1p1torc" path="res://scenes/screens/world/Camera2d.cs" id="1_s7b14"]
+[ext_resource type="Texture2D" uid="uid://bhpbt2shht4" path="res://assets/art/backgrounds/pitch-background.png" id="2_jrsws"]
+[ext_resource type="Texture2D" uid="uid://fb8rx2m64put" path="res://assets/art/backgrounds/pitch-pattern.png" id="3_5h24o"]
+[ext_resource type="Texture2D" uid="uid://cm71cjcbvlpo0" path="res://assets/art/backgrounds/pitch-lines.png" id="4_paykn"]
+[ext_resource type="Script" uid="uid://5ruuepxrq5o0" path="res://scenes/screens/world/ActorsContainer.cs" id="5_6lfud"]
+[ext_resource type="PackedScene" uid="uid://c4j4en4ko34wd" path="res://scenes/characters/Player.tscn" id="6_kxci5"]
+[ext_resource type="PackedScene" uid="uid://co8dqh72nig44" path="res://scenes/goal/Goal.tscn" id="7_iv2y7"]
+[ext_resource type="Texture2D" uid="uid://cgbnb70b7kpqj" path="res://assets/art/backgrounds/top-wall.png" id="8_fj8hg"]
+[ext_resource type="Texture2D" uid="uid://bfsvnp4pvk3ux" path="res://assets/art/backgrounds/bottom-wall.png" id="9_rwa78"]
+[ext_resource type="Texture2D" uid="uid://yjh7qoxjr63o" path="res://assets/art/backgrounds/side-wall.png" id="10_sy648"]
+[ext_resource type="PackedScene" uid="uid://cbqw20c2xa57i" path="res://scenes/ball/Ball.tscn" id="11_vq7ep"]
+[ext_resource type="PackedScene" uid="uid://mj3ytakrwqli" path="res://scenes/ui/Ui.tscn" id="12_y6y7k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3mvs0"]
 size = Vector2(802, 6)
 
-[node name="World" type="Node2D" unique_id=49832549]
+[node name="WorldScreen" type="Node" unique_id=1764728286]
+script = ExtResource("1_jrsws")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1978937964 node_paths=PackedStringArray("ball")]
 limit_left = 0
@@ -24,7 +26,7 @@ limit_top = 0
 limit_right = 850
 limit_bottom = 360
 position_smoothing_enabled = true
-script = ExtResource("1_hlk0d")
+script = ExtResource("1_s7b14")
 ball = NodePath("../ActorsContainer/Ball")
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=1947007811]
@@ -32,27 +34,27 @@ ball = NodePath("../ActorsContainer/Ball")
 [node name="Grass" type="Sprite2D" parent="Backgrounds" unique_id=694790316]
 modulate = Color(0.5176471, 0.8039216, 0.16470589, 1)
 position = Vector2(14, 6)
-texture = ExtResource("1_d1c63")
+texture = ExtResource("2_jrsws")
 centered = false
 
 [node name="Pattern" type="Sprite2D" parent="Backgrounds" unique_id=1655743577]
 modulate = Color(0.28235295, 0.60784316, 0, 1)
-texture = ExtResource("2_1lgw5")
+texture = ExtResource("3_5h24o")
 centered = false
 
 [node name="Lines" type="Sprite2D" parent="Backgrounds" unique_id=626581524]
 modulate = Color(0.9411765, 0.9411765, 0.9411765, 1)
-texture = ExtResource("3_hlk0d")
+texture = ExtResource("4_paykn")
 centered = false
 
 [node name="ActorsContainer" type="Node2D" parent="." unique_id=1489227968 node_paths=PackedStringArray("ball", "goalHome", "goalAway")]
 y_sort_enabled = true
-script = ExtResource("5_h1bdy")
+script = ExtResource("5_6lfud")
 sparkPrefabPath = "uid://c1le6k7djo35t"
 ball = NodePath("Ball")
 goalHome = NodePath("PitchObjects/GoalHome")
 goalAway = NodePath("PitchObjects/GoalAway")
-playerPrefab = ExtResource("4_0uv0p")
+playerPrefab = ExtResource("6_kxci5")
 
 [node name="Spawns" type="Node2D" parent="ActorsContainer" unique_id=2089332613]
 unique_name_in_owner = true
@@ -89,19 +91,19 @@ position = Vector2(-5, 30)
 [node name="PitchObjects" type="Node2D" parent="ActorsContainer" unique_id=88765519]
 y_sort_enabled = true
 
-[node name="GoalHome" parent="ActorsContainer/PitchObjects" unique_id=2035554298 instance=ExtResource("5_0uv0p")]
+[node name="GoalHome" parent="ActorsContainer/PitchObjects" unique_id=2035554298 instance=ExtResource("7_iv2y7")]
 unique_name_in_owner = true
 y_sort_enabled = true
 position = Vector2(35, 220)
 
-[node name="GoalAway" parent="ActorsContainer/PitchObjects" unique_id=370435436 instance=ExtResource("5_0uv0p")]
+[node name="GoalAway" parent="ActorsContainer/PitchObjects" unique_id=370435436 instance=ExtResource("7_iv2y7")]
 unique_name_in_owner = true
 y_sort_enabled = true
 position = Vector2(815, 219)
 scale = Vector2(-1, 1)
 
 [node name="TopWall" type="Sprite2D" parent="ActorsContainer/PitchObjects" unique_id=1249075074]
-texture = ExtResource("6_b3faq")
+texture = ExtResource("8_fj8hg")
 centered = false
 offset = Vector2(49, 32)
 
@@ -113,7 +115,7 @@ polygon = PackedVector2Array(49, 148, 62, 32, 788, 32, 801, 148, 789, 148, 778, 
 
 [node name="BottomWall" type="Sprite2D" parent="ActorsContainer/PitchObjects" unique_id=161024569]
 position = Vector2(24, 348)
-texture = ExtResource("7_ygioq")
+texture = ExtResource("9_rwa78")
 centered = false
 offset = Vector2(0, -12)
 
@@ -126,7 +128,7 @@ shape = SubResource("RectangleShape2D_3mvs0")
 
 [node name="LeftWall" type="Sprite2D" parent="ActorsContainer/PitchObjects" unique_id=378589550]
 position = Vector2(24, 221)
-texture = ExtResource("8_pdh0q")
+texture = ExtResource("10_sy648")
 centered = false
 offset = Vector2(0, -14)
 
@@ -139,7 +141,7 @@ polygon = PackedVector2Array(14, -1, 24, -1, 10, 121, 0, 121)
 [node name="RightWall" type="Sprite2D" parent="ActorsContainer/PitchObjects" unique_id=1768057794]
 position = Vector2(826, 221)
 scale = Vector2(-1, 1)
-texture = ExtResource("8_pdh0q")
+texture = ExtResource("10_sy648")
 centered = false
 offset = Vector2(0, -14)
 
@@ -149,7 +151,7 @@ collision_mask = 0
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ActorsContainer/PitchObjects/RightWall/StaticBody2D" unique_id=1420644212]
 polygon = PackedVector2Array(14, -1, 24, -1, 10, 121, 0, 121)
 
-[node name="Ball" parent="ActorsContainer" unique_id=396275959 instance=ExtResource("5_1lgw5")]
+[node name="Ball" parent="ActorsContainer" unique_id=396275959 instance=ExtResource("11_vq7ep")]
 position = Vector2(425, 180)
 
-[node name="UI" parent="." unique_id=787544449 instance=ExtResource("12_7c4bj")]
+[node name="UI" parent="." unique_id=787544449 instance=ExtResource("12_y6y7k")]

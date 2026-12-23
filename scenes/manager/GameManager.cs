@@ -17,8 +17,8 @@ public partial class GameManager : Node
     public Player.Country P1Country { get; private set; } = Player.Country.France;
     public Player.Country? P2Country { get; private set; } = null;
     private readonly Dictionary<Player.Country, int> score = new();
-    private readonly Player.Country homeTeam = Player.Country.France;
-    private readonly Player.Country awayTeam = Player.Country.USA;
+    private Player.Country homeTeam = Player.Country.France;
+    private Player.Country awayTeam = Player.Country.USA;
     private ulong timeSincePaused;
     
     private GameState currentState;
@@ -53,12 +53,8 @@ public partial class GameManager : Node
     public override void _Ready()
     {
         ProcessMode = ProcessModeEnum.Always;
-        TimeLeft = GameDurationSeconds;
         
         GameEvents.ImpactReceived += OnImpactReceived;
-        
-        score[homeTeam] = 0;
-        score[awayTeam] = 0;
         
         SwitchState(State.Reset);
     }
@@ -82,12 +78,30 @@ public partial class GameManager : Node
         CallDeferred("add_child", currentState);
     }
     
+    public void StartGame()
+    {
+        TimeLeft = GameDurationSeconds;
+        score[homeTeam] = 0;
+        score[awayTeam] = 0;
+        SwitchState(State.KickOff);
+    }
+    
     public void SetPlayerCountries(Player.Country p1Country, Player.Country? p2Country)
     {
         P1Country = p1Country;
         P2Country = p2Country;
     }
     
+    public void SetTeams(Player.Country home, Player.Country away)
+    {
+        homeTeam = home;
+        awayTeam = away;
+
+        score.Clear();
+        score[homeTeam] = 0;
+        score[awayTeam] = 0;
+    }
+
     public void AddGoalAgainst(Player.Country concedingTeam)
     {
         var scoringTeam = concedingTeam == homeTeam ? awayTeam : homeTeam;
@@ -105,21 +119,21 @@ public partial class GameManager : Node
         return score[homeTeam] > score[awayTeam] ? homeTeam : awayTeam;
     }
     
-    public void SetPlayerCountry(Player.ControlScheme controlScheme, Player.Country country)
-    {
-        switch (controlScheme)
-        {
-            case Player.ControlScheme.P1:
-                P1Country = country;
-                break;
-            case Player.ControlScheme.P2:
-                P2Country = country;
-                break;
-            default:
-                GD.PushError($"{controlScheme} can't choose a country.");
-                break;
-        }
-    }
+    // public void SetPlayerCountry(Player.ControlScheme controlScheme, Player.Country country)
+    // {
+    //     switch (controlScheme)
+    //     {
+    //         case Player.ControlScheme.P1:
+    //             P1Country = country;
+    //             break;
+    //         case Player.ControlScheme.P2:
+    //             P2Country = country;
+    //             break;
+    //         default:
+    //             GD.PushError($"{controlScheme} can't choose a country.");
+    //             break;
+    //     }
+    // }
     
     private void OnImpactReceived(Vector2 impactPosition, bool isHighImpact)
     {

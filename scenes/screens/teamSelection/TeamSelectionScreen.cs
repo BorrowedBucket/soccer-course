@@ -1,14 +1,15 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Game.Characters;
 using Game.Managers;
 using Game.Sounds;
 using Game.Utils;
 
-namespace Game.HUD;
+namespace Game.Screens;
 
-public partial class TeamSelectionScreen : Control
+public partial class TeamSelectionScreen : Screen
 {
     [Export(PropertyHint.File, ".tscn")] private PackedScene flagSelectorPrefab;
     
@@ -51,6 +52,14 @@ public partial class TeamSelectionScreen : Control
                 }
             }
         }
+        
+        if (!flagSelectors[0].isSelected && KeyUtils.IsActionJustPressed(flagSelectors[0].controlScheme, KeyUtils.InputAction.Pass))
+        {
+            SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.UISelect);
+            TransitionScreen(SoccerGame.ScreenState.MainMenu);
+        }
+        
+        
     }
     
     private void TryNavigate(int selectorIndex, Vector2I direction)
@@ -100,7 +109,30 @@ public partial class TeamSelectionScreen : Control
         selector.controlScheme = controlScheme;
         flagsContainer.AddChild(selector);
         flagSelectors.Add(selector);
+        selector.FlagSelected += OnFlagSelected;
     }
-    
-    
+
+    private void OnFlagSelected()
+    {
+        if (!flagSelectors.All(selector => selector.isSelected))
+            return;
+        
+        Player.Country player1Country = GetSelectedCountry(0);
+        Player.Country? player2Country = GameManager.Instance.IsSinglePlayer ? null : GetSelectedCountry(1);
+        GameManager.Instance.SetPlayerCountries(player1Country, player2Country);
+
+        if (player2Country is { } p2 && p2 != player1Country)
+        {
+            GameManager.Instance.SetTeams(player1Country, p2);
+        }
+        
+        TransitionScreen(SoccerGame.ScreenState.Match);
+    }
+
+    private Player.Country GetSelectedCountry(int playerIndex)
+    {
+        var selectedFlagPosition = currentlySelectedFlag[playerIndex];
+        var countryIndex = 1 + selectedFlagPosition.X + selectedFlagPosition.Y * NumberOfColumns;
+        return DataLoader.GetAllCountries()[countryIndex];
+    }
 }
