@@ -1,2 +1,7 @@
-# soccer-course
-Following The GameDev Tavern course
+# Disclaimer
+
+This is a complete C# implementation of the course "Create a Soccer Game in Godot!" by The GameDev Tavern.
+
+The original course uses GDScript. I rewrote all of it in C#, following C# conventions wherever I could without straying too far from the tutor's approach.
+
+Please note that not every choice in this project represents best practices to be followed for C#. Some of that is due to my own shortcomings, but mostly it comes from staying close to the course. The game has full feature parity with the original.
