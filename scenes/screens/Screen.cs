@@ -7,13 +7,13 @@ public partial class Screen : Node
 {
     [Signal] public delegate void ScreenTransitionRequestedEventHandler(SoccerGame.ScreenState nextScreen, ScreenData screenData);
     
-    protected SoccerGame game { get; private set; }
-    protected ScreenData screenData { get; private set; }
+    protected SoccerGame Game { get; private set; }
+    protected ScreenData ScreenData { get; private set; }
     
     public virtual void Setup(SoccerGame contextGame, ScreenData contextScreenData)
     {
-        game = contextGame;
-        screenData = contextScreenData;
+        Game = contextGame;
+        ScreenData = contextScreenData;
     }
     
     public virtual void TransitionScreen(SoccerGame.ScreenState nextScreen, ScreenData screenData = null)

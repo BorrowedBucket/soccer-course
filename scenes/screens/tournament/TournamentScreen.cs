@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Game.Characters;
 using Game.Managers;
+using Game.Sounds;
 using Game.Utils;
 using Godot;
 
@@ -49,7 +50,7 @@ public partial class TournamentScreen : Screen
         flagContainers[Tournament.Stage.Finals] = new List<Control> { finalLeftContainer, finalRightContainer };
         flagContainers[Tournament.Stage.Completed] = new List<Control> { winnerContainer };
 
-        tournament = new Tournament();
+        tournament = ScreenData.Tournament;
         RefreshBrackets();
     }
     
@@ -57,8 +58,18 @@ public partial class TournamentScreen : Screen
     {
         if (KeyUtils.IsActionJustPressed(Player.ControlScheme.P1, KeyUtils.InputAction.Shoot))
         {
-            tournament.AdvanceToNextStage();
-            RefreshBrackets();
+            if (tournament.CurrentStage < Tournament.Stage.Completed)
+            {
+                var data = new ScreenData.Builder()
+                    .WithTournament(tournament)
+                    .Build();
+                TransitionScreen(SoccerGame.ScreenState.Match, data);
+            }
+            else
+            {
+                TransitionScreen(SoccerGame.ScreenState.MainMenu);
+            }
+            SoundPlayer.Instance.PlaySound(SoundPlayer.Sound.UISelect);
         }
     }
 

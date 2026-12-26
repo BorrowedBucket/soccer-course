@@ -155,3 +155,8 @@ polygon = PackedVector2Array(14, -1, 24, -1, 10, 121, 0, 121)
 position = Vector2(425, 180)
 
 [node name="UI" parent="." unique_id=787544449 instance=ExtResource("12_y6y7k")]
+
+[node name="GameOverTimer" type="Timer" parent="." unique_id=1540232548]
+unique_name_in_owner = true
+wait_time = 3.0
+one_shot = true

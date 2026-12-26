@@ -124,9 +124,17 @@ public partial class TeamSelectionScreen : Screen
         if (player2Country is { } p2 && p2 != player1Country)
         {
             GameManager.Instance.CurrentMatch = new Match(player1Country, p2);
+            TransitionScreen(SoccerGame.ScreenState.Match);
+        }
+        else
+        {
+            var data = new ScreenData.Builder()
+                .WithTournament(new Tournament())
+                .Build();
+            TransitionScreen(SoccerGame.ScreenState.TournamentSelection, data );
         }
         
-        TransitionScreen(SoccerGame.ScreenState.Match);
+        
     }
 
     private Player.Country GetSelectedCountry(int playerIndex)
