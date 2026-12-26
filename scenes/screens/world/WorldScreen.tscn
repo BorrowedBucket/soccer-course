@@ -19,6 +19,7 @@ size = Vector2(802, 6)
 
 [node name="WorldScreen" type="Node" unique_id=1764728286]
 script = ExtResource("1_jrsws")
+Music = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1978937964 node_paths=PackedStringArray("ball")]
 limit_left = 0

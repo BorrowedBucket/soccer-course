@@ -51,6 +51,11 @@ public partial class TournamentScreen : Screen
         flagContainers[Tournament.Stage.Completed] = new List<Control> { winnerContainer };
 
         tournament = ScreenData.Tournament;
+        if (tournament.CurrentStage == Tournament.Stage.Completed)
+        {
+            MusicPlayer.Instance.PlayMusic(MusicPlayer.Music.Win);
+        }
+        
         RefreshBrackets();
     }
     

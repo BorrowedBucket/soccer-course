@@ -8,6 +8,7 @@
 [node name="TeamSelectionScreen" type="Node" unique_id=1413999836]
 script = ExtResource("1_1kb7c")
 flagSelectorPrefab = ExtResource("2_0ec8i")
+Music = 3
 
 [node name="Background" type="TextureRect" parent="." unique_id=2110684032]
 offset_right = 40.0
