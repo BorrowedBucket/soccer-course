@@ -10,7 +10,7 @@ public class ScreenFactory
     {
         { SoccerGame.ScreenState.MainMenu, GD.Load<PackedScene>("res://scenes/screens/mainMenu/MainMenuScreen.tscn") },
         { SoccerGame.ScreenState.TeamSelection, GD.Load<PackedScene>("res://scenes/screens/teamSelection/TeamSelectionScreen.tscn") },
-        { SoccerGame.ScreenState.TournamentSelection, GD.Load<PackedScene>("WIP") },
+        { SoccerGame.ScreenState.TournamentSelection, GD.Load<PackedScene>("res://scenes/screens/tournament/TournamentScreen.tscn") },
         { SoccerGame.ScreenState.Match, GD.Load<PackedScene>("res://scenes/screens/world/WorldScreen.tscn") },
     };
     

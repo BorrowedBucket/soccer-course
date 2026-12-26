@@ -35,10 +35,21 @@ public class Match
         
         UpdateMatchInfo();
     }
+    
+    public void ResolveWinner()
+    {
+        while (IsGameTied)
+        {
+            HomeScore = GD.RandRange(0, 5);
+            AwayScore = GD.RandRange(0, 5);
+        }
+        UpdateMatchInfo();
+    }
 
     private void UpdateMatchInfo()
     {
         Winner = HomeScore > AwayScore ? HomeTeam : AwayTeam;
         FinalScore = $"{Mathf.Max(HomeScore, AwayScore)} - {Mathf.Min(HomeScore, AwayScore)}";
     }
+    
 }

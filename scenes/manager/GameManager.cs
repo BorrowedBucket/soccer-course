@@ -48,8 +48,6 @@ public partial class GameManager : Node
         ProcessMode = ProcessModeEnum.Always;
         
         GameEvents.ImpactReceived += OnImpactReceived;
-        
-        SwitchState(State.Reset);
     }
 
     public override void _Process(double delta)
@@ -74,7 +72,7 @@ public partial class GameManager : Node
     public void StartGame()
     {
         TimeLeft = GameDurationSeconds;
-        SwitchState(State.KickOff);
+        SwitchState(State.Reset);
     }
     
     public void SetPlayerCountries(Player.Country p1Country, Player.Country? p2Country)

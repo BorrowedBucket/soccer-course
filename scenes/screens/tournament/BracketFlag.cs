@@ -21,12 +21,14 @@ public partial class BracketFlag : TextureRect
 
     public void SetAsWinningTeam(string score)
     {
-        border.Visible = true;
         scoreLabel.Text = score;
+        scoreLabel.Visible = true;
+        border.Visible = false;
     }
 
     public void SetAsLosingTeam()
     {
         Modulate = new Color(.2f, .2f, .2f, 1.0f);
+        border.Visible = false;
     }
 }
